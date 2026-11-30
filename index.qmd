@@ -289,6 +289,18 @@ Class work: which cross-section formula do I need, and beyond the elastic peak.
 :::
 ::::
 
+## Exams {.section-title}
+
+:::: {.lecture-grid .exercise-grid}
+::: {.course-card}
+[Nov 27, 2026]{.card-tag}
+
+### Mock exam
+
+[Download mock exam (PDF)](exams/2026/Mock_Exam_2026.pdf){.btn-main}
+:::
+::::
+
 ## Past exams {.section-title}
 
 Exams from winter 2025/26, for practice:

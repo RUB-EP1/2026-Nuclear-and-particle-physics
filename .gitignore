@@ -10,6 +10,7 @@
 !.github/workflows/*.yml
 !exercises/Sheet_*/Sheet_*.pdf
 !exams/2025/*.pdf
+!exams/2026/*.pdf
 !/Makefile
 !/README.md
 !/LICENSE
