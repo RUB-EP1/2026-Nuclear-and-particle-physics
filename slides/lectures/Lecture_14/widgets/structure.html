@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Structure explorer</title>
+<style>
+:root{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;color:#12202d;background:#fff;font-size:20px;--blue:#007dc5;--orange:#c86418;--red:#bd3249;--green:#23734e;--muted:#5e6e7b}
+*{box-sizing:border-box}
+body{margin:0;padding:20px 32px}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:25px;border-bottom:2px solid #dde5eb;padding-bottom:8px}
+h1{font-size:32px;margin:0;letter-spacing:-.025em}
+header p{color:var(--muted);margin:0;font-size:18px}
+.layout{display:grid;grid-template-columns:330px 1fr;gap:26px;margin-top:12px}
+aside{border-right:1px solid #dde5eb;padding-right:20px}
+label{display:block;font-size:17px;font-weight:600;margin:0 0 10px}
+label output{float:right;color:var(--blue);font-variant-numeric:tabular-nums;font-weight:600}
+label.off{opacity:.4}
+input[type=range]{display:block;width:100%;accent-color:var(--blue);margin-top:4px}
+.group{font-size:15px;color:var(--muted);margin:2px 0 4px;font-weight:600}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:3px 0 10px}
+.choices.four{grid-template-columns:repeat(4,1fr)}
+.choices.three{grid-template-columns:repeat(3,1fr)}
+.choices.one{grid-template-columns:1fr}
+.choices button{font:inherit;font-size:15px;border:1px solid #b8c7d2;background:#fff;border-radius:5px;padding:5px 4px;cursor:pointer;color:inherit;text-align:center}
+.choices.one button{text-align:left;padding:4px 10px}
+.choices button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.check{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:600;margin:0 0 7px;cursor:pointer}
+.check input{width:19px;height:19px;accent-color:var(--blue);flex:none}
+.row{display:flex;gap:8px;align-items:center;margin:2px 0 10px}
+.row button{font:inherit;font-size:15px;border:1px solid var(--orange);color:var(--orange);background:#fff;border-radius:5px;padding:5px 10px;cursor:pointer;font-weight:600}
+.row button.on{background:var(--orange);color:#fff}
+.hint{color:var(--muted);font-size:16px;line-height:1.38;margin:8px 0 0;border-left:4px solid var(--orange);padding-left:12px}
+main{display:grid;grid-template-columns:1fr 1.35fr;grid-template-rows:auto auto;gap:6px 26px}
+.ptitle{font-size:17px;font-weight:600;margin:0 0 2px}
+.ptitle span{color:var(--muted);font-weight:400}
+canvas{width:100%;display:block}
+#pic,#qplot{height:300px}
+#spec{height:330px}
+.spanl{grid-column:1/3;display:grid;grid-template-columns:1fr 330px;gap:26px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--muted);margin-top:2px}
+.legend i{display:inline-block;width:24px;height:0;border-top:4px solid;vertical-align:middle;margin-right:6px}
+.legend .d{border-top-style:dashed}
+.legend b{display:inline-block;width:20px;height:12px;vertical-align:middle;margin-right:6px}
+.sums{font-size:16px;line-height:1.35;border:1px solid #dde5eb;border-radius:6px;padding:10px 14px;align-self:start}
+.sums h3{font-size:17px;margin:0 0 6px}
+.sums table{border-collapse:collapse;width:100%}
+.sums td{padding:2px 0;vertical-align:top}
+.sums td.v{text-align:right;color:var(--blue);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:8px}
+.sums .ref{color:var(--muted);font-size:14px}
+.bar{display:flex;height:22px;border-radius:4px;overflow:hidden;margin:8px 0 3px}
+.bar span{display:block;height:100%}
+.barlg{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:13px;color:var(--muted)}
+.barlg b{display:inline-block;width:11px;height:11px;margin-right:4px;vertical-align:-1px}
+footer{margin-top:6px;font-size:13px;color:var(--muted);border-top:1px solid #dde5eb;padding-top:6px;line-height:1.3}
+button:focus-visible,input:focus-visible{outline:3px solid #007dc5;outline-offset:3px}
+@media(min-width:1700px){:root{font-size:23px}body{padding:14px 40px 6px}h1{font-size:38px}header p{font-size:21px}.layout{grid-template-columns:410px 1fr;gap:34px}label{font-size:19px;margin-bottom:8px}.check{font-size:19px}.check input{width:23px;height:23px}.choices button,.row button{font-size:18px;padding:6px 5px}.choices.one button{padding:3px 12px}.group{font-size:17px}.hint{font-size:17px}.ptitle{font-size:20px}#pic,#qplot{height:340px}#spec{height:345px}.spanl{grid-template-columns:1fr 410px}.legend{font-size:17px}.sums{font-size:19px}.sums h3{font-size:20px}.sums .ref{font-size:16px}.barlg{font-size:16px}footer{font-size:14px}}
+@media(max-width:900px){body{padding:14px}.layout,main,.spanl{grid-template-columns:1fr}.spanl{grid-column:auto}aside{border:0;padding:0}}
+</style>
+<header><h1>Structure explorer: from F(Q²) to F₂(x)</h1><p>what the photon sees as Q² grows: elastic peak at x = 1, constituents at x = m/M</p></header>
+<div class="layout">
+<aside>
+  <div class="group">The story, step by step</div>
+  <div class="choices one" id="presets">
+    <button data-p="1">1 · point-like proton</button>
+    <button data-p="2">2 · smooth cloud (expected in 1968)</button>
+    <button data-p="3">3 · three static point-like quarks</button>
+    <button data-p="4">4 · three bound quarks (they move)</button>
+    <button data-p="5">5 · + gluons and sea quarks</button>
+    <button data-p="6">6 · realistic proton (parametrisation)</button>
+    <button data-p="7">7 · ¹²C: nucleons in a nucleus</button>
+  </div>
+  <div class="group">Target</div>
+  <div class="choices four" id="targets">
+    <button data-t="point">point</button><button data-t="p">p (uud)</button><button data-t="n">n (udd)</button><button data-t="C">¹²C</button>
+  </div>
+  <label>Q² <output id="q2Out"></output><input id="q2" type="range" min="-3" max="2" step="0.005" value="0" aria-label="Momentum transfer squared, logarithmic"></label>
+  <div class="row"><button id="sweep">▶ sweep Q²</button><span class="group" id="resOut"></span></div>
+  <label id="rL">size of the cloud, rms <output id="rOut"></output><input id="R" type="range" min="0.3" max="1.5" step="0.01" value="0.84" aria-label="Radius of the cloud of constituents in femtometres"></label>
+  <label id="rcL">size of each constituent <output id="rcOut"></output><input id="rc" type="range" min="0" max="1" step="0.01" value="0" aria-label="Radius of each constituent in femtometres"></label>
+  <label id="spL">motion inside, σ<sub>p</sub> <output id="spOut"></output><input id="sp" type="range" min="0" max="0.35" step="0.005" value="0" aria-label="Momentum spread of the constituents in GeV"></label>
+  <label id="egL">momentum carried by gluons <output id="egOut"></output><input id="eg" type="range" min="0" max="0.6" step="0.01" value="0" aria-label="Momentum fraction carried by gluons"></label>
+  <label id="esL">momentum carried by sea quarks <output id="esOut"></output><input id="es" type="range" min="0" max="0.25" step="0.01" value="0" aria-label="Momentum fraction carried by sea quarks and antiquarks"></label>
+  <label class="check"><input id="asym" type="checkbox"> d̄ &gt; ū in the sea (E866)</label>
+  <label class="check"><input id="viol" type="checkbox"> QCD scaling violations (schematic)</label>
+  <p class="hint" id="hint"></p>
+</aside>
+<main>
+  <div><p class="ptitle">The target <span id="picT"></span></p><canvas id="pic" role="img" aria-label="Cartoon of the target: cloud, constituents, their motion, and the resolution of the photon"></canvas></div>
+  <div><p class="ptitle">Strength versus Q² <span>(number-weighted, summed over energy transfer)</span></p><canvas id="qplot" role="img" aria-label="Elastic and inelastic strength versus momentum transfer squared"></canvas>
+    <div class="legend"><span><i style="border-color:#007dc5"></i>elastic Z²|F|²</span><span><i style="border-color:#c86418"></i>inelastic (constituents knocked out)</span><span><i class="d" style="border-color:#12202d"></i>sum</span></div></div>
+  <div class="spanl">
+    <div><p class="ptitle" id="specT">Spectrum at fixed Q²</p><canvas id="spec" role="img" aria-label="Structure function or response versus x, energy transfer or invariant mass at the chosen Q squared"></canvas>
+      <div class="choices four" id="axes" style="margin-top:4px"><button data-a="x">x</button><button data-a="logx">x (log)</button><button data-a="nu">ν = E − E′</button><button data-a="W">W</button></div>
+      <div class="legend"><span><i style="border-color:#007dc5"></i>elastic (x = 1)</span><span><i style="border-color:#c86418"></i>target</span><span id="lgN"><i class="d" style="border-color:#23734e"></i>other nucleon (isospin)</span><span id="lgK"><b style="background:#e6ebef"></b>W &lt; 2 GeV (resonances) &nbsp;<b style="background:#c9d3db"></b>W &lt; M + m<sub>π</sub></span><span id="lgB"><b style="background:#f3e3d6"></b>y &gt; 1 at HERA</span></div></div>
+    <div class="sums" id="sums"></div>
+  </div>
+</main>
+</div>
+<footer>Toy model, impulse approximation. Independent constituents with charges e<sub>i</sub> in a cloud of form factor f(Q²) (dipole of the chosen rms; ¹²C: harmonic oscillator, a = 1.64 fm); each constituent has its own dipole form factor f<sub>c</sub>. Elastic: (Σe<sub>i</sub>)² f² f<sub>c</sub>². Inelastic: Σe<sub>i</sub>² (1 − f²) f<sub>c</sub>² (Coulomb sum rule, McVoy–Van Hove), spread in x = Q²/2Mν by a Beta distribution with mean m/M and width σ<sub>p</sub>/M. Sea: xq̄ ∝ x<sup>−0.2</sup>(1 − x)<sup>7</sup>. Realistic: xu<sub>v</sub> ∝ x<sup>0.65</sup>(1 − x)<sup>3</sup>, xd<sub>v</sub> ∝ x<sup>0.65</sup>(1 − x)<sup>4</sup>; momentum: u<sub>v</sub> 0.28, d<sub>v</sub> 0.115, sea 0.16, gluons 0.445 (illustrative, not a fit). Scaling violations: F₂ × (Q²/10 GeV²)<sup>λ(x)</sup>, schematic. G<sub>E</sub> = G<sub>M</sub>, spin and magnetic terms ignored.</footer>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const HC = 0.19733, MP = 0.93827, MN = 0.93957, MPI = 0.13957, MC = 11.1749;
+const BLUE = "#007dc5", ORANGE = "#c86418", RED = "#bd3249", GREEN = "#23734e", INK = "#12202d", MUTED = "#5e6e7b", GRID = "#e3e9ee", GLUE = "#8a6bb0", SEA = "#9fb3c2";
+const S = { t: "p", axis: "x", real: false, preset: 0, sweep: null };
+
+// ---------------------------------------------------------------- maths
+function lgamma(z) {
+  const c = [0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
+  if (z < 0.5) return Math.log(Math.PI / Math.abs(Math.sin(Math.PI * z))) - lgamma(1 - z);
+  z -= 1; let x = c[0]; for (let i = 1; i < 9; i++) x += c[i] / (z + i);
+  const t = z + 7.5; return 0.5 * Math.log(2 * Math.PI) + (z + 0.5) * Math.log(t) - t + Math.log(x);
+}
+const lbeta = (a, b) => lgamma(a) + lgamma(b) - lgamma(a + b);
+const betaPdf = (x, a, b) => x <= 0 || x >= 1 ? 0 : Math.exp((a - 1) * Math.log(x) + (b - 1) * Math.log(1 - x) - lbeta(a, b));
+function betaFrom(m, s) { // Beta(a,b) with mean m and standard deviation s; null → a δ-function
+  if (s < 0.004) return null;
+  const kMax = Math.max(0.5 / m, 0.5 / (1 - m)) ;                   // keep a, b ≥ 0.5
+  let k = m * (1 - m) / (s * s) - 1; k = Math.max(k, kMax);
+  return { a: m * k, b: (1 - m) * k, s: Math.sqrt(m * (1 - m) / (k + 1)) };
+}
+const dipole = (Q2, r) => Math.pow(1 + Q2 * r * r / (12 * HC * HC), -2);
+const fmt = (v, d = 2) => { if (!isFinite(v)) return "∞"; const a = Math.abs(v); if (a !== 0 && (a < 1e-3 || a >= 1e4)) { const e = Math.floor(Math.log10(a)); return (v / 10 ** e).toFixed(1) + "×10" + sup(e); } return (+v.toPrecision(d + 1)).toString(); };
+const sup = (e) => String(e).replace(/-/g, "⁻").replace(/\d/g, (c) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[c]);
+
+// ---------------------------------------------------------------- model
+function model() {
+  const t = S.t, Q2 = 10 ** +$("q2").value, R = +$("R").value, rc = +$("rc").value;
+  const sp = +$("sp").value, asym = $("asym").checked, viol = $("viol").checked;
+  let eg = +$("eg").value, es = +$("es").value;
+  const M = t === "C" ? MC : t === "n" ? MN : MP;
+  const nuc = t === "p" || t === "n";
+  if (S.real) { eg = 0.445; es = 0.16; }
+  if (!nuc) { eg = 0; es = 0; }
+  // elastic: coherent charge Z, cloud form factor f, constituent form factor fc
+  const Z = t === "n" ? 0 : t === "C" ? 6 : 1;
+  const sumE2 = t === "point" ? 1 : t === "p" ? 1 : t === "n" ? 2 / 3 : 6;
+  const fcl = (q2) => {
+    if (t === "point") return 1;
+    if (t === "C") { const a = 1.64, k2 = q2 / (HC * HC) * a * a; return (1 - (4 / 36) * k2) * Math.exp(-k2 / 4); }
+    return dipole(q2, R);
+  };
+  const fc = (q2) => t === "point" ? 1 : dipole(q2, rc);
+  const el = (q2) => Z * Z * (fcl(q2) * fc(q2)) ** 2;
+  const D = (q2) => t === "point" ? 0 : (1 - fcl(q2) ** 2) * fc(q2) ** 2;   // inelastic suppression
+  const inel = (q2) => sumE2 * D(q2);
+  // constituent distributions in x (momentum densities x·q(x) of the PROTON; neutron by isospin)
+  const sx = sp / M;
+  let uv, dv, mv;
+  if (t === "C") { mv = MP / MC; uv = betaFrom(mv, sx); }
+  else if (S.real) { uv = { a: 1.65, b: 4 }; dv = { a: 1.65, b: 5 }; mv = 0.14; }   // x·q_v ∝ Beta(a,b) in x with a = 1 + 0.65
+  else { mv = (1 - eg - es) / 3; uv = betaFrom(mv, sx); dv = uv; }
+  // for the toy: x·q_v(x) = n · x · Beta(x; a, b) has ∫ = n m; realistic: x·q_v ∝ Beta(1.65, b) normalised to the momentum
+  const momU = S.real ? 0.28 : 2 * mv, momD = S.real ? 0.115 : mv;
+  const xval = (x, dist, n, mom) => {
+    if (!dist) return 0;
+    return S.real ? mom * betaPdf(x, dist.a, dist.b) : n * x * betaPdf(x, dist.a, dist.b);
+  };
+  const seaUnit = (x) => es / 5 * betaPdf(x, 0.8, 8);         // x·ū = x·d̄ = x·u_sea = x·d_sea; x·s = x·s̄ = half
+  const dlt = (x) => asym && es > 0 ? 0.12 * x * betaPdf(x, 0.6, 8) : 0;   // x·(d̄ − ū), ∫(d̄ − ū)dx = 0.12
+  const partons = (x) => {
+    const su = seaUnit(x), d = dlt(x);
+    return { uv: xval(x, uv, 2, momU), dv: xval(x, dv, 1, momD), ub: Math.max(0, su - d / 2), db: su + d / 2, s: su / 2 };
+  };
+  const F2of = (x, which) => {   // partonic F2 (Q² → ∞, no violations), continuous part only
+    if (t === "point") return 0;
+    if (t === "C") return 6 * xval(x, uv, 1, 0);
+    const p = partons(x), iso = which === "n";
+    const U = iso ? p.dv + 2 * p.db : p.uv + 2 * p.ub, Dd = iso ? p.uv + 2 * p.ub : p.dv + 2 * p.db;
+    return 4 / 9 * U + 1 / 9 * Dd + 1 / 9 * 2 * p.s;
+  };
+  const lam = (x) => x < 0.15 ? 0.035 * Math.log(0.15 / x) : -0.5 * (x - 0.15);
+  const V = (x, q2) => viol && eg > 0 && !deltaVal ? Math.pow(Math.max(q2, 1) / 10, lam(x)) : 1;
+  const deltaVal = t !== "point" && !uv;                       // static constituents: δ(x − m/M)
+  const deltaW = t === "C" ? 6 * mv : t === "p" ? mv * (4 / 9 * 2 + 1 / 9) : t === "n" ? mv * (4 / 9 + 1 / 9 * 2) : 0;
+  const F2 = (x, q2, which = t) => D(q2) * F2of(x, which) * V(x, q2);
+  // integrals of the partonic F2 (log grid in x)
+  const integ = (f) => { let s = 0, N = 3000, lo = Math.log(1e-6); for (let i = 0; i < N; i++) { const u = lo * (1 - (i + 0.5) / N), x = Math.exp(u); s += f(x) * x * (-lo / N); } return s; };
+  let I = null;
+  if (nuc) {
+    const ip = integ((x) => F2of(x, "p")) + (deltaVal ? mv * 1 : 0), inn = integ((x) => F2of(x, "n")) + (deltaVal ? mv * 2 / 3 : 0);
+    I = { p: ip, n: inn, quarks: 1 - eg, uv: momU, dv: momD, sea: es, glue: eg, got: 1 / 3 - (asym && es > 0 ? 2 / 3 * 0.12 : 0) };
+  }
+  return { t, Q2, R, rc, sp, sx, eg, es, M, Z, sumE2, fcl, fc, el, D, inel, F2, F2of, deltaVal, deltaW, mv, uv, I, nuc, asym };
+}
+
+// ---------------------------------------------------------------- drawing helpers
+function setup(cv) {
+  const dpr = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
+  cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+  const c = cv.getContext("2d"); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h);
+  return { c, w, h, fs: Math.max(14, Math.round(Math.min(h / 17, w / 38))) };
+}
+function rng(seed) { let s = seed; return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
+const VAL = [[-0.42, -0.22], [0.40, -0.30], [0.02, 0.45]];
+const NUCL = (() => { const r = rng(7), out = []; while (out.length < 12) { const x = r() * 2 - 1, y = r() * 2 - 1; if (x * x + y * y < 0.62 && out.every((o) => (o[0] - x) ** 2 + (o[1] - y) ** 2 > 0.12)) out.push([x, y]); } return out; })();
+
+function blob(c, x, y, r, col, label, fs) {
+  if (r < fs * 0.7) { c.fillStyle = col; c.beginPath(); c.arc(x, y, fs * 0.7, 0, 2 * Math.PI); c.fill(); }
+  else {
+    const g = c.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, col); g.addColorStop(0.45, col + "aa"); g.addColorStop(1, col + "00");
+    c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 2 * Math.PI); c.fill();
+  }
+  if (label) { c.fillStyle = "#fff"; c.font = `700 ${Math.round(fs * 0.8)}px Helvetica Neue,Arial`; c.textAlign = "center"; c.fillText(label, x, y + fs * 0.28); }
+}
+function arrow(c, x1, y1, x2, y2, col, lw = 2.5) {
+  const a = Math.atan2(y2 - y1, x2 - x1), h = 9;
+  c.strokeStyle = col; c.fillStyle = col; c.lineWidth = lw;
+  c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2 - h * 0.7 * Math.cos(a), y2 - h * 0.7 * Math.sin(a)); c.stroke();
+  c.beginPath(); c.moveTo(x2, y2); c.lineTo(x2 - h * Math.cos(a - 0.45), y2 - h * Math.sin(a - 0.45)); c.lineTo(x2 - h * Math.cos(a + 0.45), y2 - h * Math.sin(a + 0.45)); c.fill();
+}
+function wavy(c, x1, y1, x2, y2, col) {
+  const L = Math.hypot(x2 - x1, y2 - y1), n = Math.max(3, Math.round(L / 9)), ux = (x2 - x1) / L, uy = (y2 - y1) / L;
+  c.strokeStyle = col; c.lineWidth = 2; c.beginPath();
+  for (let i = 0; i <= n * 4; i++) { const s = i / (n * 4), o = 4 * Math.sin(s * n * 2 * Math.PI); const x = x1 + (x2 - x1) * s - uy * o, y = y1 + (y2 - y1) * s + ux * o; i ? c.lineTo(x, y) : c.moveTo(x, y); }
+  c.stroke();
+}
+
+// ---------------------------------------------------------------- panel 1: the target
+function drawPic(m) {
+  const { c, w, h, fs } = setup($("pic"));
+  const cx = w * 0.5, cy = h * 0.47;
+  const view = m.t === "C" ? 9 : Math.max(2.6, 2.4 * m.R);           // fm across the panel height
+  const k = h * 0.9 / view;                                            // px per fm
+  c.font = `${fs}px Helvetica Neue,Arial`;
+  const Rpx = (m.t === "C" ? 2.47 : m.R) * k;
+  if (m.t !== "point") {
+    const g = c.createRadialGradient(cx, cy, 0, cx, cy, Rpx * 1.6);
+    g.addColorStop(0, "rgba(0,125,197,.16)"); g.addColorStop(0.6, "rgba(0,125,197,.08)"); g.addColorStop(1, "rgba(0,125,197,0)");
+    c.fillStyle = g; c.beginPath(); c.arc(cx, cy, Rpx * 1.6, 0, 2 * Math.PI); c.fill();
+    c.strokeStyle = "rgba(0,125,197,.45)"; c.setLineDash([5, 6]); c.lineWidth = 1.5; c.beginPath(); c.arc(cx, cy, Rpx, 0, 2 * Math.PI); c.stroke(); c.setLineDash([]);
+  }
+  const r = rng(11), rcpx = m.rc * k * 0.9;
+  if (m.t === "point") blob(c, cx, cy, 0, BLUE, "", fs);
+  else if (m.t === "C") {
+    NUCL.forEach(([x, y], i) => {
+      const X = cx + x * Rpx * 1.05, Y = cy + y * Rpx * 1.05, a = r() * 2 * Math.PI, L = m.sp / 0.35 * Rpx * 0.5;
+      blob(c, X, Y, rcpx, i < 6 ? RED : "#7d8b96", i < 6 ? "p" : "n", fs);
+      if (L > 2) arrow(c, X, Y, X + L * Math.cos(a), Y + L * Math.sin(a), INK, 2);
+    });
+  } else {
+    // gluons and sea
+    const ng = Math.round(m.eg * 18), ns = Math.round(m.es * 30);
+    for (let i = 0; i < ng; i++) { const a = r() * 6.283, b = r() * 6.283, ra = Math.sqrt(r()) * Rpx * 0.85, rb = Math.sqrt(r()) * Rpx * 0.85; wavy(c, cx + ra * Math.cos(a), cy + ra * Math.sin(a), cx + rb * Math.cos(b), cy + rb * Math.sin(b), GLUE); }
+    for (let i = 0; i < ns; i++) { const a = r() * 6.283, ra = Math.sqrt(r()) * Rpx * 0.9, X = cx + ra * Math.cos(a), Y = cy + ra * Math.sin(a); c.fillStyle = SEA; c.beginPath(); c.arc(X - 5, Y, 4.5, 0, 6.3); c.fill(); c.strokeStyle = SEA; c.lineWidth = 2; c.beginPath(); c.arc(X + 6, Y, 4, 0, 6.3); c.stroke(); }
+    const flav = m.t === "p" ? ["u", "u", "d"] : ["u", "d", "d"];
+    VAL.forEach(([x, y], i) => {
+      const X = cx + x * Rpx, Y = cy + y * Rpx, a = r() * 2 * Math.PI, L = m.sp / 0.35 * Rpx * 0.6;
+      blob(c, X, Y, rcpx, flav[i] === "u" ? RED : GREEN, flav[i], fs);
+      if (L > 2) arrow(c, X, Y, X + L * Math.cos(a), Y + L * Math.sin(a), INK, 2.5);
+    });
+  }
+  // resolution of the photon: ħc/Q
+  const res = HC / Math.sqrt(m.Q2), rp = res * k / 2;
+  c.fillStyle = ORANGE; c.textAlign = "left"; c.font = `600 ${fs}px Helvetica Neue,Arial`;
+  const bx = w * 0.08, by = h * 0.86;
+  if (rp < h * 0.35) {
+    c.strokeStyle = ORANGE; c.lineWidth = 2.5; c.beginPath(); c.arc(bx + rp, by - rp, Math.max(rp, 1.5), 0, 2 * Math.PI); c.stroke();
+    c.fillText(`photon pixel ħc/Q = ${fmt(res)} fm`, bx + 2 * rp + 10, by - rp + fs * 0.35);
+  } else c.fillText(`photon pixel ħc/Q = ${fmt(res)} fm  ≫ target`, bx, by);
+  // scale bar
+  c.strokeStyle = INK; c.lineWidth = 3; const sb = (m.t === "C" ? 2 : 0.5) * k;
+  c.beginPath(); c.moveTo(w * 0.95 - sb, h * 0.94); c.lineTo(w * 0.95, h * 0.94); c.stroke();
+  c.fillStyle = INK; c.textAlign = "center"; c.font = `${Math.round(fs * 0.85)}px Helvetica Neue,Arial`; c.fillText(m.t === "C" ? "2 fm" : "0.5 fm", w * 0.95 - sb / 2, h * 0.94 - 8);
+  $("picT").textContent = { point: "(point charge)", p: "(proton: uud)", n: "(neutron: udd)", C: "(¹²C: 6 p + 6 n)" }[m.t];
+}
+
+// ---------------------------------------------------------------- panel 2: strength vs Q²
+function drawQ(m) {
+  const { c, w, h, fs } = setup($("qplot"));
+  const l = fs * 3.6, r = w - 14, t = fs * 2.2, b = h - fs * 2.6;
+  const x0 = -3, x1 = 2, top = Math.ceil(Math.log10(Math.max(m.Z * m.Z, m.sumE2) * 1.0001) + 0.3), y0 = top - 5;
+  const X = (lq) => l + (lq - x0) / (x1 - x0) * (r - l), Y = (v) => t + (top - Math.log10(Math.max(v, 1e-30))) / (top - y0) * (b - t);
+  c.font = `${fs}px Helvetica Neue,Arial`; c.strokeStyle = GRID; c.lineWidth = 1; c.fillStyle = INK;
+  for (let e = x0; e <= x1; e++) { c.beginPath(); c.moveTo(X(e), t); c.lineTo(X(e), b); c.stroke(); c.textAlign = "center"; c.fillText(e >= 0 ? String(10 ** e) : "10" + sup(e), X(e), b + fs * 1.15); }
+  for (let e = y0; e <= top; e++) { c.beginPath(); c.moveTo(l, Y(10 ** e)); c.lineTo(r, Y(10 ** e)); c.stroke(); c.textAlign = "right"; c.fillText(e === 0 ? "1" : e === 1 ? "10" : "10" + sup(e), l - 6, Y(10 ** e) + fs * 0.35); }
+  // top axis: resolution
+  c.fillStyle = MUTED; c.textAlign = "center"; c.font = `${Math.round(fs * 0.85)}px Helvetica Neue,Arial`;
+  for (const d of [3, 1, 0.3, 0.1, 0.03]) { const lq = Math.log10((HC / d) ** 2); if (lq >= x0 && lq <= x1) { c.fillText(d + " fm", X(lq), t - 6); c.beginPath(); c.strokeStyle = MUTED; c.moveTo(X(lq), t); c.lineTo(X(lq), t + 6); c.stroke(); } }
+  c.fillText("ħc/Q", l - fs * 1.6, t - 6);
+  c.strokeStyle = INK; c.lineWidth = 2; c.strokeRect(l, t, r - l, b - t);
+  c.fillStyle = INK; c.font = `${fs}px Helvetica Neue,Arial`; c.fillText("Q² (GeV²)", (l + r) / 2, h - 4);
+  const curve = (f, col, lw, dash) => {
+    c.save(); c.beginPath(); c.rect(l, t, r - l, b - t); c.clip(); c.strokeStyle = col; c.lineWidth = lw; c.setLineDash(dash || []); c.beginPath();
+    for (let i = 0; i <= 400; i++) { const lq = x0 + (x1 - x0) * i / 400, py = Math.min(b + 30, Y(f(10 ** lq))); i ? c.lineTo(X(lq), py) : c.moveTo(X(lq), py); }
+    c.stroke(); c.restore();
+  };
+  if (m.Z > 0) curve(m.el, BLUE, 4);
+  if (m.t !== "point") curve(m.inel, ORANGE, 4);
+  curve((q) => m.el(q) + m.inel(q), INK, 2, [8, 6]);
+  // marker
+  const lq = Math.log10(m.Q2);
+  c.strokeStyle = ORANGE; c.lineWidth = 1.5; c.setLineDash([4, 5]); c.beginPath(); c.moveTo(X(lq), t); c.lineTo(X(lq), b); c.stroke(); c.setLineDash([]);
+  for (const [v, col] of [[m.el(m.Q2), BLUE], [m.inel(m.Q2), ORANGE]]) if (v > 10 ** y0) { c.fillStyle = col; c.beginPath(); c.arc(X(lq), Y(v), 6, 0, 6.3); c.fill(); }
+  c.textAlign = "left"; c.font = `600 ${fs}px Helvetica Neue,Arial`; c.fillStyle = INK;
+  const lab = m.t === "C" ? `Z² = 36 → Z = 6` : m.t === "n" ? "Σe² = 2/3,  Z = 0" : m.t === "point" ? "point: |F|² = 1" : "Z² = Σe² = 1";
+  c.fillText(lab, l + 10, b - 10);
+}
+
+// ---------------------------------------------------------------- panel 3: spectrum
+function drawSpec(m) {
+  const { c, w, h, fs } = setup($("spec"));
+  const l = fs * 3.6, r = w - 14, t = fs * 0.8, b = h - fs * 2.6;
+  const Q2 = m.Q2, M = m.M, nuc = m.nuc;
+  const xmin = Q2 / (2 * M * (4 * 27.5 * 920 / (2 * MP)));                 // HERA reach, y ≤ 1
+  const xth = nuc ? Q2 / (Q2 + (M + MPI) ** 2 - M * M) : 1, xW2 = nuc ? Q2 / (Q2 + 4 - M * M) : 1;
+  // horizontal variable u(x) and its Jacobian; plotted quantity: F2(x) on x axes, dS/du = (F2/x)|dx/du| otherwise
+  const A = S.axis;
+  let u0, u1, uOf, xOf, jac, xlab, logu = false;
+  if (A === "x") { u0 = 0; u1 = 1; uOf = (x) => x; xOf = (u) => u; jac = () => 1; xlab = "Bjorken x = Q²/2Mν"; }
+  else if (A === "logx") { u0 = m.t === "C" ? -2 : -4; u1 = 0; logu = true; uOf = (x) => Math.log10(x); xOf = (u) => 10 ** u; jac = () => 1; xlab = "Bjorken x (logarithmic)"; }
+  else if (A === "nu") { const nuEl = Q2 / (2 * M); u0 = 0; u1 = Math.min(nuEl / Math.max(0.03, m.t === "C" ? 0.04 : 0.08), nuEl * 60); uOf = (x) => Q2 / (2 * M * x); xOf = (u) => Q2 / (2 * M * u); jac = (x, u) => 1 / u; xlab = "energy transfer ν = E − E′ (GeV)"; }
+  else { const Wmax = m.t === "C" ? M + 0.6 : Math.min(M + 4, Math.sqrt(M * M + Q2 * (1 / 0.02 - 1))); u0 = M - 0.05; u1 = Math.max(M + 0.3, Wmax); uOf = (x) => Math.sqrt(M * M + Q2 * (1 - x) / x); xOf = (u) => Q2 / (Q2 + u * u - M * M); jac = (x, u) => 2 * u * x / Q2; xlab = "invariant mass W of the hadronic final state (GeV)"; }
+  const X = (u) => l + (u - u0) / (u1 - u0) * (r - l);
+  const val = (x, u, which) => { const f = m.F2(x, Q2, which); return A === "x" || A === "logx" ? f : f / x * x * jac(x, u); };
+  // fixed y scale: the partonic (Q² → ∞) curve, so that Q² changes are visible
+  let ymax = 0; const N = 700;
+  const sample = (fn) => { const pts = []; for (let i = 0; i <= N; i++) { const u = u0 + (u1 - u0) * i / N, x = xOf(u); pts.push([u, x > 0 && x < 1 ? fn(x, u) : 0]); } return pts; };
+  const ref = sample((x, u) => { const f = m.F2of(x, m.t); return A === "x" || A === "logx" ? f : f * jac(x, u); });
+  ref.forEach((p) => { ymax = Math.max(ymax, p[1]); });
+  const cur = sample((x, u) => val(x, u, m.t));
+  cur.forEach((p) => { ymax = Math.max(ymax, p[1]); });
+  if (ymax <= 0) ymax = 1; ymax *= 1.18;
+  const Y = (v) => b - Math.min(v / ymax, 1.04) * (b - t);
+  // shaded regions (proton/neutron only)
+  const band = (xa, xb, col) => { if (xb <= xa) return; let ua = uOf(xa), ub = uOf(xb); if (ua > ub) [ua, ub] = [ub, ua]; ua = Math.max(ua, u0); ub = Math.min(ub, u1); if (ub > ua) { c.fillStyle = col; c.fillRect(X(ua), t, X(ub) - X(ua), b - t); } };
+  if (nuc) { band(xW2, xth, "#e6ebef"); band(xth, 0.99999, "#c9d3db"); }
+  if (xmin < 1) band(1e-9, xmin, "#f3e3d6");
+  // grid
+  c.font = `${fs}px Helvetica Neue,Arial`; c.strokeStyle = GRID; c.lineWidth = 1; c.fillStyle = INK; c.textAlign = "center";
+  if (logu) for (let e = Math.ceil(u0); e <= 0; e++) { c.beginPath(); c.moveTo(X(e), t); c.lineTo(X(e), b); c.stroke(); c.fillText(e === 0 ? "1" : "10" + sup(e), X(e), b + fs * 1.15); }
+  else { const st = niceStep((u1 - u0) / 7); for (let u = Math.ceil(u0 / st) * st; u <= u1 + 1e-9; u += st) { c.beginPath(); c.moveTo(X(u), t); c.lineTo(X(u), b); c.stroke(); c.fillText(fmt(+u.toPrecision(6), 3), X(u), b + fs * 1.15); } }
+  c.strokeStyle = INK; c.lineWidth = 2; c.strokeRect(l, t, r - l, b - t);
+  c.fillText(xlab, (l + r) / 2, h - 4);
+  c.save(); c.translate(fs * 1.1, (t + b) / 2); c.rotate(-Math.PI / 2); c.fillText(A === "x" || A === "logx" ? "F₂(x, Q²)" : "response (arb. units)", 0, 0); c.restore();
+  if (A === "x" || A === "logx") { const st = niceStep(ymax / 4); c.textAlign = "right"; for (let v = 0; v <= ymax; v += st) c.fillText(fmt(+v.toPrecision(4), 3), l - 6, Y(v) + fs * 0.35); }
+  const path = (pts, col, lw, dash) => { c.save(); c.beginPath(); c.rect(l, t - 4, r - l, b - t + 4); c.clip(); c.strokeStyle = col; c.lineWidth = lw; c.setLineDash(dash || []); c.beginPath(); pts.forEach(([u, v], i) => (i ? c.lineTo(X(u), Y(v)) : c.moveTo(X(u), Y(v)))); c.stroke(); c.restore(); };
+  if (m.t !== "point" && !m.deltaVal) {
+    path(ref, "#c5ced6", 2, [6, 6]);
+    if (nuc) path(sample((x, u) => val(x, u, m.t === "p" ? "n" : "p")), GREEN, 2.5, [9, 6]);
+    path(cur, ORANGE, 4.5);
+  }
+  // δ-functions: drawn as arrows, weight written next to them
+  const spike = (x, weight, col, text) => {
+    const u = uOf(x); if (u < u0 || u > u1 || weight <= 0) return;
+    const hgt = Math.min(b - t - fs * 2.6, (b - t) * (0.12 + 0.88 * Math.min(1, weight / Math.max(1e-9, m.Z * m.Z || m.deltaW || 1))));
+    arrow(c, X(u), b, X(u), b - hgt, col, 4);
+    c.fillStyle = col; c.font = `600 ${fs}px Helvetica Neue,Arial`; c.textAlign = X(u) > (l + r) * 0.62 ? "right" : "left";
+    c.fillText(text, X(u) + (c.textAlign === "right" ? -10 : 10), b - hgt + fs * 0.9);
+  };
+  if (m.Z > 0) spike(0.99999, m.el(Q2), BLUE, `elastic: ${m.Z === 6 ? "36" : ""}|F|²${m.Z === 6 ? "" : ""} = ${fmt(m.el(Q2))}`);
+  if (m.deltaVal) spike(m.mv, m.deltaW * m.D(Q2), ORANGE, `${m.t === "C" ? "6 protons" : "quarks"} at x = ${fmt(m.mv)}: ${fmt(m.deltaW * m.D(Q2))}`);
+  $("specT").innerHTML = `Spectrum at Q² = ${fmt(Q2)} GeV² <span style="color:#5e6e7b;font-weight:400">(arrows: δ-functions, height ∝ weight)</span>`;
+  $("lgN").style.display = nuc && !m.deltaVal ? "" : "none";
+  $("lgN").lastChild.textContent = m.t === "p" ? "neutron (isospin)" : "proton (isospin)";
+  $("lgK").style.display = nuc ? "" : "none";
+}
+function niceStep(raw) { const e = 10 ** Math.floor(Math.log10(raw)), q = raw / e; return (q < 1.5 ? 1 : q < 3.5 ? 2 : q < 7.5 ? 5 : 10) * e; }
+
+// ---------------------------------------------------------------- sum rules
+function drawSums(m) {
+  const el = $("sums");
+  if (m.t === "point") { el.innerHTML = `<h3>Point charge</h3><p>F(Q²) = 1 at every Q². Nothing to knock out: F₂ = δ(1 − x).</p><p class="ref">A Dirac proton: G<sub>E</sub> = G<sub>M</sub> = 1 (Lecture 13).</p>`; return; }
+  if (m.t === "C") { el.innerHTML = `<h3>Coulomb sum rule</h3><table><tr><td>elastic, Q² → 0</td><td class="v">Z² = 36</td></tr><tr><td>knocked-out protons, large Q²</td><td class="v">Z = 6</td></tr><tr><td>at this Q²: elastic</td><td class="v">${fmt(m.el(m.Q2))}</td></tr><tr><td>quasi-elastic</td><td class="v">${fmt(m.inel(m.Q2))}</td></tr></table><p class="ref">Coherent: amplitudes add (Z²). Incoherent: probabilities add (Z). Peak at x = m<sub>N</sub>/M<sub>A</sub> ≈ 1/12, width = Fermi motion (k<sub>F</sub> ≈ 0.22 GeV).</p>`; return; }
+  const I = m.I, tot = I.uv + I.dv + I.sea + I.glue;
+  const seg = (v, col) => `<span style="width:${(v / tot * 100).toFixed(2)}%;background:${col}"></span>`;
+  el.innerHTML = `<h3>Sum rules (partons, large Q²)</h3><table>
+    <tr><td>∫(u − ū) dx, ∫(d − d̄) dx</td><td class="v">2, 1</td></tr>
+    <tr><td>∫F₂ᵖ dx <span class="ref">(data ≈ 0.18)</span></td><td class="v">${I.p.toFixed(3)}</td></tr>
+    <tr><td>∫F₂ⁿ dx <span class="ref">(data ≈ 0.12)</span></td><td class="v">${I.n.toFixed(3)}</td></tr>
+    <tr><td>quark momentum ≈ <sup>9</sup>⁄<sub>5</sub>(∫F₂ᵖ + ∫F₂ⁿ)</td><td class="v">${(1.8 * (I.p + I.n)).toFixed(2)}</td></tr>
+    <tr><td>Gottfried ∫(F₂ᵖ − F₂ⁿ) dx/x <span class="ref">(NMC 0.235 ± 0.026)</span></td><td class="v">${I.got.toFixed(3)}</td></tr></table>
+    <div class="bar">${seg(I.uv, RED)}${seg(I.dv, GREEN)}${seg(I.sea, SEA)}${seg(I.glue, GLUE)}</div>
+    <div class="barlg"><span><b style="background:${RED}"></b>u<sub>v</sub> ${I.uv.toFixed(2)}</span><span><b style="background:${GREEN}"></b>d<sub>v</sub> ${I.dv.toFixed(2)}</span><span><b style="background:${SEA}"></b>sea ${I.sea.toFixed(2)}</span><span><b style="background:${GLUE}"></b>gluons ${I.glue.toFixed(2)}</span></div>`;
+}
+
+// ---------------------------------------------------------------- hints, presets, wiring
+function hint(m) {
+  if (m.t === "point") return "A point charge: |F|² = 1 at every Q². All the strength stays in the elastic peak at x = 1.";
+  if (m.t === "C") return m.rc > 0.2 ? "¹²C: the elastic peak (Z² = 36) dies first; the quasi-elastic peak of knocked-out protons sits at x ≈ 1/12. It also falls with Q²: the nucleons are not point-like. Set their size to 0 to see what point-like nucleons would do." : "Point-like nucleons: the quasi-elastic strength stays at Z = 6 for all Q². Scaling in the nucleus.";
+  if (m.rc > 0.5) return "Constituents as large as the proton: a smooth cloud. Elastic and inelastic both fall like a form factor. This is what most people expected before SLAC measured it in 1968.";
+  if (S.real) return "Valence quarks peak near x ≈ 0.2; the sea rises at small x (switch to log x). Gluons carry about 45 % of the momentum but no charge, so F₂ does not see them.";
+  if (m.deltaVal) return `Three point-like quarks at rest: the elastic peak dies like |F|²; the strength reappears at x = m/M = ${fmt(m.mv)} and stays there for every Q². Sweep Q², then switch the axis to ν: in ν the peak moves (ν = Q²/2m), in x it does not.`;
+  if (m.eg > 0 || m.es > 0) return "Gluons carry momentum but no charge: the valence peak moves to smaller x, and ∫F₂ dx drops below Σe²⟨x⟩ of three quarks. Sea quarks fill in small x.";
+  return "Motion smears the quark peak: the position measures the mass share m/M, the width the momentum spread σ_p/M. The shape in x is independent of Q²: Bjorken scaling.";
+}
+const PRESETS = {
+  1: { t: "point", q2: 0, R: 0.84, rc: 0, sp: 0, eg: 0, es: 0 },
+  2: { t: "p", q2: 0, R: 0.84, rc: 0.84, sp: 0.13, eg: 0, es: 0 },
+  3: { t: "p", q2: 0, R: 0.84, rc: 0, sp: 0, eg: 0, es: 0 },
+  4: { t: "p", q2: 0.6, R: 0.84, rc: 0, sp: 0.13, eg: 0, es: 0 },
+  5: { t: "p", q2: 1, R: 0.84, rc: 0, sp: 0.13, eg: 0.45, es: 0.15 },
+  6: { t: "p", q2: 1, R: 0.84, rc: 0, sp: 0.13, eg: 0.445, es: 0.16, real: true, axis: "logx" },
+  7: { t: "C", q2: -1, R: 0.84, rc: 0.84, sp: 0.1, eg: 0, es: 0, axis: "logx" },
+};
+function applyPreset(n) {
+  const P = PRESETS[n]; S.preset = n; S.t = P.t; S.real = !!P.real; S.axis = P.axis || (S.axis === "logx" ? "x" : S.axis);
+  $("q2").value = P.q2; $("R").value = P.R; $("rc").value = P.rc; $("sp").value = P.sp; $("eg").value = P.eg; $("es").value = P.es;
+  if (!P.real) $("asym").checked = false; $("viol").checked = false;
+  update();
+}
+function update() {
+  const m = model();
+  $("q2Out").textContent = fmt(m.Q2) + " GeV²";
+  $("resOut").textContent = `ħc/Q = ${fmt(HC / Math.sqrt(m.Q2))} fm`;
+  $("rOut").textContent = m.t === "C" ? "2.47 fm" : m.R.toFixed(2) + " fm";
+  $("rcOut").textContent = m.rc === 0 ? "point-like" : m.rc.toFixed(2) + " fm";
+  $("spOut").textContent = m.sp.toFixed(3) + " GeV" + (m.sp > 0 ? ` (σₓ ≈ ${fmt(m.sx)})` : " (at rest)");
+  $("egOut").textContent = m.eg.toFixed(2); $("esOut").textContent = m.es.toFixed(2);
+  const dis = { rL: m.t === "point" || m.t === "C", rcL: m.t === "point", spL: m.t === "point" || S.real, egL: !m.nuc || S.real, esL: !m.nuc || S.real };
+  for (const [id, off] of Object.entries(dis)) { $(id).classList.toggle("off", off); $(id).querySelector("input").disabled = off; }
+  $("asym").disabled = !m.nuc || m.es === 0; $("viol").disabled = !m.nuc || m.eg === 0;
+  document.querySelectorAll("#targets button").forEach((b) => b.classList.toggle("on", b.dataset.t === S.t));
+  document.querySelectorAll("#axes button").forEach((b) => b.classList.toggle("on", b.dataset.a === S.axis));
+  document.querySelectorAll("#presets button").forEach((b) => b.classList.toggle("on", +b.dataset.p === S.preset));
+  $("hint").textContent = hint(m);
+  drawPic(m); drawQ(m); drawSpec(m); drawSums(m);
+}
+document.querySelectorAll("#presets button").forEach((b) => b.addEventListener("click", () => applyPreset(+b.dataset.p)));
+document.querySelectorAll("#targets button").forEach((b) => b.addEventListener("click", () => {
+  S.t = b.dataset.t; S.preset = 0;
+  if (S.t === "C") { $("rc").value = 0.84; $("sp").value = 0.1; S.real = false; }
+  update();
+}));
+document.querySelectorAll("#axes button").forEach((b) => b.addEventListener("click", () => { S.axis = b.dataset.a; update(); }));
+["q2", "R", "rc", "sp", "eg", "es", "asym", "viol"].forEach((id) => $(id).addEventListener("input", () => { if (id !== "q2" && id !== "asym" && id !== "viol") S.preset = 0; update(); }));
+$("sweep").addEventListener("click", () => {
+  if (S.sweep) { cancelAnimationFrame(S.sweep); S.sweep = null; $("sweep").classList.remove("on"); $("sweep").textContent = "▶ sweep Q²"; return; }
+  const lo = +$("q2").min + 1, hi = +$("q2").max, t0 = performance.now(), T = 9000;
+  $("sweep").classList.add("on"); $("sweep").textContent = "■ stop";
+  const step = (now) => { const f = Math.min(1, (now - t0) / T); $("q2").value = lo + (hi - lo) * f; update(); if (f < 1) S.sweep = requestAnimationFrame(step); else { S.sweep = null; $("sweep").classList.remove("on"); $("sweep").textContent = "▶ sweep Q²"; } };
+  S.sweep = requestAnimationFrame(step);
+});
+window.addEventListener("resize", update);
+const q = new URLSearchParams(location.search);
+applyPreset(+(q.get("preset") || 3));
+</script>

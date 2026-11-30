@@ -1,0 +1,965 @@
+---
+pagetitle: "KT1 · Lecture 14 · Deep inelastic scattering and partons"
+format:
+  revealjs:
+    theme: simple
+    controls: false
+    slide-number: true
+    chalkboard: false
+    preview-links: auto
+    css: [../../styles.css, ../../lecture-styles.css, lecture.css]
+    width: 1920
+    height: 1080
+    margin: 0.05
+    min-scale: 0.2
+    max-scale: 2.0
+    auto-stretch: false
+    html-math-method: mathml
+    include-in-header:
+      - file: layout.html
+      - file: ../../scripts/frames.html
+      - file: ../../scripts/widget.html
+---
+
+## Lecture 14 {.title-card}
+
+:::: {.slide-body}
+
+::: {.subtitle}
+Deep inelastic scattering and partons
+:::
+
+Mikhail Mikhasenko · KT1 · Winter semester 2026/27 · Thomson, Chapter 8
+
+::::
+
+::: {.notes}
+Draft. Budget (90 min): recap with the structure and kinematics widgets 0–20; inelastic kinematics at the board 20–32; from G_E, G_M to F₁, F₂ 32–40; what F₂ becomes 40–55; Bjorken scaling and partons 55–77; what is inside the proton 77–87; summary 87–90. Board derivations with priority: W² and x (with 0 < x ≤ 1), ξ = x, F₂ = x Σe²q(x). If late: drop "Resonances or deep inelastic?", the quiz cards and "Two more tests" (leave them for Sheet 7 and the next recap).
+:::
+
+## The scattering ladder
+
+:::: {.slide-body}
+
+::: {.compare-table .tight}
+| step | cross section | what it adds |
+|---|---|---|
+| Rutherford | $\propto 1/\sin^4\frac\theta2$ | point charge, no spin |
+| Mott | $\times\big(1-\beta^2\sin^2\frac\theta2\big)$ | electron spin |
+| Dirac proton | $\times\frac{E'}{E}\big(1+2\tau\tan^2\frac\theta2\big)$ | recoil, proton spin |
+| form factors | $G_E(Q^2)$, $G_M(Q^2)$: Rosenbluth | extended proton |
+| **inelastic** | $F_1(x,Q^2)$, $F_2(x,Q^2)$ | **the proton breaks up** |
+:::
+
+::: {.take-home}
+Today: the last rung. Each step reused the one before. The new one needs a second variable.
+:::
+
+::::
+
+::: {.notes}
+1 minute. Same ladder as Sheet 7, class problem 1. The question of the day: what is the proton made of? Form factors tell us that it has a size; inelastic scattering tells us that it has point-like pieces inside.
+:::
+
+## 1 · Recap: what scattering sees {.section-title}
+
+:::: {.slide-body}
+
+How the $Q^2$ dependence encodes the structure, and why elastic kinematics has one variable
+
+::::
+
+## The Q² dependence is a picture of the target
+
+:::: {.slide-body}
+
+::::: {.two-col}
+::: {.rule}
+[One number per Q²: |F(Q²)|²]{.rule-head}
+
+$F(Q^2)=\displaystyle\int\rho(\mathbf r)\,e^{i\mathbf q\cdot\mathbf r}\,d^3r$, $\;F(0)=1$: the charge
+
+Slope at $0$: $\langle r^2\rangle$. Large $Q^2$: the shape.
+:::
+
+::: {.rule}
+[The photon's pixel: ħc/Q]{.rule-head}
+
+$Q^2=1$ GeV² ↔ $0.2$ fm. $\;Q^2=100$ GeV² ↔ $0.02$ fm.
+
+Point charge: $F\equiv1$ at all $Q^2$. A cloud: $F\to0$.
+:::
+:::::
+
+::: {.statement-box}
+What if the proton has **point-like pieces** inside? The elastic peak dies. Where does the strength go?
+:::
+
+::::
+
+::: {.notes}
+3 minutes. Recall Lecture 13: diffraction, radius from the slope, dipole. A smooth cloud has a form factor that falls with Q²: at large Q² the elastic cross section is suppressed like G² ∝ Q⁻⁸. A point charge is never suppressed. The bridge question at the bottom is answered in section 4 with the same widget.
+:::
+
+## Structure explorer {.demo-slide}
+
+:::: {.slide-body}
+
+::: {.widget data-src="widgets/structure.html?preset=1" data-poster="widgets/structure-poster.png" data-alt="Interactive structure explorer: a target (point charge, proton or neutron made of quarks, or a carbon nucleus) with adjustable cloud size, constituent size, motion and gluon and sea content; elastic and inelastic strength versus Q squared, the structure function F2 versus Bjorken x, energy transfer or invariant mass, and the sum rules"}
+:::
+
+::::
+
+::: {.notes}
+6 minutes, recap part only: look at the upper right panel (strength versus Q²) and the cartoon; the spectrum comes back in section 4. (1) Preset 1, point-like proton: the blue line stays at 1. Move Q²: the photon pixel shrinks, nothing changes. (2) Preset 2, smooth cloud: elastic falls like a dipole; the ħc/Q axis on top shows where it starts to fall: when the pixel is the size of the proton. (3) Preset 3, three point-like quarks: the elastic line falls as before, but the orange line rises to 1 and stays. Ask: "Where did the strength go?" Leave it open. Optional: target ¹²C (preset 7) shows the diffraction dip of Lecture 13 in the blue line.
+:::
+
+## Elastic: one variable fixes everything {.landmark}
+
+:::: {.slide-body}
+
+The proton stays a proton, $W^2=(p+q)^2=M^2$:
+
+$$M^2+2p\cdot q-Q^2=M^2\quad\Rightarrow\quad Q^2=2p\cdot q=2M\nu,\qquad\nu=E-E'$$
+
+::: {.eq-box}
+$$E'=\frac{E}{1+\dfrac{2E}{M}\sin^2\dfrac\theta2},\qquad Q^2=4EE'\sin^2\frac\theta2$$
+:::
+
+::: {.take-home}
+Pick $\theta$, and $E'$, $Q^2$, $\nu$ follow. Define $x\equiv Q^2/2M\nu$: elastic means $x=1$.
+:::
+
+::::
+
+::: {.notes}
+3 minutes, mostly a reminder from Lecture 12 (board derivation of E′(θ) done there). Emphasise the counting: two-body final state, energy and momentum conservation leave one free variable. A spectrometer at fixed θ sees a single line in E′. Introduce x here as a bookkeeping device that is 1 for elastic scattering; its meaning comes later.
+:::
+
+## Kinematics explorer {.demo-slide}
+
+:::: {.slide-body}
+
+::: {.widget data-src="widgets/kinematics.html?mode=el" data-poster="widgets/kinematics-poster.png" data-alt="Interactive kinematics explorer: the lab picture of electron-proton scattering, the plane of scattering angle and scattered energy with the elastic curve and lines of constant W, and the plane of energy transfer and Q squared with the elastic line Q squared equals 2 M nu"}
+:::
+
+::::
+
+::: {.notes}
+4 minutes. (1) Elastic mode: drag the point; it is stuck on the blue curve in (θ, E′) and on the line Q² = 2Mν in (ν, Q²). x = 1 always. (2) Switch to inelastic: the point can sit anywhere below the curve. The whole grey region opens up: two independent variables. (3) Lines of constant W: W = M + m_π is the pion threshold, then Δ(1232), N(1520). Come back to this widget after the board derivation.
+:::
+
+## 2 · Breaking the proton {.section-title}
+
+:::: {.slide-body}
+
+Inelastic kinematics: $\nu$, $Q^2$, $W$, $x$, $y$
+
+::: {.subtle}
+Thomson 8.1 · Sheet 7, class problem 2
+:::
+
+::::
+
+## The proton breaks up {.landmark}
+
+::: {.slide-refs}
+Original schematic figure
+:::
+
+:::: {.slide-body .short-visual}
+
+::::: {.picture-layout}
+::: {.picture-copy}
+Fixed $E$ and $\theta$, measure only $E'$.
+
+Below the elastic peak: **resonances**, excited nucleons.
+
+Above $W\approx2$ GeV: a smooth **continuum**.
+
+::: {.check}
+$e^-p\to e^-X$: only the electron is measured.
+:::
+:::
+
+::: {.picture-visual}
+![Schematic electron spectrum versus invariant mass W at fixed beam energy and angle: a narrow elastic peak at W = M, three broad resonance bumps near 1.23, 1.52 and 1.68 GeV, and a smooth continuum above 2 GeV](figures/spectrum.svg)
+:::
+:::::
+
+::::
+
+::: {.notes}
+2 minutes. The x axis is W, not E′; Sheet 7 asks to convert. The elastic peak is narrow (resolution only); resonances have widths of about 100 MeV (strong decays, Lecture 17). The continuum is where many hadrons are produced: deep inelastic scattering. "Inclusive": we do not look at X at all.
+:::
+
+## Two variables now {.landmark}
+
+:::: {.slide-body}
+
+::: {.compare-table .tight}
+| variable | invariant | lab frame, p at rest |
+|---|---|---|
+| $Q^2$ | $-q^2$ | $4EE'\sin^2\frac\theta2$ |
+| $\nu$ | $p\cdot q/M$ | $E-E'$ |
+| $W^2$ | $(p+q)^2$ | $M^2+2M\nu-Q^2$ |
+| $x$ | $Q^2/2p\cdot q$ | $Q^2/2M\nu$ |
+| $y$ | $p\cdot q/p\cdot p_1$ | $\nu/E$ |
+:::
+
+::: {.take-home}
+Any two of them fix the event. Elastic: $W=M$, $x=1$. Useful: $Q^2=(s-M^2)\,x\,y$.
+:::
+
+::::
+
+::: {.notes}
+Board, 8 minutes (slides are for reading afterwards). Define q = p₁ − p₃, then each line: Q² from the electron alone (neglect m_e); ν from p·q in the proton rest frame; W² from (p + q)² = M² + 2p·q + q². x and y are the dimensionless versions: x ∈ (0, 1], y ∈ [0, 1]. y is the fraction of the electron energy given to the hadrons in the lab; in the electron–quark centre of mass, y = (1 − cos θ*)/2. The last relation: s − M² = 2p·p₁, so xy(s − M²) = Q²: the reach in Q² at a given x is set by s (HERA: √s = 320 GeV).
+:::
+
+## What x and y can be
+
+:::: {.slide-body}
+
+::::: {.two-col}
+::: {.rule}
+[0 < x ≤ 1]{.rule-head}
+
+$$W^2=M^2+Q^2\,\frac{1-x}{x}\;\ge\;M^2$$
+
+$x=1$: elastic. $\;x\to0$: $W\to\infty$.
+:::
+
+::: {.rule}
+[0 ≤ y ≤ 1]{.rule-head}
+
+$$y=\frac{\nu}{E}=1-\frac{E'}{E}$$
+
+Fraction of the electron energy given to the hadrons.
+:::
+:::::
+
+::: {.statement-box}
+Elastic scattering lives on the line $x=1$. Inelastic scattering fills the plane $(x,Q^2)$.
+:::
+
+::::
+
+::: {.notes}
+Board, 4 minutes; this is Sheet 7, problem 2(b), so state it and let them prove it. Pion threshold: W ≥ M + m_π, i.e. x ≤ Q²/(Q² + 2Mm_π + m_π²). Back to the kinematics widget in inelastic mode for one minute: lines of constant x are rays through the origin in the (ν, Q²) plane, lines of constant W are parallel to the elastic line.
+:::
+
+## Resonances or deep inelastic?
+
+:::: {.slide-body}
+
+::::: {.two-col}
+::: {.rule}
+[Resonance region]{.rule-head}
+
+$W\lesssim2$ GeV: $\Delta(1232)$, $N(1520)$, $N(1680)$, …
+
+Excitations of the proton as a whole. Their peaks fall with $Q^2$ like form factors.
+:::
+
+::: {.rule}
+[Deep inelastic (DIS)]{.rule-head}
+
+$Q^2\gtrsim1$ GeV², $W\gtrsim2$ GeV.
+
+Pixel $\hbar c/Q\lesssim0.2$ fm, many hadrons in the final state.
+:::
+:::::
+
+::: {.take-home}
+"Deep": the photon resolves distances well below the proton size. "Inelastic": the proton does not survive.
+:::
+
+::::
+
+::: {.notes}
+2 minutes, can be skipped. Resonance spectroscopy is Lecture 17. Bloom–Gilman duality (backup): averaged over the resonance bumps, the resonance region follows the deep-inelastic curve.
+:::
+
+## 3 · From G_E, G_M to F₁, F₂ {.section-title}
+
+:::: {.slide-body}
+
+Same structure of the cross section, one more variable
+
+::: {.subtle}
+Thomson 8.2 · technical, no derivation in class
+:::
+
+::::
+
+## Elastic, written in invariants
+
+:::: {.slide-body}
+
+Rosenbluth (Lecture 13), rewritten with $Q^2$ and $y$ instead of $\theta$:
+
+::: {.eq-box}
+$$\frac{d\sigma}{dQ^2}=\frac{4\pi\alpha^2}{Q^4}\Big[\Big(1-y-\frac{M^2y^2}{Q^2}\Big)\frac{G_E^2+\tau G_M^2}{1+\tau}+\frac{y^2}{2}\,G_M^2\Big]$$
+:::
+
+::::: {.two-col}
+::: {.rule}
+[Two terms, two functions]{.rule-head}
+
+$f_2(Q^2)=\dfrac{G_E^2+\tau G_M^2}{1+\tau}$, $\;f_1(Q^2)=G_M^2$
+:::
+
+::: {.rule}
+[Lorentz invariant]{.rule-head}
+
+No lab angle: valid in any frame. $\tau=Q^2/4M^2$.
+:::
+:::::
+
+::::
+
+::: {.notes}
+3 minutes. Not derived; check the limits only: point-like Dirac proton G_E = G_M = 1 gives the e⁻μ⁻ → e⁻μ⁻ result of Lecture 11 with a heavy muon. The factor 1 − y − M²y²/Q² comes with the electric-like term, y²/2 with the magnetic term (spin flip).
+:::
+
+## Inelastic: two structure functions {.landmark}
+
+:::: {.slide-body}
+
+::: {.eq-box}
+$$\frac{d^2\sigma}{dx\,dQ^2}=\frac{4\pi\alpha^2}{Q^4}\Big[\Big(1-y-\frac{M^2y^2}{Q^2}\Big)\frac{F_2(x,Q^2)}{x}+y^2F_1(x,Q^2)\Big]$$
+:::
+
+::::: {.two-col}
+::: {.rule}
+[Elastic as a special case]{.rule-head}
+
+$F_2=f_2(Q^2)\,\delta(1-x)$, $\;F_1=\tfrac12 G_M^2\,\delta(1-x)$
+:::
+
+::: {.rule}
+[Measured like Rosenbluth]{.rule-head}
+
+Fixed $(x,Q^2)$, vary $y$ by changing $E$: separates $F_1$ and $F_2$.
+:::
+:::::
+
+::: {.take-home}
+$F_1$, $F_2$ are for inelastic scattering what $G_M$, $G_E$ are for elastic: everything we do not know about the proton.
+:::
+
+::::
+
+::: {.notes}
+5 minutes. Most general form allowed by Lorentz invariance and current conservation of the hadronic tensor W^μν (backup): two functions of two variables. Check with Sheet 7 problem 2 on the board: integrate the elastic δ(1 − x) and the first formula comes back. Old notation: F₁ = MW₁, F₂ = νW₂. At high energy the M²y²/Q² term is negligible.
+:::
+
+## 4 · What F₂ becomes {.section-title}
+
+:::: {.slide-body}
+
+From a point to a cloud to constituents
+
+::: {.subtle}
+The structure explorer, all panels
+:::
+
+::::
+
+## Point or cloud: only x = 1
+
+:::: {.slide-body}
+
+::::: {.two-col .bigmath}
+::: {.rule}
+[Point-like Dirac proton]{.rule-head}
+
+$$F_2(x,Q^2)=\delta(1-x)$$
+
+At every $Q^2$: no structure, no scale.
+:::
+
+::: {.rule}
+[Smooth charge cloud]{.rule-head}
+
+$$F_2(x,Q^2)\approx G^2(Q^2)\,\delta(1-x)+\dots$$
+
+Everything falls like a form factor: there is nothing hard inside.
+:::
+:::::
+
+::: {.take-home}
+The expectation before 1968: at large $Q^2$ the proton becomes invisible.
+:::
+
+::::
+
+::: {.notes}
+2 minutes. The dots: excitations of the cloud as a whole (resonances) also have transition form factors and fall in the same way. This is the scenario "2 · smooth cloud" of the widget.
+:::
+
+## Constituents: coherent or incoherent {.landmark}
+
+:::: {.slide-body}
+
+Charges $e_i$ at positions $\mathbf r_i$: amplitude $\propto\sum_i e_i\,e^{i\mathbf q\cdot\mathbf r_i}$
+
+::::: {.two-col .bigmath}
+::: {.rule}
+[Elastic: amplitudes add]{.rule-head}
+
+$$\Big\langle\sum_i e_i\,e^{i\mathbf q\cdot\mathbf r_i}\Big\rangle=Z\,F(Q^2)$$
+
+Squared: $Z^2|F|^2\to0$ at large $Q^2$.
+:::
+
+::: {.rule}
+[All final states: probabilities add]{.rule-head}
+
+$$\sum_i e_i^2+\sum_{i\ne j}e_ie_j\big\langle e^{i\mathbf q\cdot(\mathbf r_i-\mathbf r_j)}\big\rangle$$
+
+Cross terms die at large $Q^2$: $\sum_i e_i^2$ remains.
+:::
+:::::
+
+::: {.compare-table .tight}
+| | ¹²C | proton (uud) | neutron (udd) |
+|---|---|---|---|
+| $Q^2\to0$: $Z^2$ | 36 | 1 | 0 |
+| $Q^2\to\infty$: $\sum e_i^2$ | 6 | $\tfrac49+\tfrac49+\tfrac19=1$ | $\tfrac49+\tfrac19+\tfrac19=\tfrac23$ |
+:::
+
+::::
+
+::: {.notes}
+5 minutes, the key idea of the section. Closure: summing over all final states X turns |⟨X|O|0⟩|² into ⟨0|O†O|0⟩ = Σᵢ eᵢ² + Σ_{i≠j} eᵢeⱼ⟨e^{iq·(rᵢ−rⱼ)}⟩. The cross terms die at large q, leaving Σeᵢ²: the Coulomb sum rule (McVoy and Van Hove 1962), measured for nuclei in quasi-elastic scattering. For point-like constituents the strength does not disappear, it moves from the elastic peak to the knocked-out constituents. The neutron: no elastic charge scattering at all, yet 2/3 at large Q². Ratio n/p = 2/3: hold on to it.
+:::
+
+## Where does the strength go?
+
+:::: {.slide-body}
+
+A constituent of mass $m$ at rest, hit by the photon (elastic on the constituent):
+
+$$\nu=\frac{Q^2}{2m}\quad\Rightarrow\quad x=\frac{Q^2}{2M\nu}=\frac mM$$
+
+::::: {.two-col}
+::: {.rule}
+[Position: the mass share]{.rule-head}
+
+¹²C: a nucleon, $x\approx\frac1{12}$ (quasi-elastic peak).
+
+Three equal quarks: $x=\frac13$.
+:::
+
+::: {.rule}
+[Width: the motion]{.rule-head}
+
+Momentum $\mathbf p$ inside: $\nu=\dfrac{Q^2}{2m}+\dfrac{\mathbf q\cdot\mathbf p}{m}$.
+
+In $x$ the peak has width $\sim p/M$, **independent of $Q^2$**.
+:::
+:::::
+
+::::
+
+::: {.notes}
+4 minutes. Same physics as Compton scattering off a bound electron, or neutron scattering off atoms: the quasi-elastic peak sits at the energy transfer of a free constituent and is Doppler-broadened by its motion. In ν the peak moves with Q² and gets wider; in x it stands still. This is the essence of scaling (y-scaling in nuclear physics, West 1975). Binding shifts the peak slightly (ignored here).
+:::
+
+## Four scenarios for F₂(x)
+
+::: {.slide-refs}
+Original figure, toy model
+:::
+
+:::: {.slide-body}
+
+::: {.wide-figure style="--fig-h:560px"}
+![](figures/scenarios.svg){fig-alt="Four panels of F2 versus x: a point-like proton gives a delta function at x equal to 1; three static quarks give a delta function at one third with weight one third; three bound quarks give a smooth bump around one third; adding gluons and sea quarks shifts the valence bump to smaller x and adds a rise at small x"}
+:::
+
+::: {.take-home}
+The shape of $F_2(x)$ is a momentum distribution: who carries which fraction of the proton's momentum.
+:::
+
+::::
+
+::: {.notes}
+3 minutes. After Halzen and Martin, Quarks and Leptons, Fig. 9.6. Panel 2: F₂ = Σeᵢ² x δ(x − ⅓) = ⅓ δ(x − ⅓) for uud. Panel 4: gluons carry momentum but no charge, so the valence peak moves to smaller x and ∫F₂ dx drops; sea pairs fill in small x. Panel 4 is the real proton (toy parametrisation).
+:::
+
+## Structure explorer: the full ladder {.demo-slide}
+
+:::: {.slide-body}
+
+::: {.widget data-src="widgets/structure.html?preset=3" data-poster="widgets/structure-poster.png" data-alt="Interactive structure explorer: a target (point charge, proton or neutron made of quarks, or a carbon nucleus) with adjustable cloud size, constituent size, motion and gluon and sea content; elastic and inelastic strength versus Q squared, the structure function F2 versus Bjorken x, energy transfer or invariant mass, and the sum rules"}
+:::
+
+::::
+
+::: {.notes}
+8 minutes. Use the lower panel now. (1) Preset 3: press "sweep Q²". The blue elastic arrow shrinks, the orange arrow at x = ⅓ grows to ⅓ and stays. (2) Switch the axis to ν and sweep again: the peaks run away (ν = Q²/2m), in x they stand still. (3) Preset 4, bound quarks: the peak is smeared; the width does not change with Q² in x. Grey band: W < 2 GeV, resonance region; at small Q² the quark peak sits inside it (DIS needs Q² ≳ 1 GeV²). (4) Increase "size of each constituent": the orange line in the upper panel now falls too. Extended constituents break scaling. Preset 2 is the extreme case. (5) Preset 7, ¹²C: quasi-elastic peak at x ≈ 1/12, falling with Q² because nucleons have a size: the nucleus scales only until the pixel resolves the nucleons. (6) Preset 5 and 6: gluons pull the valence peak to smaller x; log x shows the sea. The sum-rules box comes back in section 6.
+:::
+
+## 5 · Bjorken scaling and the parton model {.section-title}
+
+:::: {.slide-body}
+
+Point-like constituents inside the proton
+
+::: {.subtle}
+Thomson 8.3–8.4 · the conceptual core of today
+:::
+
+::::
+
+## SLAC–MIT, 1968: the surprise {.landmark}
+
+::: {.slide-refs}
+Original figure, toy parametrisation; data: Breidenbach et al., PRL 23 (1969) 935
+:::
+
+:::: {.slide-body .short-visual}
+
+::::: {.picture-layout}
+::: {.picture-copy}
+Electrons up to 20 GeV, 2-mile linac at SLAC.
+
+Elastic: falls like $G^2\sim Q^{-8}$.
+
+Inelastic, fixed $W$: **hardly falls**.
+
+::: {.check}
+Nobel Prize 1990: Friedman, Kendall, Taylor.
+:::
+:::
+
+::: {.picture-visual}
+![Ratio of measured to Mott cross section versus Q squared at a scattering angle of 6 degrees: the elastic ratio falls by three orders of magnitude from 0 to 6 GeV squared, while the inelastic ratios at W = 2, 3 and 3.5 GeV fall only slowly](figures/slac.svg)
+:::
+:::::
+
+::::
+
+::: {.notes}
+3 minutes. Dividing by σ_Mott removes the point-like 1/Q⁴: what is left is the structure. Elastic: suppressed by the form factor. Inelastic at fixed W: almost flat, as for scattering off point charges. Same logic as Rutherford in 1911: too many hard scatterings means a hard core; here, too much large-Q² inelastic scattering means hard points inside the proton. The figure uses the toy partons of the widget; for the original data show Fig. 1 of Breidenbach et al. or Friedman's Nobel lecture, Rev. Mod. Phys. 63 (1991) 615.
+:::
+
+## Bjorken scaling {.landmark}
+
+:::: {.slide-body}
+
+::: {.eq-box}
+$$F_1(x,Q^2)\to F_1(x),\qquad F_2(x,Q^2)\to F_2(x)\qquad(Q^2\to\infty,\ x\text{ fixed})$$
+:::
+
+::::: {.two-col}
+::: {.rule}
+[No scale]{.rule-head}
+
+A size $R$ would enter as $Q^2R^2$. If nothing depends on $Q^2$, there is no size.
+:::
+
+::: {.rule}
+[So: point-like constituents]{.rule-head}
+
+Like the nucleus in Rutherford scattering, one level down.
+:::
+:::::
+
+::: {.take-home}
+Bjorken (1969) predicted scaling; SLAC found it already at $Q^2\approx1$–$2$ GeV².
+:::
+
+::::
+
+::: {.notes}
+3 minutes. Dimensional argument: F₂ is dimensionless; the only variables are x, Q² and the scales of the target. With point-like constituents the only remaining ratio is x. The widget showed the converse: constituents of size r_c give a factor f_c²(Q²) and break scaling. Small violations of scaling are real and are a QCD effect (section 6).
+:::
+
+## Feynman's partons: the fast proton
+
+:::: {.slide-body}
+
+Look at the collision from a frame where the proton is very fast:
+
+::::: {.two-col}
+::: {.rule}
+[Frozen]{.rule-head}
+
+Time dilation: the partons' interactions are slowed down. The photon sees a snapshot of free partons.
+:::
+
+::: {.rule}
+[Collinear]{.rule-head}
+
+Each parton carries a fraction $\xi$ of the proton momentum $p$. Transverse momenta $\ll Q$.
+:::
+:::::
+
+::: {.statement-box}
+The electron scatters **elastically and incoherently** off one parton; the others are spectators. Probabilities add.
+:::
+
+::::
+
+::: {.notes}
+4 minutes. Feynman 1969 ("partons", before they were identified with quarks). Impulse approximation: the interaction time ~1/ν is much shorter than the time scale of the binding in this frame. Incoherence: the struck parton ends up far off in momentum; different partons lead to different final states, so their probabilities add (the Coulomb sum rule of section 4). Hadronisation of the struck quark happens later and does not change the inclusive cross section.
+:::
+
+## Which parton is hit? {.landmark}
+
+::: {.slide-refs}
+Original figure
+:::
+
+:::: {.slide-body}
+
+::: {.wide-figure style="--fig-h:430px"}
+![](figures/diagrams.svg){fig-alt="Three diagrams: elastic electron-proton scattering with the proton intact; inelastic scattering with a hadronic final state X; and the parton model, where the virtual photon is absorbed by a quark carrying the fraction xi of the proton momentum, which leaves with momentum xi p plus q while the other partons are spectators"}
+:::
+
+::: {.eq-box}
+$$(\xi p+q)^2=m_q^2\approx0\quad\Rightarrow\quad\xi^2M^2+2\xi\,p\cdot q-Q^2=0\quad\Rightarrow\quad\xi=\frac{Q^2}{2p\cdot q}=x$$
+:::
+
+::::
+
+::: {.notes}
+Board, 4 minutes (Sheet 7, problem 2(c): give the result, let them do the details). Neglect ξ²M² against Q². The measured x, from the electron alone, is the momentum fraction of the struck quark. Same statement as the quasi-elastic peak at x = m/M, now for massless partons.
+:::
+
+## The parton model {.landmark}
+
+:::: {.slide-body}
+
+Electron on a point-like quark of charge $e_q$ (Lecture 11, $e\mu\to e\mu$):
+$\;\dfrac{d\sigma}{dQ^2}=\dfrac{4\pi\alpha^2e_q^2}{Q^4}\Big[(1-y)+\dfrac{y^2}2\Big]$
+
+Sum over quarks with distributions $q(\xi)\,d\xi$, and $\xi=x$:
+
+$$\frac{d^2\sigma}{dx\,dQ^2}=\frac{4\pi\alpha^2}{Q^4}\Big[(1-y)+\frac{y^2}2\Big]\sum_q e_q^2\,q(x)$$
+
+::: {.eq-box}
+$$F_2(x)=x\sum_q e_q^2\,q(x),\qquad F_1(x)=\frac12\sum_q e_q^2\,q(x)$$
+:::
+
+::::
+
+::: {.notes}
+Board, 6 minutes, the second highlight. Compare term by term with the structure-function formula at Q² ≫ M²y²: (1 − y)F₂/x ↔ (1 − y)Σe²q, y²F₁ ↔ (y²/2)Σe²q. Both are functions of x only: Bjorken scaling follows. q(x)dx is the number of quarks of type q with momentum fraction between x and x + dx; antiquarks count as well, with the same e_q².
+:::
+
+## Callan–Gross: the partons have spin ½
+
+:::: {.slide-body}
+
+::: {.eq-box}
+$$2x\,F_1(x)=F_2(x)$$
+:::
+
+::::: {.two-col}
+::: {.rule}
+[Spin ½]{.rule-head}
+
+Magnetic term $y^2/2$ present: $2xF_1/F_2=1$.
+:::
+
+::: {.rule .fragment}
+[Spin 0?]{.rule-head}
+
+No magnetic moment: $F_1=0$. Ruled out by the data: $2xF_1/F_2\approx1$.
+:::
+:::::
+
+::: {.take-home}
+Charged, point-like, spin ½, fractional charge (next): the partons are the quarks.
+:::
+
+::::
+
+::: {.notes}
+3 minutes. Ask first: "What changes for spin-0 partons?" (Thomson problem 8.4.) Callan and Gross 1969. Measured at SLAC with the Rosenbluth-like separation (vary y at fixed x, Q²); 2xF₁/F₂ ≈ 1 within the errors for x ≳ 0.2. The charges: the next section shows that F₂ needs e_u² = 4/9 and e_d² = 1/9.
+:::
+
+## Quick check {.quiz-slide}
+
+:::: {.slide-body}
+
+::::: {.card-grid .three}
+::: {.qcard}
+[HERA, 920 GeV protons: an event with x = 0.2. The struck quark's momentum?]{.sym}
+
+::: {.use .fragment}
+$\xi p=0.2\times920=184$ GeV, along the proton.
+:::
+:::
+
+::: {.qcard .orange}
+[A proton of three free quarks at rest. Sketch F₂(x).]{.sym}
+
+::: {.use .fragment}
+$\frac13\,\delta(x-\frac13)$: each quark carries a third, $\sum e^2=1$.
+:::
+:::
+
+::: {.qcard .green}
+[Partons of spin 0: which structure function vanishes?]{.sym}
+
+::: {.use .fragment}
+$F_1$: no magnetic, spin-flip term.
+:::
+:::
+:::::
+
+::::
+
+::: {.notes}
+3 minutes, optional. Pairs, then reveal.
+:::
+
+## 6 · What is inside the proton {.section-title}
+
+:::: {.slide-body}
+
+Proton and neutron, sum rules, gluons
+
+::: {.subtle}
+Thomson 8.5–8.6 · consolidation
+:::
+
+::::
+
+## F₂ for proton and neutron
+
+:::: {.slide-body}
+
+$$F_2^{ep}(x)=x\Big[\tfrac49\big(u+\bar u\big)+\tfrac19\big(d+\bar d\big)+\tfrac19\big(s+\bar s\big)\Big]$$
+
+::::: {.two-col}
+::: {.rule}
+[Isospin]{.rule-head}
+
+Neutron = proton with $u\leftrightarrow d$:
+$u^n(x)=d^p(x)$, $d^n(x)=u^p(x)$
+:::
+
+::: {.rule}
+[Neutron]{.rule-head}
+
+$$F_2^{en}=x\Big[\tfrac49\big(d+\bar d\big)+\tfrac19\big(u+\bar u\big)+\dots\Big]$$
+From deuterium minus hydrogen.
+:::
+:::::
+
+::: {.take-home}
+Valence $u_v=u-\bar u$, $d_v=d-\bar d$; sea quarks come in pairs, $q_{\text{sea}}=\bar q$.
+:::
+
+::::
+
+::: {.notes}
+3 minutes. u(x) without index means the proton's. The neutron target is deuterium, corrected for Fermi motion (the quasi-elastic smearing of section 4). Heavier quarks (c, b) contribute at small x and large Q², ignored here.
+:::
+
+## Sum rules {.landmark}
+
+:::: {.slide-body}
+
+::::: {.two-col .bigmath}
+::: {.rule}
+[Counting]{.rule-head}
+
+$$\int_0^1(u-\bar u)\,dx=2,\quad\int_0^1(d-\bar d)\,dx=1,\quad\int_0^1(s-\bar s)\,dx=0$$
+:::
+
+::: {.rule}
+[Momentum]{.rule-head}
+
+$$\sum_q\int_0^1x\,(q+\bar q)\,dx+\int_0^1x\,g(x)\,dx=1$$
+:::
+:::::
+
+Data: $\int F_2^{ep}dx\approx0.18$, $\int F_2^{en}dx\approx0.12$. With $f_q=\int x(q+\bar q)\,dx$, $s$ neglected:
+
+$$\tfrac49f_u+\tfrac19f_d=0.18,\quad\tfrac49f_d+\tfrac19f_u=0.12\quad\Rightarrow\quad f_u\approx0.36,\ f_d\approx0.18$$
+
+::: {.statement-box}
+Quarks carry only about **half** of the proton momentum. The rest: **gluons**, neutral, invisible to the photon.
+:::
+
+::::
+
+::: {.notes}
+Board, 5 minutes, the second highlight of the consolidation. Shortcut: ∫(F₂ᵖ + F₂ⁿ) dx = (5/9)(f_u + f_d) → f_u + f_d = (9/5) × 0.30 = 0.54. The widget's sum-rules box (preset 6) shows the same numbers for the toy parametrisation: 0.176, 0.121, 0.54. The first evidence for gluons, ten years before the three-jet events at PETRA (1979).
+:::
+
+## Two more tests of the quark picture
+
+:::: {.slide-body}
+
+::::: {.two-col}
+::: {.rule}
+[F₂ⁿ/F₂ᵖ]{.rule-head}
+
+Quark model: $\frac14\le F_2^{en}/F_2^{ep}\le4$.
+
+$x\to0$: sea dominates, ratio $\to1$.
+$x\to1$: $u$ dominates, ratio $\to\frac14$.
+
+Data: from $\approx1$ down to $\approx0.3$–$0.4$ at large $x$.
+:::
+
+::: {.rule}
+[Gottfried sum]{.rule-head}
+
+$$\int_0^1\frac{F_2^{ep}-F_2^{en}}{x}\,dx=\frac13+\frac23\int_0^1(\bar u-\bar d)\,dx$$
+
+Symmetric sea: $\frac13$. NMC: $0.235\pm0.026$.
+:::
+:::::
+
+::: {.take-home}
+$\bar d>\bar u$ in the proton (E866, Drell–Yan: $\int(\bar d-\bar u)\,dx\approx0.12$): the sea is not just gluon splitting.
+:::
+
+::::
+
+::: {.notes}
+3 minutes, can be shortened. Thomson problem 8.6 is the ratio. Bound: F₂ⁿ/F₂ᵖ = (u + 4d)/(4u + d) for valence only, between 1/4 (d = 0) and 4 (u = 0). The Gottfried deficit is a real non-perturbative effect: a pion cloud (p → nπ⁺) carries d̄. Widget: tick "d̄ > ū" in preset 6 and read the box.
+:::
+
+## Parton distributions today
+
+::: {.slide-refs}
+Original figure, toy parametrisation
+:::
+
+:::: {.slide-body .short-visual}
+
+::::: {.picture-layout}
+::: {.picture-copy}
+Valence: peak near $x\approx0.2$.
+
+Small $x$: sea and gluons dominate.
+
+**Scaling violations**: at small $x$, $F_2$ grows with $Q^2$; at large $x$ it falls. A quark radiates gluons: QCD.
+
+::: {.check}
+HERA ($\sqrt s=320$ GeV): down to $x\sim10^{-5}$.
+:::
+:::
+
+::: {.picture-visual}
+![Momentum distributions x times f of x versus x on a logarithmic axis: up valence peaking near 0.2, down valence about half as large, the sea rising steeply at small x, and the gluon distribution divided by ten also rising steeply](figures/pdfs.svg)
+:::
+:::::
+
+::::
+
+::: {.notes}
+3 minutes. Modern PDFs (CT, MSHT, NNPDF) come from global fits of DIS, Drell–Yan and LHC jets; every LHC cross section starts from them. Scaling violations are logarithmic in Q²: the pixel resolves a quark into quark + gluon (DGLAP evolution). Teaser for Lecture 18 (running coupling). Widget: preset 6, tick "QCD scaling violations" and sweep Q² in log x.
+:::
+
+## Take-home messages
+
+:::: {.slide-body}
+
+- Elastic: one variable, $x=1$. Inelastic: two variables, $(x,Q^2)$, and two structure functions $F_1$, $F_2$.
+- $F(Q^2)$ falls for a smooth cloud. For point-like constituents the strength moves from $x=1$ to $x=m/M$ and stays: $Z^2\to\sum e_i^2$.
+- Bjorken scaling, $F_2(x,Q^2)\approx F_2(x)$: point-like constituents. Callan–Gross, $2xF_1=F_2$: spin ½.
+- Parton model: $\xi=x$ and $F_2=x\sum_q e_q^2\,q(x)$.
+- Sum rules: valence $uud$; quarks carry about half the momentum, gluons the rest.
+
+::::
+
+## Exit questions
+
+:::: {.slide-body}
+
+1. Show that $W^2=M^2+Q^2(1-x)/x$. Why is $x=1$ elastic?
+2. A nucleus of $A$ nucleons: where in $x$ (defined with $M_A$) is the quasi-elastic peak? What sets its width?
+3. Why does Bjorken scaling imply point-like constituents?
+4. $\int F_2^{ep}dx=0.18$ and $\int F_2^{en}dx=0.12$. What fraction of the proton's momentum do the quarks carry?
+
+::::
+
+::: {.notes}
+Answers: (1) W² = (p + q)² = M² + 2p·q − Q² and 2p·q = Q²/x. W = M ⇔ x = 1. (2) x ≈ m_N/M_A ≈ 1/A; width ≈ p_F/M_A, from the Fermi motion. (3) A size R enters only through Q²R²; no Q² dependence means no size. (4) (9/5)(0.18 + 0.12) = 0.54.
+:::
+
+## Next time and reading
+
+:::: {.slide-body}
+
+**Reading:** Thomson, *Modern Particle Physics*, Chapter 8.
+
+**Next (Tue 8 Dec):** symmetries of the quark model (Thomson Ch. 9). Today: quarks seen as point-like partons. Next: quarks as the building blocks of hadrons.
+
+::: {.check}
+Sheet 7 due 8 Dec. Class problem 2: inelastic kinematics, ξ = x, and scaling. Homework 5 (Thomson 8.8): HERA kinematics.
+:::
+
+::::
+
+## Backup {.section-title visibility="uncounted"}
+
+## Backup · The hadronic tensor {visibility="uncounted"}
+
+:::: {.slide-body}
+
+$|\mathcal M|^2\propto L_{\mu\nu}W^{\mu\nu}$. Lorentz invariance, parity, $q_\mu W^{\mu\nu}=0$ leave two functions:
+
+$$W^{\mu\nu}=\Big(-g^{\mu\nu}+\frac{q^\mu q^\nu}{q^2}\Big)W_1(\nu,Q^2)+\Big(p^\mu-\frac{p\cdot q}{q^2}q^\mu\Big)\Big(p^\nu-\frac{p\cdot q}{q^2}q^\nu\Big)\frac{W_2(\nu,Q^2)}{M^2}$$
+
+::: {.eq-box}
+$$\frac{d^2\sigma}{d\Omega\,dE'}=\frac{\alpha^2}{4E^2\sin^4\frac\theta2}\Big[W_2\cos^2\frac\theta2+2W_1\sin^2\frac\theta2\Big],\qquad F_1=MW_1,\ F_2=\nu W_2$$
+:::
+
+::::
+
+::: {.notes}
+Thomson 8.2 derives the x, Q² form by generalising the elastic result instead. The lab form is the one used by SLAC; compare with Mott × [ … ] of the Rosenbluth formula.
+:::
+
+## Backup · Bloom–Gilman duality {visibility="uncounted"}
+
+:::: {.slide-body}
+
+::: {.statement-box}
+Averaged over each resonance bump, the resonance region follows the deep-inelastic $F_2(x)$ at the same $x$.
+:::
+
+::::: {.two-col}
+::: {.rule}
+[Observation]{.rule-head}
+
+Bloom and Gilman (1970): resonance peaks slide along the scaling curve as $Q^2$ changes.
+:::
+
+::: {.rule}
+[Meaning]{.rule-head}
+
+Hadrons (resonances) and quarks (partons) are two descriptions of the same strength: the sum rule holds bump by bump.
+:::
+:::::
+
+::::
+
+## Backup · References {.references visibility="uncounted"}
+
+:::: {.slide-body}
+
+M. Thomson, *Modern Particle Physics*, Cambridge University Press (2013), Chapter 8. F. Halzen, A. D. Martin, *Quarks and Leptons*, Wiley (1984), Chapter 9.
+
+E. D. Bloom *et al.*, Phys. Rev. Lett. **23** (1969) 930 · M. Breidenbach *et al.*, Phys. Rev. Lett. **23** (1969) 935 · J. I. Friedman, Rev. Mod. Phys. **63** (1991) 615.
+
+J. D. Bjorken, Phys. Rev. **179** (1969) 1547 · R. P. Feynman, Phys. Rev. Lett. **23** (1969) 1415 · C. G. Callan, D. J. Gross, Phys. Rev. Lett. **22** (1969) 156.
+
+K. W. McVoy, L. Van Hove, Phys. Rev. **125** (1962) 1034 · E. D. Bloom, F. J. Gilman, Phys. Rev. Lett. **25** (1970) 1140.
+
+M. Arneodo *et al.* (NMC), Phys. Rev. D **50** (1994) R1 · R. S. Towell *et al.* (E866), Phys. Rev. D **64** (2001) 052002 · H1 and ZEUS, Eur. Phys. J. C **75** (2015) 580.
+
+::::
