@@ -189,6 +189,19 @@ and proton-radius explorers.
 [Download PDF](slides/lectures/Lecture_12/Lecture_12.pdf){.chip download="Lecture_12.pdf"}
 :::
 
+::: {.course-card}
+[Lecture 13 · Form factors]{.card-tag}
+
+### Form factors and the size of the proton
+
+Form factors as a diffraction picture: rings on a wall behind a disk, minima at
+fixed momentum transfer, the radius from the slope at Q² = 0, G_E and G_M, the
+Rosenbluth formula and the proton radius puzzle, with an interactive diffraction explorer.
+
+[Open slides](slides/lectures/Lecture_13/Lecture_13.qmd){.btn-main}
+[Download PDF](slides/lectures/Lecture_13/Lecture_13.pdf){.chip download="Lecture_13.pdf"}
+:::
+
 
 ::::
 
