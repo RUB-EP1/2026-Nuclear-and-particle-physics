@@ -36,25 +36,11 @@ main{display:grid;grid-template-columns:1fr 1.35fr;grid-template-rows:auto auto;
 canvas{width:100%;display:block}
 #pic,#qplot{height:300px}
 #spec{height:330px}
-.spanl{grid-column:1/3;display:grid;grid-template-columns:1fr 330px;gap:26px}
-.legend{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--muted);margin-top:2px}
-.legend i{display:inline-block;width:24px;height:0;border-top:4px solid;vertical-align:middle;margin-right:6px}
-.legend .d{border-top-style:dashed}
-.legend b{display:inline-block;width:20px;height:12px;vertical-align:middle;margin-right:6px}
-.sums{font-size:16px;line-height:1.35;border:1px solid #dde5eb;border-radius:6px;padding:10px 14px;align-self:start}
-.sums h3{font-size:17px;margin:0 0 6px}
-.sums table{border-collapse:collapse;width:100%}
-.sums td{padding:2px 0;vertical-align:top}
-.sums td.v{text-align:right;color:var(--blue);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:8px}
-.sums .ref{color:var(--muted);font-size:14px}
-.bar{display:flex;height:22px;border-radius:4px;overflow:hidden;margin:8px 0 3px}
-.bar span{display:block;height:100%}
-.barlg{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:13px;color:var(--muted)}
-.barlg b{display:inline-block;width:11px;height:11px;margin-right:4px;vertical-align:-1px}
+.spanl{grid-column:1/3}
 footer{margin-top:6px;font-size:13px;color:var(--muted);border-top:1px solid #dde5eb;padding-top:6px;line-height:1.3}
 button:focus-visible,input:focus-visible{outline:3px solid #007dc5;outline-offset:3px}
-@media(min-width:1700px){:root{font-size:23px}body{padding:14px 40px 6px}h1{font-size:38px}header p{font-size:21px}.layout{grid-template-columns:410px 1fr;gap:34px}label{font-size:19px;margin-bottom:8px}.check{font-size:19px}.check input{width:23px;height:23px}.choices button,.row button{font-size:18px;padding:6px 5px}.choices.one button{padding:3px 12px}.group{font-size:17px}.hint{font-size:17px}.ptitle{font-size:20px}#pic,#qplot{height:340px}#spec{height:345px}.spanl{grid-template-columns:1fr 410px}.legend{font-size:17px}.sums{font-size:19px}.sums h3{font-size:20px}.sums .ref{font-size:16px}.barlg{font-size:16px}footer{font-size:14px}}
-@media(max-width:900px){body{padding:14px}.layout,main,.spanl{grid-template-columns:1fr}.spanl{grid-column:auto}aside{border:0;padding:0}}
+@media(min-width:1700px){:root{font-size:23px}body{padding:14px 40px 6px}h1{font-size:38px}header p{font-size:21px}.layout{grid-template-columns:410px 1fr;gap:34px}label{font-size:19px;margin-bottom:8px}.check{font-size:19px}.check input{width:23px;height:23px}.choices button,.row button{font-size:18px;padding:6px 5px}.choices.one button{padding:3px 12px}.group{font-size:17px}.hint{font-size:17px}.ptitle{font-size:20px}#pic,#qplot{height:370px}#spec{height:385px}footer{font-size:14px}}
+@media(max-width:900px){body{padding:14px}.layout,main{grid-template-columns:1fr}.spanl{grid-column:auto}aside{border:0;padding:0}}
 </style>
 <header><h1>Structure explorer: from F(Q²) to F₂(x)</h1><p>what the photon sees as Q² grows: elastic peak at x = 1, constituents at x = m/M</p></header>
 <div class="layout">
@@ -86,13 +72,10 @@ button:focus-visible,input:focus-visible{outline:3px solid #007dc5;outline-offse
 </aside>
 <main>
   <div><p class="ptitle">The target <span id="picT"></span></p><canvas id="pic" role="img" aria-label="Cartoon of the target: cloud, constituents, their motion, and the resolution of the photon"></canvas></div>
-  <div><p class="ptitle">Strength versus Q² <span>(number-weighted, summed over energy transfer)</span></p><canvas id="qplot" role="img" aria-label="Elastic and inelastic strength versus momentum transfer squared"></canvas>
-    <div class="legend"><span><i style="border-color:#007dc5"></i>elastic Z²|F|²</span><span><i style="border-color:#c86418"></i>inelastic (constituents knocked out)</span><span><i class="d" style="border-color:#12202d"></i>sum</span></div></div>
+  <div><p class="ptitle">Strength versus Q² <span>(number-weighted, summed over energy transfer)</span></p><canvas id="qplot" role="img" aria-label="Elastic and inelastic strength versus momentum transfer squared"></canvas></div>
   <div class="spanl">
     <div><p class="ptitle" id="specT">Spectrum at fixed Q²</p><canvas id="spec" role="img" aria-label="Structure function or response versus x, energy transfer or invariant mass at the chosen Q squared"></canvas>
-      <div class="choices four" id="axes" style="margin-top:4px"><button data-a="x">x</button><button data-a="logx">x (log)</button><button data-a="nu">ν = E − E′</button><button data-a="W">W</button></div>
-      <div class="legend"><span><i style="border-color:#007dc5"></i>elastic (x = 1)</span><span><i style="border-color:#c86418"></i>target</span><span id="lgN"><i class="d" style="border-color:#23734e"></i>other nucleon (isospin)</span><span id="lgK"><b style="background:#e6ebef"></b>W &lt; 2 GeV (resonances) &nbsp;<b style="background:#c9d3db"></b>W &lt; M + m<sub>π</sub></span><span id="lgB"><b style="background:#f3e3d6"></b>y &gt; 1 at HERA</span></div></div>
-    <div class="sums" id="sums"></div>
+      <div class="choices four" id="axes" style="margin-top:4px"><button data-a="x">x</button><button data-a="logx">x (log)</button><button data-a="nu">ν = E − E′</button><button data-a="W">W</button></div></div>
   </div>
 </main>
 </div>
@@ -270,7 +253,7 @@ function drawPic(m) {
 function drawQ(m) {
   const { c, w, h, fs } = setup($("qplot"));
   const l = fs * 3.6, r = w - 14, t = fs * 2.2, b = h - fs * 2.6;
-  const x0 = -3, x1 = 2, top = Math.ceil(Math.log10(Math.max(m.Z * m.Z, m.sumE2) * 1.0001) + 0.3), y0 = top - 5;
+  const x0 = -3, x1 = 2, top = Math.ceil(Math.log10(Math.max(m.Z * m.Z, m.sumE2) * 1.0001) + 1.3), y0 = top - 6;      // top decade(s) free for the legend
   const X = (lq) => l + (lq - x0) / (x1 - x0) * (r - l), Y = (v) => t + (top - Math.log10(Math.max(v, 1e-30))) / (top - y0) * (b - t);
   c.font = `${fs}px Helvetica Neue,Arial`; c.strokeStyle = GRID; c.lineWidth = 1; c.fillStyle = INK;
   for (let e = x0; e <= x1; e++) { c.beginPath(); c.moveTo(X(e), t); c.lineTo(X(e), b); c.stroke(); c.textAlign = "center"; c.fillText(e >= 0 ? String(10 ** e) : "10" + sup(e), X(e), b + fs * 1.15); }
@@ -293,9 +276,11 @@ function drawQ(m) {
   const lq = Math.log10(m.Q2);
   c.strokeStyle = ORANGE; c.lineWidth = 1.5; c.setLineDash([4, 5]); c.beginPath(); c.moveTo(X(lq), t); c.lineTo(X(lq), b); c.stroke(); c.setLineDash([]);
   for (const [v, col] of [[m.el(m.Q2), BLUE], [m.inel(m.Q2), ORANGE]]) if (v > 10 ** y0) { c.fillStyle = col; c.beginPath(); c.arc(X(lq), Y(v), 6, 0, 6.3); c.fill(); }
-  c.textAlign = "left"; c.font = `600 ${fs}px Helvetica Neue,Arial`; c.fillStyle = INK;
-  const lab = m.t === "C" ? `Z² = 36 → Z = 6` : m.t === "n" ? "Σe² = 2/3,  Z = 0" : m.t === "point" ? "point: |F|² = 1" : "Z² = Σe² = 1";
-  c.fillText(lab, l + 10, b - 10);
+  const items = [];
+  if (m.Z > 0) items.push(["line", BLUE, "elastic Z²|F|²"]);
+  if (m.t !== "point") items.push(["line", ORANGE, "inelastic (knocked out)"]);
+  items.push(["dash", INK, "sum"]);
+  legend(c, r, t, [items], fs);
 }
 
 // ---------------------------------------------------------------- panel 3: spectrum
@@ -321,7 +306,7 @@ function drawSpec(m) {
   ref.forEach((p) => { ymax = Math.max(ymax, p[1]); });
   const cur = sample((x, u) => val(x, u, m.t));
   cur.forEach((p) => { ymax = Math.max(ymax, p[1]); });
-  if (ymax <= 0) ymax = 1; ymax *= 1.18;
+  if (ymax <= 0) ymax = 1; ymax *= 1.6;          // top third stays free for the legend
   const Y = (v) => b - Math.min(v / ymax, 1.04) * (b - t);
   // shaded regions (proton/neutron only)
   const band = (xa, xb, col) => { if (xb <= xa) return; let ua = uOf(xa), ub = uOf(xb); if (ua > ub) [ua, ub] = [ub, ua]; ua = Math.max(ua, u0); ub = Math.min(ub, u1); if (ub > ua) { c.fillStyle = col; c.fillRect(X(ua), t, X(ub) - X(ua), b - t); } };
@@ -344,7 +329,7 @@ function drawSpec(m) {
   // δ-functions: drawn as arrows, weight written next to them
   const spike = (x, weight, col, text) => {
     const u = uOf(x); if (u < u0 || u > u1 || weight <= 0) return;
-    const hgt = Math.min(b - t - fs * 2.6, (b - t) * (0.12 + 0.88 * Math.min(1, weight / Math.max(1e-9, m.Z * m.Z || m.deltaW || 1))));
+    const hgt = (b - t) * (0.08 + 0.55 * Math.min(1, weight / Math.max(1e-9, m.Z * m.Z || m.deltaW || 1)));
     arrow(c, X(u), b, X(u), b - hgt, col, 4);
     c.fillStyle = col; c.font = `600 ${fs}px Helvetica Neue,Arial`; c.textAlign = X(u) > (l + r) * 0.62 ? "right" : "left";
     c.fillText(text, X(u) + (c.textAlign === "right" ? -10 : 10), b - hgt + fs * 0.9);
@@ -352,28 +337,41 @@ function drawSpec(m) {
   if (m.Z > 0) spike(0.99999, m.el(Q2), BLUE, `elastic: ${m.Z === 6 ? "36" : ""}|F|²${m.Z === 6 ? "" : ""} = ${fmt(m.el(Q2))}`);
   if (m.deltaVal) spike(m.mv, m.deltaW * m.D(Q2), ORANGE, `${m.t === "C" ? "6 protons" : "quarks"} at x = ${fmt(m.mv)}: ${fmt(m.deltaW * m.D(Q2))}`);
   $("specT").innerHTML = `Spectrum at Q² = ${fmt(Q2)} GeV² <span style="color:#5e6e7b;font-weight:400">(arrows: δ-functions, height ∝ weight)</span>`;
-  $("lgN").style.display = nuc && !m.deltaVal ? "" : "none";
-  $("lgN").lastChild.textContent = m.t === "p" ? "neutron (isospin)" : "proton (isospin)";
-  $("lgK").style.display = nuc ? "" : "none";
+  const name = { p: "proton", n: "neutron", C: "¹²C", point: "point" }[m.t];
+  const row1 = [];
+  if (m.Z > 0) row1.push(["arrow", BLUE, "elastic (x = 1)"]);
+  if (m.t !== "point") row1.push([m.deltaVal ? "arrow" : "line", ORANGE, name]);
+  if (nuc && !m.deltaVal) row1.push(["dash", GREEN, (m.t === "p" ? "neutron" : "proton") + " (isospin)"]);
+  if (m.t !== "point" && !m.deltaVal) row1.push(["dash", "#c5ced6", "Q² → ∞"]);
+  const row2 = [];
+  if (nuc) row2.push(["band", "#e6ebef", "W < 2 GeV (resonances)"], ["band", "#c9d3db", "W < M + mπ"]);
+  if (xmin < 1) row2.push(["band", "#f3e3d6", "y > 1 at HERA"]);
+  legend(c, r, t, row2.length ? [row1, row2] : [row1], fs);
+}
+// Legend drawn inside the plot, anchored to its top-right corner (fixed position).
+// rows: arrays of [kind, colour, label], kind ∈ line | dash | arrow | band.
+function legend(c, r, t, rows, fs) {
+  const f = Math.round(fs * 0.85), sw = f * 1.7, gap = f * 1.1, lh = f * 1.45, pad = f * 0.45;
+  c.font = `${f}px Helvetica Neue,Arial`;
+  const widths = rows.map((row) => row.reduce((a, it) => a + sw + 6 + c.measureText(it[2]).width + gap, -gap));
+  const W = Math.max(...widths) + 2 * pad, H = rows.length * lh + pad;
+  const x0 = r - W - 6, y0 = t + 6;
+  c.fillStyle = "rgba(255,255,255,.92)"; c.fillRect(x0, y0, W, H);
+  c.strokeStyle = "#dde5eb"; c.lineWidth = 1; c.strokeRect(x0, y0, W, H);
+  rows.forEach((row, j) => {
+    let x = x0 + W - pad - widths[j]; const y = y0 + pad + lh * (j + 0.5);
+    for (const [kind, col, label] of row) {
+      c.save();
+      if (kind === "band") { c.fillStyle = col; c.fillRect(x, y - f * 0.4, sw, f * 0.8); }
+      else if (kind === "arrow") arrow(c, x + sw / 2, y + f * 0.5, x + sw / 2, y - f * 0.55, col, 2.5);
+      else { c.strokeStyle = col; c.lineWidth = 3.5; c.setLineDash(kind === "dash" ? [6, 4] : []); c.beginPath(); c.moveTo(x, y); c.lineTo(x + sw, y); c.stroke(); }
+      c.restore();
+      c.font = `${f}px Helvetica Neue,Arial`; c.fillStyle = "#3e4b57"; c.textAlign = "left"; c.fillText(label, x + sw + 6, y + f * 0.35);
+      x += sw + 6 + c.measureText(label).width + gap;
+    }
+  });
 }
 function niceStep(raw) { const e = 10 ** Math.floor(Math.log10(raw)), q = raw / e; return (q < 1.5 ? 1 : q < 3.5 ? 2 : q < 7.5 ? 5 : 10) * e; }
-
-// ---------------------------------------------------------------- sum rules
-function drawSums(m) {
-  const el = $("sums");
-  if (m.t === "point") { el.innerHTML = `<h3>Point charge</h3><p>F(Q²) = 1 at every Q². Nothing to knock out: F₂ = δ(1 − x).</p><p class="ref">A Dirac proton: G<sub>E</sub> = G<sub>M</sub> = 1 (Lecture 13).</p>`; return; }
-  if (m.t === "C") { el.innerHTML = `<h3>Coulomb sum rule</h3><table><tr><td>elastic, Q² → 0</td><td class="v">Z² = 36</td></tr><tr><td>knocked-out protons, large Q²</td><td class="v">Z = 6</td></tr><tr><td>at this Q²: elastic</td><td class="v">${fmt(m.el(m.Q2))}</td></tr><tr><td>quasi-elastic</td><td class="v">${fmt(m.inel(m.Q2))}</td></tr></table><p class="ref">Coherent: amplitudes add (Z²). Incoherent: probabilities add (Z). Peak at x = m<sub>N</sub>/M<sub>A</sub> ≈ 1/12, width = Fermi motion (k<sub>F</sub> ≈ 0.22 GeV).</p>`; return; }
-  const I = m.I, tot = I.uv + I.dv + I.sea + I.glue;
-  const seg = (v, col) => `<span style="width:${(v / tot * 100).toFixed(2)}%;background:${col}"></span>`;
-  el.innerHTML = `<h3>Sum rules (partons, large Q²)</h3><table>
-    <tr><td>∫(u − ū) dx, ∫(d − d̄) dx</td><td class="v">2, 1</td></tr>
-    <tr><td>∫F₂ᵖ dx <span class="ref">(data ≈ 0.18)</span></td><td class="v">${I.p.toFixed(3)}</td></tr>
-    <tr><td>∫F₂ⁿ dx <span class="ref">(data ≈ 0.12)</span></td><td class="v">${I.n.toFixed(3)}</td></tr>
-    <tr><td>quark momentum ≈ <sup>9</sup>⁄<sub>5</sub>(∫F₂ᵖ + ∫F₂ⁿ)</td><td class="v">${(1.8 * (I.p + I.n)).toFixed(2)}</td></tr>
-    <tr><td>Gottfried ∫(F₂ᵖ − F₂ⁿ) dx/x <span class="ref">(NMC 0.235 ± 0.026)</span></td><td class="v">${I.got.toFixed(3)}</td></tr></table>
-    <div class="bar">${seg(I.uv, RED)}${seg(I.dv, GREEN)}${seg(I.sea, SEA)}${seg(I.glue, GLUE)}</div>
-    <div class="barlg"><span><b style="background:${RED}"></b>u<sub>v</sub> ${I.uv.toFixed(2)}</span><span><b style="background:${GREEN}"></b>d<sub>v</sub> ${I.dv.toFixed(2)}</span><span><b style="background:${SEA}"></b>sea ${I.sea.toFixed(2)}</span><span><b style="background:${GLUE}"></b>gluons ${I.glue.toFixed(2)}</span></div>`;
-}
 
 // ---------------------------------------------------------------- hints, presets, wiring
 function hint(m) {
@@ -415,7 +413,7 @@ function update() {
   document.querySelectorAll("#axes button").forEach((b) => b.classList.toggle("on", b.dataset.a === S.axis));
   document.querySelectorAll("#presets button").forEach((b) => b.classList.toggle("on", +b.dataset.p === S.preset));
   $("hint").textContent = hint(m);
-  drawPic(m); drawQ(m); drawSpec(m); drawSums(m);
+  drawPic(m); drawQ(m); drawSpec(m);
 }
 document.querySelectorAll("#presets button").forEach((b) => b.addEventListener("click", () => applyPreset(+b.dataset.p)));
 document.querySelectorAll("#targets button").forEach((b) => b.addEventListener("click", () => {

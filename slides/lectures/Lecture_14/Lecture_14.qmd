@@ -500,7 +500,7 @@ The shape of $F_2(x)$ is a momentum distribution: who carries which fraction of 
 ::::
 
 ::: {.notes}
-8 minutes. Use the lower panel now. (1) Preset 3: press "sweep Q²". The blue elastic arrow shrinks, the orange arrow at x = ⅓ grows to ⅓ and stays. (2) Switch the axis to ν and sweep again: the peaks run away (ν = Q²/2m), in x they stand still. (3) Preset 4, bound quarks: the peak is smeared; the width does not change with Q² in x. Grey band: W < 2 GeV, resonance region; at small Q² the quark peak sits inside it (DIS needs Q² ≳ 1 GeV²). (4) Increase "size of each constituent": the orange line in the upper panel now falls too. Extended constituents break scaling. Preset 2 is the extreme case. (5) Preset 7, ¹²C: quasi-elastic peak at x ≈ 1/12, falling with Q² because nucleons have a size: the nucleus scales only until the pixel resolves the nucleons. (6) Preset 5 and 6: gluons pull the valence peak to smaller x; log x shows the sea. The sum-rules box comes back in section 6.
+8 minutes. Use the lower panel now. (1) Preset 3: press "sweep Q²". The blue elastic arrow shrinks, the orange arrow at x = ⅓ grows to ⅓ and stays. (2) Switch the axis to ν and sweep again: the peaks run away (ν = Q²/2m), in x they stand still. (3) Preset 4, bound quarks: the peak is smeared; the width does not change with Q² in x. Grey band: W < 2 GeV, resonance region; at small Q² the quark peak sits inside it (DIS needs Q² ≳ 1 GeV²). (4) Increase "size of each constituent": the orange line in the upper panel now falls too. Extended constituents break scaling. Preset 2 is the extreme case. (5) Preset 7, ¹²C: quasi-elastic peak at x ≈ 1/12, falling with Q² because nucleons have a size: the nucleus scales only until the pixel resolves the nucleons. (6) Preset 5 and 6: gluons pull the valence peak to smaller x; log x shows the sea.
 :::
 
 ## 5 · Bjorken scaling and the parton model {.section-title}
@@ -793,7 +793,7 @@ Quarks carry only about **half** of the proton momentum. The rest: **gluons**, n
 ::::
 
 ::: {.notes}
-Board, 5 minutes, the second highlight of the consolidation. Shortcut: ∫(F₂ᵖ + F₂ⁿ) dx = (5/9)(f_u + f_d) → f_u + f_d = (9/5) × 0.30 = 0.54. The widget's sum-rules box (preset 6) shows the same numbers for the toy parametrisation: 0.176, 0.121, 0.54. The first evidence for gluons, ten years before the three-jet events at PETRA (1979).
+Board, 5 minutes, the second highlight of the consolidation. Shortcut: ∫(F₂ᵖ + F₂ⁿ) dx = (5/9)(f_u + f_d) → f_u + f_d = (9/5) × 0.30 = 0.54. The toy parametrisation of the widget (preset 6) gives 0.176, 0.121 and 0.54. The first evidence for gluons, ten years before the three-jet events at PETRA (1979).
 :::
 
 ## Two more tests of the quark picture
@@ -828,7 +828,7 @@ $\bar d>\bar u$ in the proton (E866, Drell–Yan: $\int(\bar d-\bar u)\,dx\appro
 ::::
 
 ::: {.notes}
-3 minutes, can be shortened. Thomson problem 8.6 is the ratio. Bound: F₂ⁿ/F₂ᵖ = (u + 4d)/(4u + d) for valence only, between 1/4 (d = 0) and 4 (u = 0). The Gottfried deficit is a real non-perturbative effect: a pion cloud (p → nπ⁺) carries d̄. Widget: tick "d̄ > ū" in preset 6 and read the box.
+3 minutes, can be shortened. Thomson problem 8.6 is the ratio. Bound: F₂ⁿ/F₂ᵖ = (u + 4d)/(4u + d) for valence only, between 1/4 (d = 0) and 4 (u = 0). The Gottfried deficit is a real non-perturbative effect: a pion cloud (p → nπ⁺) carries d̄. Widget: tick "d̄ > ū" in preset 6 and compare the proton and neutron curves at small x.
 :::
 
 ## Parton distributions today

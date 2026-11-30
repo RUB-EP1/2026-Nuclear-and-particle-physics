@@ -22,6 +22,7 @@ Both are self-contained, no external requests; posters are headless-Chrome scree
   - Elastic strength (Σeᵢ)² f² f_c², inelastic strength Σeᵢ² (1 − f²) f_c² (closure, McVoy–Van Hove), with f the cloud form factor (dipole of the chosen rms; ¹²C: harmonic oscillator, a = 1.64 fm) and f_c the constituent's own dipole form factor.
   - The inelastic strength is spread in x by a Beta distribution with mean m/M and width σ_p/M (so σ_p is a momentum spread, the same knob for quarks and for Fermi motion in carbon).
   - Gluon and sea momentum fractions are sliders; the realistic preset uses x u_v ∝ x^0.65 (1 − x)³, x d_v ∝ x^0.65 (1 − x)⁴, x q̄ ∝ x^−0.2 (1 − x)⁷, with momentum fractions 0.28, 0.115, 0.16 (sea), 0.445 (gluons). This gives ∫F₂ᵖ = 0.176 and ∫F₂ⁿ = 0.121 (data ≈ 0.18, 0.12).
+  - Legends are drawn inside the plots at a fixed top-right position; the y ranges leave headroom for them. No sum-rules panel (kept in the slides).
   - Options: d̄ − ū with ∫ = 0.12 (E866), schematic scaling violations F₂ × (Q²/10 GeV²)^λ(x).
   - The spectrum can be shown in x, log x, ν or W; shaded: W < 2 GeV, W < M + m_π, and y > 1 at HERA.
   - Illustrative toy, not a fit; G_E = G_M and spin terms ignored.
