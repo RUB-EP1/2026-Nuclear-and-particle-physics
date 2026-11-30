@@ -278,7 +278,7 @@ Class work: left- and right-handed spinors, $g=2$, and the proton size from Jeff
 :::
 
 ::: {.course-card}
-[Sheet 7 · Nov 27 → Dec 4]{.card-tag}
+[Sheet 7 · Dec 1 → Dec 8]{.card-tag}
 
 ### Exercise 7
 
