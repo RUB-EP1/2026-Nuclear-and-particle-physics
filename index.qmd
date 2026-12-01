@@ -202,6 +202,20 @@ Rosenbluth formula and the proton radius puzzle, with an interactive diffraction
 [Download PDF](slides/lectures/Lecture_13/Lecture_13.pdf){.chip download="Lecture_13.pdf"}
 :::
 
+::: {.course-card}
+[Lecture 14 · Deep inelastic scattering]{.card-tag}
+
+### Breaking the proton: partons
+
+From e⁻μ⁻ to e⁻p and the magnetic moment, inelastic kinematics (Q², x, ν, y),
+the structure functions F₁ and F₂, Bjorken scaling and Feynman's partons,
+Callan–Gross, and what the parton densities count: u and d, proton and neutron,
+and the sum rules, with interactive kinematics and structure explorers.
+
+[Open slides](slides/lectures/Lecture_14/Lecture_14.qmd){.btn-main}
+[Download PDF](slides/lectures/Lecture_14/Lecture_14.pdf){.chip download="Lecture_14.pdf"}
+:::
+
 
 ::::
 
