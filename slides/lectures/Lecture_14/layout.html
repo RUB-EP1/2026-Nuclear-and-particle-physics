@@ -1,4 +1,16 @@
 <script>
+// Kinematic knobs in colour: theta in red on slides with class tint-theta (elastic), theta and nu (orange) on tint-vars.
+// (Pandoc's MathML drops \color, so the identifiers are tagged here.)
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll("section.tint-theta mi, section.tint-vars mi").forEach((mi) => {
+    if (mi.textContent === "θ") mi.classList.add("v-theta");
+  });
+  document.querySelectorAll("section.tint-vars mi").forEach((mi) => {
+    if (mi.textContent === "ν") mi.classList.add("v-nu");
+  });
+});
+</script>
+<script>
 // Chrome's MathML does not stretch the \overline accent (a macron glyph), so the bar over
 // |M|^2 stays glyph-wide. Mark those accents; lecture.css draws the bar as a top border.
 document.addEventListener("DOMContentLoaded", () => {
@@ -87,12 +99,12 @@ window.addEventListener('load', () => {
   let section = 'Recap';
   // Backup slides are uncounted, so Reveal.getSlides() skips them; walk the DOM instead.
   document.querySelectorAll('.reveal .slides > section').forEach(s => {
-    if (s.classList.contains('section-title')) section = s.querySelector('h2').textContent;
+    if (s.classList.contains('section-title')) section = s.querySelector('h2').innerHTML;
     s.dataset.lectureSection = section;
   });
   const update = () => {
     const label = document.querySelector('.deck-footer span:nth-child(2)');
-    if (label) label.textContent = Reveal.getCurrentSlide().dataset.lectureSection;
+    if (label) label.innerHTML = Reveal.getCurrentSlide().dataset.lectureSection;  // keeps <sub> in titles
   };
   Reveal.on('slidechanged', update); update();
 });

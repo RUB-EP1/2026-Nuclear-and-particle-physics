@@ -165,3 +165,45 @@
 /* Lecture 12: formula above a plot (Rosenbluth). */
 .reveal .short-visual .picture-visual img{height:500px}
 .reveal .short-visual>math[display="block"]{margin:0 0 .2em}
+
+/* Lecture 14: kinematic plane next to the spectrum. */
+.reveal .plane-layout{display:grid;grid-template-columns:minmax(0,.57fr) minmax(0,.43fr);gap:36px;align-items:center;width:100%}
+.reveal .plane-left img{width:100%;max-height:790px;object-fit:contain;margin:0}
+.reveal .plane-right img{width:100%;margin:0 0 .4em}
+.reveal .plane-right p{font-size:30px;margin:.25em 0}
+.reveal .plane-right .check{font-size:28px}
+
+/* Lecture 14 opening: e-mu diagram, spinor boxes, hub of the ladder. */
+.reveal .emu-layout{grid-template-columns:minmax(0,.4fr) minmax(0,.6fr)!important}
+.reveal .emu-layout .picture-visual img{max-height:780px;width:100%}
+.reveal .emu-layout .picture-copy p{font-size:40px;margin:.4em 0}
+.reveal .emu-layout .eq-box math[display="block"]{font-size:44px!important}
+.reveal .lbl-e{color:#007dc5;font-weight:700}.reveal .lbl-g{color:#c86418;font-weight:700}.reveal .lbl-m{color:#23734e;font-weight:700}
+.reveal img.wide-figure{width:100%;max-width:1600px;display:block;margin:40px auto 30px}
+.reveal .hub{display:grid;grid-template-columns:1fr 170px 1.15fr 170px 1.2fr;grid-template-rows:auto auto auto;column-gap:14px;row-gap:6px;align-items:center;width:100%;margin-top:10px}
+.reveal .hub-box{border:2px solid #c9d4de;border-radius:14px;padding:12px 16px;background:#fff;text-align:center}
+.reveal .hub-box math[display="block"]{font-size:38px!important;margin:.2em 0}
+.reveal .hub-box p{margin:.15em 0;font-size:26px;color:#627383}
+.reveal .hub-name{display:block;font-weight:700;font-size:32px;color:#12202d;margin-bottom:4px}
+.reveal .hub-centre{grid-column:3;grid-row:1/4;border-color:#12202d;border-width:3px;background:#f4f7fa}
+.reveal .hub-mott{grid-column:1;grid-row:1}.reveal .hub-down{grid-column:1;grid-row:2}.reveal .hub-ruth{grid-column:1;grid-row:3}
+.reveal .hub-left{grid-column:2;grid-row:1/4}.reveal .hub-right{grid-column:4;grid-row:1/4}.reveal .hub-ros{grid-column:5;grid-row:1/4;border-color:#c86418}
+.reveal .hub-arrow{text-align:center;font-size:26px;color:#627383;line-height:1.25}
+.reveal .hub-arrow p{margin:0}
+.reveal .hub-glyph{display:block;font-size:84px;line-height:1;color:#12202d}
+.reveal .hub-down .hub-glyph{font-size:44px}
+
+/* Lecture 14: magnetic moment and DIS diagram slides. */
+.reveal .mm-layout{grid-template-columns:minmax(0,.56fr) minmax(0,.44fr)!important}
+.reveal .mm-layout .picture-copy p{font-size:36px;margin:.45em 0}
+.reveal .dis-layout{grid-template-columns:minmax(0,.55fr) minmax(0,.45fr)!important}
+.reveal .dis-layout .picture-copy p{font-size:36px;margin:.5em 0}
+.reveal .big-rules p{font-size:34px}
+.reveal .big-rules math[display="block"]{font-size:46px!important;margin:.35em 0}
+.reveal .mm-layout math[display="block"]{font-size:40px!important;margin:.3em 0}
+.reveal .ff-line{font-size:34px;text-align:center;margin:10px 0 24px}
+.reveal .v-theta{color:#bd3249;font-weight:700}
+.reveal .v-nu{color:#c86418;font-weight:700}
+.reveal .hub2 .hub-box math[display="block"]{font-size:35px!important}
+.reveal .hub2{grid-template-columns:1.15fr 200px 1.25fr 200px 1.15fr}
+.reveal .hub2 .hub-arrow{font-size:23px}
