@@ -154,7 +154,7 @@ sessions:
     id: Lecture_13
     title: Form factors, inelastic scattering
     reading: Ch. 7–8
-    status: given  # 30 min, then the mock exam; opens with the L12 slides not reached on 24 Nov (from slide 29)
+    status: given  # 30 min, then the mock exam (60 min); opens with the L12 slides not reached on 24 Nov (from slide 29)
     topics:
       - "Restart at L12 slide 29 (a charge cloud: the form factor)"
       - "Diffraction explorer widget: rings on a wall behind a disk, minima at fixed qR, θ shrinks with energy while |t| stays, sharp vs smooth edge, ¹²C, ²⁰⁸Pb, proton, pp at the LHC (TOTEM dip)"
