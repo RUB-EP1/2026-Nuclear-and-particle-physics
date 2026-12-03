@@ -1377,7 +1377,7 @@ Answers: (1) W² = (p + q)² = M² + 2p·q − Q² and 2p·q = Q²/x. W = M ⇔ 
 
 **Reading:** Thomson, *Modern Particle Physics*, Chapter 8.
 
-**Next (Tue 8 Dec):** symmetries of the quark model (Thomson Ch. 9). Today: quarks seen as point-like partons. Next: quarks as the building blocks of hadrons.
+**Next (Fri 4 Dec):** symmetries of the quark model (Thomson Ch. 9). Today: quarks seen as point-like partons. Next: quarks as the building blocks of hadrons.
 
 ::: {.check}
 Sheet 7 due 8 Dec. Class problem 2: inelastic kinematics, ξ = x, and scaling. Homework 5 (Thomson 8.8): HERA kinematics.

@@ -135,7 +135,7 @@ sessions:
     id: Lecture_12
     title: Elastic scattering, form factors
     reading: Ch. 6–7
-    status: draft  # full draft; opening sections moved from L11
+    status: given  # opening sections moved from L11
     topics:
       - "Motivation: the proton radius puzzle (0.877 vs 0.842 fm)"
       - "Recap = finish L11 section 3 (not reached on 20 Nov): contracting the two tensors, the recipe, Mandelstam variables, eμ → eμ and e⁺e⁻ → μ⁺μ⁻ at high energy, crossing, how-many-diagrams quiz, standard QED processes, QED cross-section explorer widget"
@@ -151,25 +151,21 @@ sessions:
       - "Deferred to the weak interaction: γ⁵ algebra, chiral projectors, chirality vs helicity, V−A, π → eν suppression"
 
   - date: 2026-11-27
-    title: Mock exam
-    status: planned
-
-  - date: 2026-12-01
     id: Lecture_13
     title: Form factors, inelastic scattering
     reading: Ch. 7–8
-    status: draft  # opens with the L12 slides not reached on 24 Nov (from slide 29)
+    status: given  # 30 min, then the mock exam; opens with the L12 slides not reached on 24 Nov (from slide 29)
     topics:
       - "Restart at L12 slide 29 (a charge cloud: the form factor)"
       - "Diffraction explorer widget: rings on a wall behind a disk, minima at fixed qR, θ shrinks with energy while |t| stays, sharp vs smooth edge, ¹²C, ²⁰⁸Pb, proton, pp at the LHC (TOTEM dip)"
       - "Carried over from L12: radius from the slope (board), same radius different shapes, proton-radius explorer widget, why small Q², G_E and G_M, Rosenbluth, proton radius puzzle"
       - "Ends with a bridge slide to Lecture 14 (inelastic scattering)"
 
-  - date: 2026-12-04
+  - date: 2026-12-01
     id: Lecture_14
     title: Deep inelastic scattering, partons
     reading: Ch. 8
-    status: draft
+    status: given
     topics:
       - "Recap 1: structure explorer widget, how the Q² dependence encodes the structure (point, cloud, constituents)"
       - "Recap 2: elastic kinematics has one variable (E′ fixed by θ, x = 1); kinematics widget"
@@ -179,29 +175,33 @@ sessions:
       - "Bjorken scaling and the parton model (core): SLAC 1968, point-like constituents, fast-proton frame, ξ = x, F₂ = x Σ e_q² q(x), Callan–Gross"
       - "Consolidation: F₂ for p and n, isospin, sum rules (number, momentum: gluons carry about half, Gottfried and d̄ > ū), F₂ⁿ/F₂ᵖ, scaling violations as a QCD teaser"
 
-  - date: 2026-12-08
+  - date: 2026-12-04
     id: Lecture_15
     title: Symmetries of the quark model
     reading: Ch. 9
     status: planned
 
-  - date: 2026-12-11
+  - date: 2026-12-08
     id: Lecture_16
     title: SU(3) flavour symmetry
     reading: Ch. 9
     status: planned
 
-  - date: 2026-12-15
+  - date: 2026-12-11
     id: Lecture_17
     title: QCD, resonances
     reading: Ch. 10
     status: planned
 
-  - date: 2026-12-18
+  - date: 2026-12-15
     id: Lecture_18
     title: Running coupling, field theory
     reading: Ch. 10
-    status: planned  # took the buffer slot when inelastic scattering got its own lecture
+    status: planned
+
+  - date: 2026-12-18
+    title: Free slot (freed when Lecture 13 was squeezed in before the mock exam)
+    status: buffer
 
   - date: 2026-12-22
     title: Probably no lecture

@@ -1,8 +1,8 @@
 # Lecture 13: Form factors and inelastic scattering
 
-KT1 2026/27, Tuesday 1 December 2026. Thomson, *Modern Particle Physics*, Chapters 7–8.
+KT1 2026/27, Friday 27 November 2026 (30 minutes, before the mock exam). Thomson, *Modern Particle Physics*, Chapters 7–8.
 
-**Status: draft.** Lecture 12 stopped at slide 29 ("A charge cloud: the form factor") on 24 November. This deck restarts there, adds a diffraction picture for form factors, and carries over the rest of Lecture 12 unchanged. The inelastic part is still to be written. Plan in `slides/lectures.yml`.
+**Status: given.** Lecture 12 stopped at slide 29 ("A charge cloud: the form factor") on 24 November. This deck restarts there, adds a diffraction picture for form factors, and carries over the rest of Lecture 12 unchanged. Plan in `slides/lectures.yml`.
 
 ## Structure
 

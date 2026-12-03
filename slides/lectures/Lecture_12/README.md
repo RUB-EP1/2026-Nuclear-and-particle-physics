@@ -2,7 +2,7 @@
 
 KT1 2026/27, Tuesday 24 November 2026. Companion slides following Thomson, *Modern Particle Physics*, Chapters 6–7, same conventions as Lecture 11.
 
-**Status: draft.** The opening sections were moved from Lecture 11, which did not reach them on 20 November. The rest is organised around one question: how big is the proton? Notation for E′, Q², τ, ε, G_E and G_M matches Sheets 6 and 7. Not yet linked from `index.qmd`. Plan in `slides/lectures.yml`.
+**Status: given.** The opening sections were moved from Lecture 11, which did not reach them on 20 November. The rest is organised around one question: how big is the proton? Notation for E′, Q², τ, ε, G_E and G_M matches Sheets 6 and 7. Plan in `slides/lectures.yml`.
 
 ## Structure
 

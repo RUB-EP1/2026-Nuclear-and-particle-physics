@@ -1,8 +1,8 @@
 # Lecture 14: Deep inelastic scattering and partons
 
-KT1 2026/27, Friday 4 December 2026. Thomson, *Modern Particle Physics*, Chapter 8.
+KT1 2026/27, Tuesday 1 December 2026. Thomson, *Modern Particle Physics*, Chapter 8.
 
-**Status: draft.** Plan in `slides/lectures.yml`. Inelastic scattering got its own lecture; the quark model moved to Lecture 15.
+**Status: given.** Plan in `slides/lectures.yml`. Inelastic scattering got its own lecture; the quark model moved to Lecture 15.
 
 ## Structure
 
