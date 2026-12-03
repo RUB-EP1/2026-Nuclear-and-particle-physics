@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A clock at every point</title>
+<style>
+:root{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;color:#12202d;background:#fff;font-size:20px;--blue:#007dc5;--orange:#c86418;--red:#bd3249;--green:#23734e;--muted:#5e6e7b}
+*{box-sizing:border-box}
+body{margin:0;padding:20px 32px}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:25px;border-bottom:2px solid #dde5eb;padding-bottom:8px}
+h1{font-size:32px;margin:0;letter-spacing:-.025em}
+header p{color:var(--muted);margin:0;font-size:18px}
+.layout{display:grid;grid-template-columns:1fr 470px;gap:30px;margin-top:12px}
+aside{border-left:1px solid #dde5eb;padding-left:24px}
+.choices{display:grid;grid-template-columns:1fr;gap:7px;margin:4px 0 14px}
+.choices button{font:inherit;font-size:17px;border:1px solid #b8c7d2;background:#fff;border-radius:5px;padding:8px 12px;cursor:pointer;color:inherit;text-align:left}
+.choices button:hover{border-color:var(--blue)}
+.choices button.bad{border-color:#e3b5bd}
+label{display:block;font-size:18px;font-weight:600;margin:6px 0 14px}
+label output{float:right;color:var(--green);font-variant-numeric:tabular-nums}
+input[type=range]{display:block;width:100%;accent-color:var(--green);margin-top:5px}
+.group{font-size:15px;color:var(--muted);margin:2px 0 4px;font-weight:600}
+table.chg{border-collapse:collapse;width:100%;font-size:19px;margin:4px 0 8px}
+table.chg td{padding:5px 0;border-bottom:1px solid #eef2f5}
+table.chg td.v{text-align:right;font-weight:700}
+.same{color:var(--green)}.moved{color:var(--orange)}.none{color:#b9c4cd}
+.hint{color:var(--muted);font-size:16px;line-height:1.38;margin:10px 0 0;border-left:4px solid var(--orange);padding-left:12px}
+canvas{width:100%;display:block}
+#cv{height:820px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:15px;color:var(--muted);margin-top:2px}
+.legend i{display:inline-block;width:16px;height:16px;vertical-align:middle;margin-right:6px;border-radius:50%}
+footer{margin-top:6px;font-size:13px;color:var(--muted);border-top:1px solid #dde5eb;padding-top:6px}
+button:focus-visible,input:focus-visible{outline:3px solid #007dc5;outline-offset:3px}
+@media(min-width:1700px){:root{font-size:23px}body{padding:18px 40px 6px}h1{font-size:38px}header p{font-size:21px}.layout{grid-template-columns:1fr 520px}.choices button{font-size:20px}label{font-size:21px}.group{font-size:17px}table.chg{font-size:22px}.hint{font-size:19px}#cv{height:800px}.legend{font-size:18px}footer{font-size:15px}}
+</style>
+<header><h1>A clock at every point: local phase invariance</h1><p>ψ(x) → e<sup>iα(x)</sup>ψ(x) on a grid of points</p></header>
+<div class="layout">
+<main>
+  <canvas id="cv" role="img" aria-label="Grid of clocks for the phase of the field at each point, small orange pointers on the links between neighbours, and shaded squares for the flux around each square"></canvas>
+  <div class="legend"><span><i style="background:#007dc5"></i>clock: phase of ψ at a point</span><span><i style="background:#c86418"></i>link: A, the rule to compare neighbours</span><span><i style="background:#23734e;border-radius:2px"></i>square: sum of the links around it (field)</span></div>
+</main>
+<aside>
+  <div class="group">Do something</div>
+  <div class="choices">
+    <button id="glob">rotate every clock by the same angle (global)</button>
+    <button id="loc">rotate each clock by its own angle, update the links (local)</button>
+    <button id="bad" class="bad">rotate each clock by its own angle, keep the links</button>
+  </div>
+  <label>field: flux per square <output id="oB"></output><input id="B" type="range" min="0" max="1.2" step="0.01" value="0.5" aria-label="Flux per square in radians"></label>
+  <div class="group">What the last step changed</div>
+  <table class="chg">
+    <tr><td>clocks φ</td><td class="v none" id="c1">–</td></tr>
+    <tr><td>links A</td><td class="v none" id="c2">–</td></tr>
+    <tr><td>naive comparison Δφ</td><td class="v none" id="c3">–</td></tr>
+    <tr><td>comparison with the link Δφ − A</td><td class="v none" id="c4">–</td></tr>
+    <tr><td>sum of links around a square</td><td class="v none" id="c5">–</td></tr>
+  </table>
+  <p class="hint" id="hint">Each point may set its own clock: the phase is a convention. Physics can depend only on what survives every resetting of the clocks.</p>
+</aside>
+</div>
+<footer>Link n→m: comparison Δφ − A = φ<sub>m</sub> − φ<sub>n</sub> − A<sub>nm</sub>. Local rotation: φ<sub>n</sub> → φ<sub>n</sub> + α<sub>n</sub>, A<sub>nm</sub> → A<sub>nm</sub> + α<sub>m</sub> − α<sub>n</sub>. The sum of A around a square is unchanged: it is the magnetic flux (in the continuum, ∂<sub>μ</sub> → D<sub>μ</sub> = ∂<sub>μ</sub> + iqA<sub>μ</sub> and the loop sum → F<sub>μν</sub>).</footer>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const BLUE = "#007dc5", ORANGE = "#c86418", GREEN = "#23734e", INK = "#12202d", MUTED = "#5e6e7b";
+const NX = 7, NY = 4, TAU = 2 * Math.PI;
+const wrap = (a) => { a = ((a + Math.PI) % TAU + TAU) % TAU - Math.PI; return a; };
+let seed = 11; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+const grid = (f) => Array.from({ length: NX }, (_, i) => Array.from({ length: NY }, (_, j) => f(i, j)));
+let S = { phi: grid((i, j) => 0.55 * i + 0.25 * j), Ax: null, Ay: null };
+function landau(B) { S.Ax = grid((i, j) => -B * j); S.Ay = grid(() => 0); }
+landau(0.5);
+const clone = (s) => ({ phi: s.phi.map((r) => r.slice()), Ax: s.Ax.map((r) => r.slice()), Ay: s.Ay.map((r) => r.slice()) });
+function obs(s) {
+  const naive = [], cov = [], flux = [];
+  for (let i = 0; i < NX; i++) for (let j = 0; j < NY; j++) {
+    if (i + 1 < NX) { naive.push(s.phi[i + 1][j] - s.phi[i][j]); cov.push(s.phi[i + 1][j] - s.phi[i][j] - s.Ax[i][j]); }
+    if (j + 1 < NY) { naive.push(s.phi[i][j + 1] - s.phi[i][j]); cov.push(s.phi[i][j + 1] - s.phi[i][j] - s.Ay[i][j]); }
+    if (i + 1 < NX && j + 1 < NY) flux.push(s.Ax[i][j] + s.Ay[i + 1][j] - s.Ax[i][j + 1] - s.Ay[i][j]);
+  }
+  return { phi: s.phi.flat(), A: s.Ax.flat().concat(s.Ay.flat()), naive, cov, flux };
+}
+const changed = (a, b) => a.some((v, k) => Math.abs(wrap(v - b[k])) > 1e-6);
+let anim = null;
+function animate(target, report) {
+  const from = clone(S), t0 = performance.now(), T = 900;
+  anim = (now) => {
+    const u = Math.min(1, (now - t0) / T), e = u < 0.5 ? 2 * u * u : 1 - 2 * (1 - u) ** 2;
+    const mix = (a, b) => a.map((r, i) => r.map((v, j) => v + (b[i][j] - v) * e));
+    S = { phi: mix(from.phi, target.phi), Ax: mix(from.Ax, target.Ax), Ay: mix(from.Ay, target.Ay) };
+    draw();
+    if (u < 1) requestAnimationFrame(anim); else { S = target; draw(); report(); }
+  };
+  requestAnimationFrame(anim);
+}
+function act(kind) {
+  const before = obs(S), t = clone(S);
+  const al = kind === "glob" ? grid(() => 1.3) : grid(() => (rnd() - 0.5) * 1.6 * Math.PI);
+  for (let i = 0; i < NX; i++) for (let j = 0; j < NY; j++) {
+    t.phi[i][j] += al[i][j];
+    if (kind !== "bad") {
+      if (i + 1 < NX) t.Ax[i][j] += al[i + 1][j] - al[i][j];
+      if (j + 1 < NY) t.Ay[i][j] += al[i][j + 1] - al[i][j];
+    }
+  }
+  animate(t, () => {
+    const after = obs(S);
+    const set = (id, ch) => { const el = $(id); el.textContent = ch ? "changed" : "same"; el.className = "v " + (ch ? "moved" : "same"); };
+    set("c1", changed(before.phi, after.phi)); set("c2", changed(before.A, after.A)); set("c3", changed(before.naive, after.naive));
+    set("c4", changed(before.cov, after.cov)); set("c5", changed(before.flux, after.flux));
+    $("hint").textContent = kind === "glob" ? "Global: every comparison survives, even without links. This is the symmetry behind charge conservation (Noether)."
+      : kind === "loc" ? "Local, with links: the clocks and the links both change, but every comparison Δφ − A and every loop sum survives. Physics is unchanged."
+      : "Local, links kept: the comparisons change. A theory with only ∂μψ and no A cannot allow this.";
+  });
+}
+$("glob").onclick = () => act("glob"); $("loc").onclick = () => act("loc"); $("bad").onclick = () => act("bad");
+$("B").addEventListener("input", () => { landau(+$("B").value); $("oB").textContent = `${(+$("B").value).toFixed(2)} rad`; ["c1", "c2", "c3", "c4", "c5"].forEach((id) => { $(id).textContent = "–"; $(id).className = "v none"; }); draw(); });
+$("oB").textContent = "0.50 rad";
+
+const cv = $("cv");
+function draw() {
+  const dpr = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
+  cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+  const c = cv.getContext("2d"); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h);
+  const step = Math.min((w - 20) / (NX - 0.4), (h - 20) / (NY - 0.4)), ox = (w - step * (NX - 1)) / 2, oy = (h + step * (NY - 1)) / 2;
+  const P = (i, j) => [ox + i * step, oy - j * step], R = step * 0.2;
+  // squares
+  for (let i = 0; i + 1 < NX; i++) for (let j = 0; j + 1 < NY; j++) {
+    const f = wrap(S.Ax[i][j] + S.Ay[i + 1][j] - S.Ax[i][j + 1] - S.Ay[i][j]);
+    const [x, y] = P(i, j + 1);
+    c.fillStyle = `rgba(35,115,78,${(0.05 + 0.4 * Math.abs(f) / Math.PI).toFixed(3)})`;
+    c.fillRect(x + R * 1.15, y + R * 1.15, step - 2.3 * R, step - 2.3 * R);
+    c.fillStyle = GREEN; c.font = `600 ${Math.round(step * 0.12)}px Helvetica Neue,Arial`; c.textAlign = "center"; c.textBaseline = "middle";
+    c.fillText(f.toFixed(2), x + step / 2, y + step / 2);
+  }
+  // links
+  c.strokeStyle = "#d4dde4"; c.lineWidth = 3;
+  for (let i = 0; i < NX; i++) for (let j = 0; j < NY; j++) {
+    const [x, y] = P(i, j);
+    if (i + 1 < NX) { c.beginPath(); c.moveTo(x + R, y); c.lineTo(x + step - R, y); c.stroke(); }
+    if (j + 1 < NY) { c.beginPath(); c.moveTo(x, y - R); c.lineTo(x, y - step + R); c.stroke(); }
+  }
+  const pointer = (x, y, a, len, col, lw) => {
+    c.strokeStyle = col; c.lineWidth = lw; c.beginPath(); c.moveTo(x, y); c.lineTo(x + len * Math.cos(a), y - len * Math.sin(a)); c.stroke();
+    c.fillStyle = col; c.beginPath(); c.arc(x, y, lw * 0.9, 0, 7); c.fill();
+  };
+  for (let i = 0; i < NX; i++) for (let j = 0; j < NY; j++) {
+    const [x, y] = P(i, j);
+    if (i + 1 < NX) { const mx = x + step / 2; c.fillStyle = "#fff"; c.beginPath(); c.arc(mx, y, R * 0.42, 0, 7); c.fill(); c.strokeStyle = "#e7c9b0"; c.lineWidth = 2; c.stroke(); pointer(mx, y, S.Ax[i][j] + Math.PI / 2, R * 0.4, ORANGE, 4); }
+    if (j + 1 < NY) { const my = y - step / 2; c.fillStyle = "#fff"; c.beginPath(); c.arc(x, my, R * 0.42, 0, 7); c.fill(); c.strokeStyle = "#e7c9b0"; c.lineWidth = 2; c.stroke(); pointer(x, my, S.Ay[i][j] + Math.PI / 2, R * 0.4, ORANGE, 4); }
+  }
+  // clocks
+  for (let i = 0; i < NX; i++) for (let j = 0; j < NY; j++) {
+    const [x, y] = P(i, j);
+    c.fillStyle = "#fff"; c.strokeStyle = BLUE; c.lineWidth = 3; c.beginPath(); c.arc(x, y, R, 0, 7); c.fill(); c.stroke();
+    for (let k = 0; k < 12; k++) { const a = k * TAU / 12; c.strokeStyle = "#b8cfe0"; c.lineWidth = 1.5; c.beginPath(); c.moveTo(x + R * 0.82 * Math.cos(a), y + R * 0.82 * Math.sin(a)); c.lineTo(x + R * 0.95 * Math.cos(a), y + R * 0.95 * Math.sin(a)); c.stroke(); }
+    pointer(x, y, S.phi[i][j] + Math.PI / 2, R * 0.78, BLUE, 5);
+  }
+}
+window.addEventListener("resize", draw); draw();
+</script>

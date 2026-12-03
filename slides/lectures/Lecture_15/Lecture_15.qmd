@@ -1,0 +1,771 @@
+---
+pagetitle: "KT1 · Lecture 15 · From resolution to symmetry"
+format:
+  revealjs:
+    theme: simple
+    controls: false
+    slide-number: true
+    chalkboard: false
+    preview-links: auto
+    css: [../../styles.css, ../../lecture-styles.css, lecture.css]
+    width: 1920
+    height: 1080
+    margin: 0.05
+    min-scale: 0.2
+    max-scale: 2.0
+    auto-stretch: false
+    html-math-method: mathml
+    include-in-header:
+      - file: layout.html
+      - file: ../../scripts/frames.html
+      - file: ../../scripts/widget.html
+---
+
+## Lecture 15 {.title-card}
+
+:::: {.slide-body}
+
+::: {.subtitle}
+From resolution to symmetry
+:::
+
+Mikhail Mikhasenko · KT1 · Winter semester 2026/27 · Thomson, Chapters 8–10
+
+::::
+
+::: {.notes}
+Draft, first part only (about 60 minutes). Two recap blocks, then the new language. (1) Seeing small things: wavelength, photons, the three lengths of a wave packet, resolution as momentum transfer, 0–20. (2) Q² as the invariant pixel: four-vector q, which frame, Breit-frame widget, 20–32. (3) Lagrangians and symmetries: Euler–Lagrange, Dirac and Maxwell from a Lagrangian, indices, Noether, global to local, the gauge field, groups and generators, the symmetries ahead, 32–60. Isospin (Thomson Ch. 9) follows in the second part. Board: Q² = 4EE′ sin²(θ/2) from q = k − k′; the Breit frame; Euler–Lagrange for the Dirac Lagrangian; ∂_μ j^μ = 0 from the Dirac equation; the covariant derivative.
+:::
+
+## 1 · Seeing small things {.section-title}
+
+:::: {.slide-body}
+
+Wavelength, photons, wave packets: what sets the resolution?
+
+::: {.subtle}
+Recap of Lectures 12–14
+:::
+
+::::
+
+## What sets the pixel?
+
+:::: {.slide-body}
+
+A wave cannot draw details smaller than its wavelength:
+
+::: {.statement-box}
+to resolve a size $d$ you need $\lambda\lesssim d$
+:::
+
+For a photon, and for any particle with $E\gg m$:
+
+::: {.eq-box}
+$$\lambda=\frac{hc}{E},\qquad hc=1240\ \text{MeV fm}=1.24\ \text{eV}\,\mu\text{m}$$
+:::
+
+::: {.check}
+A microscope with green light (2.2 eV) stops at about 0.5 μm. To see 1 fm you need about 1 GeV.
+:::
+
+::::
+
+::: {.notes}
+2 minutes. hc = 2π × 197.3 MeV fm. The two forms of the same constant are worth memorising: 1.24 eV μm for optics, 1240 MeV fm for nuclei. The diffraction limit of a microscope is about λ/2 (Abbe), the factor does not matter here. Ask: why can we not just use a better lens to see atoms? Because the limit is in the wave, not in the lens.
+:::
+
+## The wavelength ladder {.demo-slide}
+
+:::: {.slide-body}
+
+::: {.widget data-src="widgets/ladder.html" data-poster="widgets/ladder-poster.png" data-alt="Interactive wavelength ladder: a logarithmic axis from kilometres to attometres with radio, microwave, infrared, visible, ultraviolet, X-ray, gamma-ray and accelerator ranges, sources above, objects of matching size below; objects larger than the chosen wavelength are highlighted as resolved"}
+:::
+
+::::
+
+::: {.notes}
+4 minutes. Walk from left to right with the preset buttons. FM radio: λ = 3 m, the size of a car; that is why a car antenna is about a metre (λ/4). Phone: 15 cm, the phone itself; the antenna is inside. Visible: 0.5 μm, bacteria yes, viruses no. X-ray, 8 keV: 1.5 Å, atoms in crystals (Bragg). 0.5 GeV electrons: 2.5 fm, the size of nuclei (Hofstadter, Nobel 1961). 20 GeV: 0.06 fm, inside the proton (SLAC 1968). Point to the orange number: photons per second in 1 W. FM: 10²⁵ per second, nobody counts them, the field is classical. At GeV a beam of 1 W is 10⁹ particles per second, each one a separate event. Same physics, the wave picture and the particle picture are both always there.
+:::
+
+## One photon or a wave?
+
+:::: {.slide-body}
+
+::::: {.two-col}
+::: {.rule}
+[The wave decides where]{.rule-head}
+
+Amplitude spread over the packet. Interference, diffraction, the pattern: all wave.
+
+**Resolution is a property of the pattern**: of $\lambda$.
+:::
+
+::: {.rule}
+[The particle decides when]{.rule-head}
+
+Each photon is detected **at one point**, with probability $\propto|\text{amplitude}|^2$.
+
+Many photons: the pattern builds up, click by click.
+:::
+:::::
+
+::: {.compare-table .tight}
+| source | photon energy | photons per second |
+|---|---|---|
+| FM station, 100 kW | 0.4 μeV | $10^{30}$ |
+| phone, 1 W | 8 μeV | $10^{23}$ |
+| LED, 1 W | 2 eV | $3\times10^{18}$ |
+| electron beam, 20 GeV, 1 W | 20 GeV | $3\times10^{8}$ |
+:::
+
+::::
+
+::: {.notes}
+3 minutes. The confusion "particle or wave" goes away if one separates the two questions. Where can the photon be found: wave (the amplitude, spread over the packet, can be metres long). Where it is found: one point, random. A single photon still interferes with itself (Taylor 1909, one photon at a time in a double slit; modern versions with single-photon cameras). The resolution is in the pattern, so it needs λ, not many photons: more photons only make the pattern less noisy. Numbers: N = P/E.
+:::
+
+## Three lengths of a wave
+
+:::: {.slide-body}
+
+::: {.compare-table}
+| length | set by | example |
+|---|---|---|
+| wavelength $\lambda$ | energy: $\lambda=hc/E$ | green light: $0.55\ \mu$m |
+| packet length $\ell_\parallel=\lambda^2/\Delta\lambda$ | bandwidth of the source | sunlight $\sim1\ \mu$m · laser: m to km |
+| coherent width $\ell_\perp\approx\lambda/\Delta\alpha$ | angular size of the source | sunlight $\sim50\ \mu$m · a star: metres |
+:::
+
+::: {.take-home}
+Only $\lambda$ sets the detail. $\ell_\parallel$ and $\ell_\perp$ decide whether two points are lit **coherently**, so that their waves can interfere at all.
+:::
+
+::::
+
+::: {.notes}
+3 minutes. ℓ∥: two wavelengths λ and λ + Δλ get out of step after λ²/Δλ; sunlight has Δλ ≈ λ, so ℓ∥ is a micron. A stabilised laser has Δλ/λ ~ 10⁻⁹ and ℓ∥ up to kilometres. ℓ⊥: light from different parts of an extended source arrives at slightly different angles Δα; across λ/Δα their phases stay in step (van Cittert–Zernike). The Sun is 0.5° wide: ℓ⊥ ≈ 50 μm. Betelgeuse is 0.05″ wide: ℓ⊥ of a few metres; Michelson and Pease measured exactly this in 1920 with a 6 m interferometer on Mount Wilson to get its size. Radio telescopes on different continents (VLBI, the Event Horizon Telescope) work because a compact radio source is coherent across the Earth.
+:::
+
+## Three lengths of a wave {.demo-slide}
+
+:::: {.slide-body}
+
+::: {.widget data-src="widgets/packet.html" data-poster="widgets/packet-poster.png" data-alt="Interactive wave packet: crests of a wave arriving at two point scatterers a distance d apart, with sliders for the wavelength, the packet length and the coherent width; below, the intensity on a far screen versus angle, with fringes whose spacing depends on lambda over d only"}
+:::
+
+::::
+
+::: {.notes}
+4 minutes. Start with the default. (1) Slide λ: the fringe spacing changes, nothing else does. At λ > 2d there is no dark fringe at any angle: the two points look like one. That is the resolution limit. (2) Laser: everything coherent, perfect fringes. (3) Short packet: the fringes near θ = 0 survive, at large angles they fade, because the two scattered wavelets no longer overlap in time (path difference d sinθ > ℓ∥). Their spacing does not change. (4) Narrow front: the two points are lit with unrelated phases; they add as intensities, no fringes at all, although λ is short. So: λ says how fine, the packet sizes say whether at all.
+:::
+
+## The pixel is a momentum transfer {.landmark}
+
+:::: {.slide-body}
+
+The scattered amplitude adds the wavelets from every point of the target:
+
+$$A(\mathbf q)\propto\int\rho(\mathbf r)\,e^{i\mathbf q\cdot\mathbf r}\,d^3r,\qquad\mathbf q=\mathbf k-\mathbf k',\qquad|\mathbf q|=2k\sin\frac\theta2$$
+
+::::: {.two-col .big-rules}
+::: {.rule}
+[Detail $d$ shows up at]{.rule-head}
+
+$|\mathbf q|\,d\sim1\;\Rightarrow\;d\sim\hbar c/|\mathbf q|$
+
+X-rays on a crystal: Bragg's law $2d\sin\frac\theta2=n\lambda$ is $|\mathbf q|=2\pi n/d$.
+:::
+
+::: {.rule}
+[Best at $\theta=180°$]{.rule-head}
+
+$|\mathbf q|\le2k$: backscattering gives twice the momentum of the probe.
+
+A GeV probe: the proton sits deep inside any packet, it sees a plane wave. Only $\mathbf q$ is left.
+:::
+:::::
+
+::::
+
+::: {.notes}
+3 minutes. This is the form factor of Lectures 12–13 written for light: the same Fourier transform. Two scatterers at ±d/2 give A ∝ cos(q·d/2), the fringes of the widget. Bragg's law in its usual form 2d sinθ_B = nλ uses the glancing angle θ_B = θ/2. The packet of an accelerator electron is many orders of magnitude larger than the proton: the proton is always lit coherently and sees a plane wave, so the resolution is set by q alone. For a photon in vacuum q is fixed by λ and θ. With an electron probe the photon is virtual and q is not tied to a wavelength any more: next section.
+:::
+
+## 2 · Q²: the invariant pixel {.section-title}
+
+:::: {.slide-body}
+
+Why $Q^2=-q^2$, and in which frame $Q^2=|\mathbf q|^2$
+
+::::
+
+## q is a four-vector {.tint-vars}
+
+:::: {.slide-body}
+
+The electron gives the target a four-momentum $\;q=k-k'=(\nu,\ \mathbf q)$:
+
+$$q^2=\nu^2-|\mathbf q|^2=(k-k')^2=2m_e^2-2k\cdot k'\;\xrightarrow{m_e\to0}\;-2EE'(1-\cos\theta)$$
+
+::: {.eq-box}
+$$Q^2\equiv-q^2=4EE'\sin^2\frac\theta2\;\ge0$$
+:::
+
+::::: {.two-col .big-rules}
+::: {.rule}
+[Real photon]{.rule-head}
+
+$q^2=0$: $|\mathbf q|=\nu$. Light carries as much momentum as energy.
+:::
+
+::: {.rule}
+[Scattering]{.rule-head}
+
+$q^2<0$: $|\mathbf q|>\nu$. More kick than energy: **spacelike**, a virtual photon.
+:::
+:::::
+
+::::
+
+::: {.notes}
+3 minutes, at the board. k·k′ = EE′ − |k||k′| cosθ ≈ EE′(1 − cosθ) for m_e → 0, and 1 − cosθ = 2 sin²(θ/2). Q² ≥ 0 for every scattering process. That a virtual photon has more momentum than energy is what makes it a microscope: momentum without much energy is a pure kick, the ideal probe of a static density.
+:::
+
+## In which frame is Q² = |q|²?
+
+:::: {.slide-body}
+
+$|\mathbf q|^2=Q^2+\nu^2\;\ge\;Q^2$: the kick depends on the frame, $Q^2$ does not.
+
+::::: {.two-col .big-rules}
+::: {.rule}
+[Lab, elastic: $\nu=Q^2/2M$]{.rule-head}
+
+$$|\mathbf q|^2=Q^2\left(1+\frac{Q^2}{4M^2}\right)$$
+
+Close to $Q^2$ while $Q^2\ll4M^2\approx3.5$ GeV².
+:::
+
+::: {.rule}
+[Breit frame: $\nu=0$]{.rule-head}
+
+$$|\mathbf q|^2=Q^2\quad\text{exactly}$$
+
+No energy transfer, a pure kick. $\;Q$ is the **smallest** $|\mathbf q|$ in any frame.
+:::
+:::::
+
+::: {.check}
+Elastic, Breit frame: the target comes in with $-\mathbf q/2$ and leaves with $+\mathbf q/2$. A ball off a brick wall.
+:::
+
+::::
+
+::: {.notes}
+3 minutes. A spacelike vector can always be boosted to have zero time component; a timelike one to zero space part. For q spacelike, the frame with q⁰ = 0 is the Breit (brick-wall) frame: boost along q with tanh η = ν/|q|. There the target density is probed by a pure momentum transfer with no energy, which is why G_E and G_M are Fourier transforms of the charge and magnetisation densities in the Breit frame (Lecture 14). In the lab the difference is the recoil term Q²/4M² = τ, the same τ as in Rosenbluth.
+:::
+
+## One q, many frames {.demo-slide}
+
+:::: {.slide-body}
+
+::: {.widget data-src="widgets/breit.html" data-poster="widgets/breit-poster.png" data-alt="Interactive frame explorer: momentum arrows of electron, transferred momentum and target in a frame boosted along q, and the plane of energy transfer and momentum transfer where every frame lies on one hyperbola of constant Q squared, with the lab and Breit points marked"}
+:::
+
+::::
+
+::: {.notes}
+3 minutes. Start in the lab, x = 1, Q² = 1 GeV². Press Breit: ν goes to zero, |q| shrinks to Q = 1 GeV, the proton arrow flips (brick wall). Drag the boost further: ν becomes negative and |q| grows again: Q is the minimum. The point never leaves the hyperbola and never enters the light cone: no boost turns a virtual photon into a real one. Then set x = 0.1: the lab energy transfer is larger, the Breit frame is far away (rapidity about 2): the proton moves fast towards the photon, the picture of Feynman's fast proton from Lecture 14.
+:::
+
+## Why the invariant?
+
+:::: {.slide-body}
+
+::::: {.two-col .big-rules}
+::: {.rule}
+[It is what the physics depends on]{.rule-head}
+
+Propagator: $\;-g_{\mu\nu}/q^2\;\Rightarrow\;\sigma\propto1/Q^4$
+
+Form factors and structure functions: $F(Q^2)$, $F_2(x,Q^2)$
+:::
+
+::: {.rule}
+[It is the pixel]{.rule-head}
+
+$\hbar c/Q$, the same for every observer:
+
+$Q^2=0.01$ GeV² → 2 fm, a nucleus
+
+$Q^2=1$ GeV² → 0.2 fm, inside the proton
+
+$Q^2=10^4$ GeV² → 0.002 fm, HERA
+:::
+:::::
+
+::: {.take-home}
+$\theta$, $E'$ and $|\mathbf q|$ depend on the frame. $Q^2$ is the one number every observer agrees on: the size of the pixel.
+:::
+
+::::
+
+::: {.notes}
+2 minutes. End of the recap. The electron's own wavelength is not the resolution: a 20 GeV electron scattered forward transfers almost nothing. What matters is the virtual photon, and of it only the invariant Q². Lorentz invariance is a symmetry, and it forced us to the right variable. That is the theme of the next section: symmetries tell us what physics can depend on.
+:::
+
+## 3 · Lagrangians and symmetries {.section-title}
+
+:::: {.slide-body}
+
+A new world: fields, indices, and what does not change
+
+::: {.subtle}
+Thomson 9.1 and 10.1 · toward the quark model and QCD
+:::
+
+::::
+
+::: {.notes}
+Slow down here. The goal of this section: one language for QED, the quark model and QCD. Every step uses something the students already know: the Dirac equation (Lecture 10), Maxwell, the QED vertex (Lecture 11), angular momentum and spin (Lecture 3, QM).
+:::
+
+## Why a Lagrangian?
+
+:::: {.slide-body}
+
+::::: {.two-col .big-rules}
+::: {.rule}
+[Mechanics]{.rule-head}
+
+$L=T-V$, the action $S=\int L\,dt$.
+
+$\delta S=0$ gives Newton:
+
+$$\frac{d}{dt}\frac{\partial L}{\partial\dot q}=\frac{\partial L}{\partial q}$$
+:::
+
+::: {.rule}
+[Fields]{.rule-head}
+
+$\mathcal L(\phi,\partial_\mu\phi)$, the action $S=\int\mathcal L\,d^4x$.
+
+$\delta S=0$ gives the field equation:
+
+$$\partial_\mu\frac{\partial\mathcal L}{\partial(\partial_\mu\phi)}=\frac{\partial\mathcal L}{\partial\phi}$$
+:::
+:::::
+
+::: {.take-home}
+One line instead of a set of equations. A symmetry of $\mathcal L$ is visible at a glance; in the equations of motion it is hidden.
+:::
+
+::::
+
+::: {.notes}
+3 minutes. Mechanics as a reminder: L = ½mẋ² − V(x) gives mẍ = −V′. For fields the coordinate q(t) becomes a field φ(x) at every point, and t becomes x^μ: the Lagrangian density 𝓛 is integrated over space and time. 𝓛 is a Lorentz scalar, so the equations it gives are covariant automatically. We will not derive anything new: we will read the two equations we know off two Lagrangians.
+:::
+
+## Dirac from a Lagrangian
+
+:::: {.slide-body}
+
+::: {.eq-box}
+$$\mathcal L_{\text{Dirac}}=\bar\psi\,(i\gamma^\mu\partial_\mu-m)\,\psi$$
+:::
+
+Treat $\psi$ and $\bar\psi$ as independent fields. Vary $\bar\psi$:
+
+$$\frac{\partial\mathcal L}{\partial(\partial_\mu\bar\psi)}=0,\qquad\frac{\partial\mathcal L}{\partial\bar\psi}=(i\gamma^\mu\partial_\mu-m)\psi$$
+
+::: {.statement-box}
+$(i\gamma^\mu\partial_\mu-m)\,\psi=0$: the Dirac equation of Lecture 10
+:::
+
+::::
+
+::: {.notes}
+2 minutes, at the board. Varying ψ instead gives the adjoint equation, i∂_μψ̄γ^μ + mψ̄ = 0. Every term is a Lorentz scalar: ψ̄ψ (a scalar), ψ̄γ^μ∂_μψ (a vector contracted with a vector). The mass term m ψ̄ψ is the only place where the mass enters. Keep this slide in mind: every symmetry we ask for in this section is a question about this one line.
+:::
+
+## Maxwell from a Lagrangian
+
+:::: {.slide-body}
+
+$F_{\mu\nu}=\partial_\mu A_\nu-\partial_\nu A_\mu$ holds $\mathbf E$ and $\mathbf B$; $\;-\tfrac14F_{\mu\nu}F^{\mu\nu}=\tfrac12(\mathbf E^2-\mathbf B^2)$.
+
+::: {.eq-box}
+$$\mathcal L_{\text{Maxwell}}=-\frac14F_{\mu\nu}F^{\mu\nu}-j^\mu A_\mu$$
+:::
+
+Vary $A_\nu$:
+
+$$\partial_\mu F^{\mu\nu}=j^\nu\qquad\Longleftrightarrow\qquad\nabla\cdot\mathbf E=\rho,\quad\nabla\times\mathbf B-\partial_t\mathbf E=\mathbf j$$
+
+::: {.check}
+The other two, $\nabla\cdot\mathbf B=0$ and Faraday's law, hold automatically because $F$ is built from $A$.
+:::
+
+::::
+
+::: {.notes}
+2 minutes. Heaviside–Lorentz units with c = 1, as in Thomson. ∂𝓛/∂(∂_μA_ν) = −F^{μν} and ∂𝓛/∂A_ν = −j^ν. The source term −j·A is put in by hand here. Hold that thought: in a few slides it will come out by itself, with j^μ the Dirac current.
+:::
+
+## Indices: where the fields live {.landmark}
+
+:::: {.slide-body}
+
+$$\psi_{\alpha\,i\,f}(x)\qquad A_\mu(x)\qquad G^a_\mu(x)$$
+
+::: {.compare-table .tight}
+| index | values | space | acted on by |
+|---|---|---|---|
+| $x$ | every point | spacetime | translations, Lorentz transformations |
+| $\mu$ | 0, 1, 2, 3 | four-vectors | Lorentz transformations $\Lambda^\mu{}_\nu$ |
+| $\alpha$ | 1…4 | Dirac spinors | $\gamma^\mu$, $4\times4$ (Lecture 10) |
+| $i$ | red, green, blue | colour | $3\times3$ matrices: QCD |
+| $f$ | u, d, s, … | flavour | $2\times2$, $3\times3$: the quark model |
+:::
+
+::: {.take-home}
+Every index is a space. A symmetry is a rotation in one of these spaces that leaves $\mathcal L$ unchanged.
+:::
+
+::::
+
+::: {.notes}
+3 minutes. This is the map for the rest of the course. ψ_{αif}(x) is a number for each point, spinor component, colour and flavour: a quark field has 4 × 3 × 6 components at every point. The photon has one Lorentz index; the gluon field also carries a colour index a = 1…8 (why 8: later). In 𝓛 the indices are always contracted in pairs (summed), which is why 𝓛 does not change when we rotate in one of the spaces, provided the matrices are unitary.
+:::
+
+## Symmetry: a change that leaves S unchanged
+
+:::: {.slide-body}
+
+::: {.compare-table}
+| transformation | on the fields | continuous? |
+|---|---|---|
+| translation in time or space | $\psi(x)\to\psi(x+a)$ | yes |
+| rotation, boost | $\psi\to S(\Lambda)\,\psi(\Lambda^{-1}x)$ | yes |
+| phase | $\psi\to e^{i\alpha}\psi,\;\bar\psi\to e^{-i\alpha}\bar\psi$ | yes |
+| parity, charge conjugation, time reversal | $\mathbf x\to-\mathbf x$, … | no |
+:::
+
+::: {.check}
+Check the phase in $\mathcal L_{\text{Dirac}}$: every term is $\bar\psi\cdots\psi$, so $e^{-i\alpha}e^{i\alpha}=1$.
+:::
+
+::::
+
+::: {.notes}
+2 minutes. A symmetry of the action, not of a solution: the hydrogen atom has a rotationally symmetric Hamiltonian, its 2p states are not symmetric. The discrete symmetries P, C, T come back with the weak interaction (parity violation). Here we need the continuous ones: they can be built from infinitesimal steps, and each gives a conservation law.
+:::
+
+## Noether's theorem {.landmark}
+
+:::: {.slide-body}
+
+::: {.statement-box}
+Every continuous symmetry of $S$ gives a conserved current $\;\partial_\mu j^\mu=0$
+:::
+
+$$\partial_\mu j^\mu=\frac{\partial\rho}{\partial t}+\nabla\cdot\mathbf j=0\quad\Rightarrow\quad Q=\int\rho\,d^3x\ \text{ is constant}$$
+
+::: {.compare-table .tight}
+| symmetry | conserved |
+|---|---|
+| translation in time | energy |
+| translation in space | momentum |
+| rotation | angular momentum |
+| phase of $\psi$ | charge: particles minus antiparticles |
+:::
+
+::::
+
+::: {.notes}
+3 minutes. Emmy Noether, 1918. The meaning: what flows out through the surface of a volume is lost inside. Conservation laws are not separate laws of nature, they are symmetries. Energy is conserved because the laws do not change in time. For the phase the conserved number counts particles minus antiparticles: electric charge, and (with other phases) baryon number and lepton number. Exam style question: what symmetry is behind charge conservation?
+:::
+
+## Noether at work: the phase
+
+:::: {.slide-body}
+
+Small phase: $\;\psi\to(1+i\alpha)\psi$. The current is
+
+::: {.eq-box}
+$$j^\mu=\bar\psi\,\gamma^\mu\,\psi,\qquad\rho=j^0=\psi^\dagger\psi$$
+:::
+
+Check with the Dirac equation, $\;\gamma^\mu\partial_\mu\psi=-im\psi\;$ and $\;\partial_\mu\bar\psi\,\gamma^\mu=im\bar\psi$:
+
+$$\partial_\mu(\bar\psi\gamma^\mu\psi)=im\,\bar\psi\psi-im\,\bar\psi\psi=0$$
+
+::: {.take-home}
+Times the charge $q$: $\;q\,\bar\psi\gamma^\mu\psi$ is the electric current. The same $\bar u\gamma^\mu u$ as at the QED vertex (Lecture 11).
+:::
+
+::::
+
+::: {.notes}
+3 minutes, at the board. The general recipe: j^μ = ∂𝓛/∂(∂_μψ) δψ, here with δψ = iαψ, gives −αψ̄γ^μψ; the normalisation is free. ψ†ψ is the probability density of Lecture 10: positive for particles, and in the field theory it counts particles minus antiparticles. We have seen this current before, as the spinor sandwich ū(p₃)γ^μu(p₁).
+:::
+
+## Global or local?
+
+:::: {.slide-body}
+
+::::: {.two-col .big-rules}
+::: {.rule}
+[Global: one $\alpha$ everywhere]{.rule-head}
+
+$\psi(x)\to e^{i\alpha}\psi(x)$
+
+Symmetry of $\mathcal L_{\text{Dirac}}$. Gives charge conservation.
+:::
+
+::: {.rule}
+[Local: $\alpha(x)$ at every point]{.rule-head}
+
+$\psi(x)\to e^{i\alpha(x)}\psi(x)$
+
+The derivative picks up an extra term:
+
+$$\partial_\mu\psi\to e^{i\alpha}\big(\partial_\mu\psi+i(\partial_\mu\alpha)\,\psi\big)$$
+:::
+:::::
+
+::: {.statement-box}
+$\mathcal L_{\text{Dirac}}\to\mathcal L_{\text{Dirac}}-(\partial_\mu\alpha)\,\bar\psi\gamma^\mu\psi$: not a symmetry
+:::
+
+::::
+
+::: {.notes}
+3 minutes. Why ask for a local symmetry at all? A global phase means that a convention, the zero of the phase, is agreed on at the same moment everywhere in the universe. Relativity does not like that: there is no instant agreement between distant points. Local means each point may choose its own convention. The free Dirac Lagrangian does not allow it: the derivative compares ψ at neighbouring points, and the comparison depends on the two conventions.
+:::
+
+## A clock at every point {.demo-slide}
+
+:::: {.slide-body}
+
+::: {.widget data-src="widgets/gauge.html" data-poster="widgets/gauge-poster.png" data-alt="Interactive grid of clocks showing the phase of the field at each point, link pointers between neighbours for the gauge field A, and squares showing the sum of the links around them; buttons apply a global rotation, a local rotation with updated links, or a local rotation with frozen links, and a table shows which quantities changed"}
+:::
+
+::::
+
+::: {.notes}
+4 minutes. The clocks are the phases of ψ at each point. (1) Global: every clock turns by the same angle; every comparison of neighbours survives. That is the global symmetry, enough for Noether. (2) Local, links kept: the naive comparisons change: this is the extra ∂α term of the previous slide. (3) Local with links: each link turns by the difference of the angles at its ends. The clocks changed, the links changed, but every comparison "clock difference minus link" survives: that is D_μψ. The sum of the links around a square never changes: that is the field, the magnetic flux through the square. Move the slider: more flux, the physics changed; a local rotation cannot remove it.
+:::
+
+## The fix: a field that compares phases {.landmark}
+
+:::: {.slide-body}
+
+Replace $\partial_\mu$ by the **covariant derivative**:
+
+::: {.eq-box}
+$$D_\mu=\partial_\mu+iqA_\mu,\qquad A_\mu\to A_\mu-\frac1q\,\partial_\mu\alpha$$
+:::
+
+Then $\;D_\mu\psi\to e^{i\alpha(x)}D_\mu\psi\;$: it transforms like $\psi$ itself, and
+
+$$\mathcal L=\bar\psi\,(i\gamma^\mu D_\mu-m)\,\psi-\frac14F_{\mu\nu}F^{\mu\nu}$$
+
+is invariant. $F_{\mu\nu}$ is unchanged by $A_\mu\to A_\mu-\partial_\mu\alpha/q$.
+
+::::
+
+::: {.notes}
+3 minutes, at the board: D′ψ′ = (∂ + iqA − i∂α)(e^{iα}ψ) = e^{iα}(∂ψ + i∂α ψ + iqAψ − i∂α ψ) = e^{iα}Dψ. The extra term from the derivative is cancelled by the shift of A. The shift of A is exactly the gauge freedom of electrodynamics (A → A + ∇χ, φ → φ − ∂_tχ) that the students know from the electrodynamics course: E and B do not change. Here it is the other way round: we did not know A, we needed it to make the phase local. Thomson 10.1 uses q for the charge and χ for the gauge function.
+:::
+
+## What we get for free
+
+:::: {.slide-body}
+
+Expand $\bar\psi\,i\gamma^\mu D_\mu\psi$:
+
+$$\mathcal L=\underbrace{\bar\psi(i\gamma^\mu\partial_\mu-m)\psi}_{\text{free electron}}\;\underbrace{-\,q\,\bar\psi\gamma^\mu\psi\,A_\mu}_{\text{interaction}}\;\underbrace{-\,\tfrac14F_{\mu\nu}F^{\mu\nu}}_{\text{free photon}}$$
+
+::::: {.two-col .big-rules}
+::: {.rule}
+[The vertex]{.rule-head}
+
+$-j^\mu A_\mu$ with $j^\mu=q\bar\psi\gamma^\mu\psi$: the source of Maxwell's equations and the QED vertex $\propto q\gamma^\mu$.
+:::
+
+::: {.rule}
+[A massless photon]{.rule-head}
+
+A mass term $\tfrac12m_\gamma^2A_\mu A^\mu$ is not invariant. Local symmetry forbids it.
+:::
+:::::
+
+::: {.take-home}
+QED = the Dirac Lagrangian + local phase invariance. Nothing else was put in.
+:::
+
+::::
+
+::: {.notes}
+3 minutes. The landmark of the lecture. The interaction is not a choice: its form (a current times the field), its Lorentz structure (γ^μ) and the fact that the same charge q couples the electron to the photon everywhere all follow. In Feynman rules the term −qψ̄γ^μψA_μ becomes the vertex factor −iqγ^μ (with q = −e and Thomson's sign conventions: the −ieγ^μ of Lecture 11). What it does not fix: the value of q. Why charges come in units of e/3 is not explained by U(1). Mass: m_γ < 10⁻¹⁸ eV experimentally.
+:::
+
+## Phases as conventions
+
+:::: {.slide-body}
+
+::::: {.two-col .big-rules}
+::: {.rule}
+[An analogy: currencies]{.rule-head}
+
+Every country picks its own unit: $\psi(x)$ in local units.
+
+$A_\mu$: the exchange rate between neighbours.
+
+Only a trip around a loop is real: come back with more money than you left with.
+:::
+
+::: {.rule}
+[In electrodynamics]{.rule-head}
+
+Loop of the links: $\displaystyle\oint\mathbf A\cdot d\mathbf l=\Phi_B$, the magnetic flux.
+
+$F_{\mu\nu}$: the loop around an infinitesimal square.
+
+Aharonov–Bohm: electrons feel $\oint\mathbf A\cdot d\mathbf l$ even where $\mathbf B=0$.
+:::
+:::::
+
+::: {.take-home}
+$\psi$ and $A_\mu$ separately are conventions. Physics lives in $D_\mu\psi$ and $F_{\mu\nu}$.
+:::
+
+::::
+
+::: {.notes}
+3 minutes. The conceptually hard step, so give it time. Renaming the local currency (a gauge transformation) changes every price and every exchange rate, but not what you can buy, and not the profit of a round trip. A nonzero round-trip profit is the field strength: it cannot be removed by renaming. Aharonov–Bohm (1959, observed by Chambers 1960, Tonomura 1986): an electron beam split around a shielded solenoid; the interference shifts by qΦ/ħ although the electrons never see a magnetic field. The phase of the links is physical, around closed loops.
+:::
+
+## Groups: four rules
+
+:::: {.slide-body}
+
+The phases $e^{i\alpha}$ **compose**: $\;e^{i\alpha}e^{i\beta}=e^{i(\alpha+\beta)}$. A set with a product like this is a **group**:
+
+::: {.compare-table .tight}
+| rule | for the phases |
+|---|---|
+| closure: $g_1g_2$ is in the set | $e^{i\alpha}e^{i\beta}=e^{i(\alpha+\beta)}$ |
+| identity $e$ | $\alpha=0$ |
+| inverse $g^{-1}$ | $e^{-i\alpha}$ |
+| associativity $(g_1g_2)g_3=g_1(g_2g_3)$ | multiplication of numbers |
+:::
+
+::: {.check}
+The phases are U(1): $1\times1$ unitary matrices. They commute: an **Abelian** group.
+:::
+
+::::
+
+::: {.notes}
+2 minutes. How formal to be: this slide is the whole definition, nothing more is needed. Examples that the students know: rotations in 3D (SO(3)), Lorentz transformations, permutations. The group is the abstract multiplication table; U(1) is the simplest continuous group, the circle.
+:::
+
+## Rotations do not commute
+
+:::: {.slide-body}
+
+A rotation by a small angle: $\;U=1-i\,\varepsilon\,\mathbf n\cdot\mathbf J\;$. Many small steps:
+
+::: {.eq-box}
+$$U(\theta)=e^{-i\theta\,\mathbf n\cdot\mathbf J},\qquad[J_i,J_j]=i\,\varepsilon_{ijk}\,J_k$$
+:::
+
+::::: {.two-col .big-rules}
+::: {.rule}
+[Generators]{.rule-head}
+
+$J_x,J_y,J_z$: one per independent direction of rotation. Hermitian, so $U$ is unitary.
+:::
+
+::: {.rule}
+[Algebra]{.rule-head}
+
+The commutators fix the group near the identity: **non-Abelian**. The same algebra as spin (Lecture 3).
+:::
+:::::
+
+::::
+
+::: {.notes}
+3 minutes. Demo with a book: 90° about x, then 90° about y, versus the other order: different final orientation. A continuous (Lie) group is fixed by its generators and their commutators. Unitary U ⇔ Hermitian generators: U†U = e^{iθJ†}e^{−iθJ} = 1. Nothing new: this is the angular momentum algebra of quantum mechanics. The new step is only to read it as the property of a group.
+:::
+
+## One algebra, many matrices
+
+:::: {.slide-body}
+
+A **representation**: matrices that multiply like the group.
+
+::: {.compare-table .tight}
+| spin | generators | size | states |
+|---|---|---|---|
+| 0 | $J_i=0$ | $1\times1$ | 1 |
+| ½ | $J_i=\sigma_i/2$ | $2\times2$ | 2: $\uparrow$, $\downarrow$ |
+| 1 | $(J_i)_{jk}=-i\varepsilon_{ijk}$ | $3\times3$ | 3: $m=+1,0,-1$ |
+:::
+
+::: {.statement-box}
+the size of the representation = the number of states in a **multiplet**
+:::
+
+::: {.check}
+Two spins ½: $\;2\otimes2=3\oplus1$, a triplet and a singlet. Expect the same arithmetic for quarks.
+:::
+
+::::
+
+::: {.notes}
+3 minutes. The 2 × 2 Pauli matrices over 2 satisfy exactly [J_i, J_j] = iε_ijk J_k, as do the 3 × 3 spin-1 matrices: same group, different matrices. The states of a multiplet are turned into each other by the group, so if the group is a symmetry of H they have the same energy: degeneracy. Combining two spins is the Clebsch–Gordan arithmetic of quantum mechanics. Next part: replace "spin up, spin down" by "u, d".
+:::
+
+## The symmetries ahead {.landmark}
+
+:::: {.slide-body}
+
+::: {.compare-table}
+| group | acts on | global or local | exact? | consequence |
+|---|---|---|---|---|
+| U(1) | phase of $\psi$ | local | exact | photon, QED |
+| SU(2) isospin | flavour (u, d) | global | approximate: $m_u\approx m_d$ | multiplets: (p, n), (π⁺, π⁰, π⁻) |
+| SU(3) flavour | flavour (u, d, s) | global | rougher: $m_s$ larger | octets, decuplets |
+| SU(3) colour | colour (r, g, b) | local | exact | 8 gluons, QCD |
+:::
+
+::: {.take-home}
+Local: a gauge field for each generator (1 photon, 8 gluons). Global: no new field, but multiplets of equal mass.
+:::
+
+::::
+
+::: {.notes}
+3 minutes. The plan for the next lectures in one table. Isospin is today's second part: u and d look the same to the strong force, so hadrons come in multiplets. SU(3) flavour: the eightfold way (Lecture 16). Colour SU(3) made local gives QCD (Lecture 17): the same recipe as QED, with 3 × 3 matrices instead of phases. SU(N) has N² − 1 generators: 3 for SU(2), 8 for SU(3), hence 8 gluons. Because the matrices do not commute, the gluons carry colour themselves and interact with each other: the big difference to QED.
+:::
+
+## Take-home messages
+
+:::: {.slide-body}
+
+- Resolution is set by $\lambda$ for light and by the momentum transfer in scattering; packet length and width only decide coherence.
+- $Q^2=-q^2$ is invariant: the $|\mathbf q|^2$ of the Breit frame, the smallest kick of any frame, the pixel $\hbar c/Q$.
+- $\mathcal L$ gives the equations of motion; its continuous symmetries give conserved currents (Noether).
+- Local phase invariance requires $A_\mu$, gives the QED vertex and a massless photon.
+- Symmetries are groups; their generators and commutators fix the multiplets.
+
+::::
+
+::: {.notes}
+Pause here before isospin. Possible quick questions: (1) Why can no frame make a virtual photon real? (2) Which symmetry gives charge conservation? (3) What goes wrong with a photon mass term?
+:::

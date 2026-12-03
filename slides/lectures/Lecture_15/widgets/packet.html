@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three lengths of a wave</title>
+<style>
+:root{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;color:#12202d;background:#fff;font-size:20px;--blue:#007dc5;--orange:#c86418;--red:#bd3249;--green:#23734e;--muted:#5e6e7b}
+*{box-sizing:border-box}
+body{margin:0;padding:20px 32px}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:25px;border-bottom:2px solid #dde5eb;padding-bottom:8px}
+h1{font-size:32px;margin:0;letter-spacing:-.025em}
+header p{color:var(--muted);margin:0;font-size:18px}
+.layout{display:grid;grid-template-columns:350px 1fr;gap:28px;margin-top:12px}
+aside{border-right:1px solid #dde5eb;padding-right:22px}
+label{display:block;font-size:18px;font-weight:600;margin:0 0 14px}
+label output{float:right;font-variant-numeric:tabular-nums;font-weight:600}
+label.l1 output{color:var(--orange)}label.l2 output{color:var(--green)}label.l3 output{color:var(--red)}
+input[type=range]{display:block;width:100%;margin-top:5px}
+label.l1 input{accent-color:var(--orange)}label.l2 input{accent-color:var(--green)}label.l3 input{accent-color:var(--red)}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:4px 0 14px}
+.choices button{font:inherit;font-size:16px;border:1px solid #b8c7d2;background:#fff;border-radius:5px;padding:6px 4px;cursor:pointer;color:inherit}
+.choices button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.group{font-size:15px;color:var(--muted);margin:2px 0 4px;font-weight:600}
+.vis{font-size:19px;margin:12px 0 6px}
+.vis b{color:var(--blue);font-size:30px;font-variant-numeric:tabular-nums}
+.hint{color:var(--muted);font-size:16px;line-height:1.38;margin:10px 0 0;border-left:4px solid var(--orange);padding-left:12px}
+.ptitle{font-size:18px;font-weight:600;margin:0 0 2px}
+.ptitle span{color:var(--muted);font-weight:400}
+.ptitle .lg{float:right;font-size:.85em}.lg i{display:inline-block;width:26px;height:0;border-top:4px solid;vertical-align:middle;margin:0 6px 0 16px}.lg i.d{border-top-style:dashed}
+canvas{width:100%;display:block}
+#map{height:430px}
+#pat{height:330px}
+footer{margin-top:6px;font-size:13px;color:var(--muted);border-top:1px solid #dde5eb;padding-top:6px}
+button:focus-visible,input:focus-visible{outline:3px solid #007dc5;outline-offset:3px}
+@media(min-width:1700px){:root{font-size:23px}body{padding:18px 40px 6px}h1{font-size:38px}header p{font-size:21px}.layout{grid-template-columns:420px 1fr;gap:34px}label{font-size:21px}.choices button{font-size:18px}.group{font-size:17px}.vis{font-size:22px}.vis b{font-size:36px}.hint{font-size:19px}.ptitle{font-size:21px}#map{height:480px}#pat{height:370px}footer{font-size:15px}}
+</style>
+<header><h1>Three lengths of a wave: which one resolves?</h1><p>a wave packet meets two point scatterers a distance d apart</p></header>
+<div class="layout">
+<aside>
+  <label class="l1">wavelength λ <output id="o1"></output><input id="lam" type="range" min="-1.5" max="0.7" step="0.005" value="-0.4" aria-label="Wavelength over d, log10"></label>
+  <label class="l2">packet length ℓ<sub>‖</sub> (along the beam) <output id="o2"></output><input id="lpar" type="range" min="-1" max="1.5" step="0.005" value="0.6" aria-label="Longitudinal coherence length over d, log10"></label>
+  <label class="l3">coherent width ℓ<sub>⊥</sub> (across the beam) <output id="o3"></output><input id="lperp" type="range" min="-1" max="1.5" step="0.005" value="0.5" aria-label="Transverse coherence width over d, log10"></label>
+  <div class="group">Examples</div>
+  <div class="choices" id="pre">
+    <button data-p="-0.6,1.4,1.4">laser</button>
+    <button data-p="-0.6,-0.2,1.4">short packet</button>
+    <button data-p="-0.6,1.4,-0.35">narrow front</button>
+    <button data-p="0.5,1.4,1.4">λ > 2d</button>
+  </div>
+  <p class="vis">fringe visibility <b id="V"></b></p>
+  <p class="vis">first dark fringe <b id="T" style="font-size:1.2em"></b></p>
+  <p class="hint" id="hint"></p>
+</aside>
+<main>
+  <p class="ptitle">The wave arriving <span>(crests; brightness = amplitude)</span></p>
+  <canvas id="map" role="img" aria-label="Wave crests moving to the right towards two dots; the crests are bent on the scale of the transverse coherence width and fade outside the packet length"></canvas>
+  <p class="ptitle">What a far screen records <span>(intensity versus angle θ)</span> <span class="lg"><i style="border-color:#007dc5"></i>this wave <i style="border-color:#b9c4cd"></i>perfectly coherent <i class="d" style="border-color:#9fb3c2"></i>no interference</span></p>
+  <canvas id="pat" role="img" aria-label="Intensity on a far screen versus scattering angle: fringes with spacing set by lambda over d, washed out by short packets or narrow coherent fronts"></canvas>
+</main>
+</div>
+<footer>I(θ) ∝ 1 + V(θ) cos(2π d sinθ / λ), V(θ) = exp[−d²/2ℓ⊥²] · exp[−(d sinθ)²/2ℓ‖²]. ℓ‖ = λ²/Δλ (bandwidth), ℓ⊥ ≈ λ/Δα (angular size of the source). The fringe spacing depends on λ/d only; ℓ‖ and ℓ⊥ only decide whether fringes are seen at all.</footer>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const BLUE = "#007dc5", ORANGE = "#c86418", RED = "#bd3249", GREEN = "#23734e", INK = "#12202d", MUTED = "#5e6e7b", GRID = "#e3e9ee";
+// smooth random phase screen with unit correlation length (fixed seed)
+let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+const modes = Array.from({ length: 24 }, () => { const u = Math.max(1e-9, rnd()), v = rnd(); return { k: Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v), b: 2 * Math.PI * rnd() }; });
+const screen = (x) => modes.reduce((s, m) => s + Math.cos(m.k * x + m.b), 0) * Math.sqrt(2 / modes.length);
+let t0 = performance.now();
+function P() { return { lam: 10 ** +$("lam").value, lpar: 10 ** +$("lpar").value, lperp: 10 ** +$("lperp").value }; }
+function setup(cv) {
+  const dpr = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
+  cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+  const c = cv.getContext("2d"); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h);
+  return { c, w, h, fs: Math.max(14, Math.round(h / 20)) };
+}
+function bar(c, x1, x2, y, col, text, fs) {
+  c.strokeStyle = col; c.fillStyle = col; c.lineWidth = 3;
+  c.beginPath(); c.moveTo(x1, y); c.lineTo(x2, y); c.moveTo(x1, y - 7); c.lineTo(x1, y + 7); c.moveTo(x2, y - 7); c.lineTo(x2, y + 7); c.stroke();
+  c.font = `600 ${fs}px Helvetica Neue,Arial`; c.textAlign = "center"; c.fillText(text, (x1 + x2) / 2, y - 10);
+}
+function drawMap(p, time) {
+  const { c, w, h, fs } = setup($("map"));
+  const unit = h / 4.2;                       // pixels per d
+  const cx = w * 0.5, cy = h * 0.5;
+  const span = w / unit;                      // visible length in d
+  const speed = 1.6;                          // d per second
+  const period = span + 6 * p.lpar;
+  const zc = ((time * speed) % period) - period / 2;  // packet centre relative to the scatterers
+  // crests
+  const sigScreen = 1.3, Lscreen = sigScreen * p.lperp;
+  const nmin = Math.floor((-span / 2 - zc - 4 * p.lpar) / p.lam), nmax = Math.ceil((span / 2 - zc + 4 * p.lpar) / p.lam);
+  if (nmax - nmin < 900) {
+    for (let n = nmin; n <= nmax; n++) {
+      c.beginPath(); let first = true;
+      for (let py = 0; py <= h; py += 3) {
+        const x = (py - cy) / unit;
+        const z = zc + n * p.lam - sigScreen * screen(x / Lscreen) * p.lam / (2 * Math.PI) * 2.2;
+        const px = cx + z * unit; if (first) { c.moveTo(px, py); first = false; } else c.lineTo(px, py);
+      }
+      const zn = n * p.lam, a = Math.exp(-zn * zn / (2 * p.lpar * p.lpar));
+      if (a < 0.02) continue;
+      c.strokeStyle = `rgba(0,125,197,${(0.12 + 0.88 * a).toFixed(3)})`; c.lineWidth = 1.5 + 2.5 * a; c.stroke();
+    }
+  } else {
+    c.fillStyle = "rgba(0,125,197,0.25)"; c.fillRect(cx + (zc - 2 * p.lpar) * unit, 0, 4 * p.lpar * unit, h);
+  }
+  // scatterers
+  [-0.5, 0.5].forEach((x) => { c.fillStyle = INK; c.beginPath(); c.arc(cx, cy + x * unit, 9, 0, 7); c.fill(); });
+  c.strokeStyle = INK; c.lineWidth = 2; c.beginPath(); c.moveTo(cx + 26, cy - unit / 2); c.lineTo(cx + 26, cy + unit / 2); c.stroke();
+  c.fillStyle = INK; c.font = `600 ${fs}px Helvetica Neue,Arial`; c.textAlign = "left"; c.fillText("d", cx + 34, cy + fs * 0.35);
+  // scale bars in a corner
+  const by = h - fs * 0.8, bx = 20;
+  const Lp = Math.min(p.lpar * unit, w * 0.28), Lt = Math.min(p.lperp * unit, w * 0.28), Ll = Math.max(6, Math.min(p.lam * unit, w * 0.2));
+  bar(c, bx, bx + Ll, by, ORANGE, "λ", fs);
+  bar(c, bx + Ll + 40, bx + Ll + 40 + Lp, by, GREEN, `ℓ‖${p.lpar * unit > w * 0.28 ? " →" : ""}`, fs);
+  bar(c, bx + Ll + Lp + 80, bx + Ll + Lp + 80 + Lt, by, RED, `ℓ⊥${p.lperp * unit > w * 0.28 ? " →" : ""}`, fs);
+  c.fillStyle = MUTED; c.font = `${fs * 0.9}px Helvetica Neue,Arial`; c.textAlign = "right"; c.fillText("beam →", w - 12, fs * 1.2);
+}
+function drawPat(p) {
+  const { c, w, h, fs } = setup($("pat"));
+  const l = fs * 3, r = w - 14, t = 10, b = h - fs * 2.4;
+  const X = (th) => l + (th + 90) / 180 * (r - l), Y = (v) => b - v / 2.15 * (b - t);
+  c.strokeStyle = GRID; c.lineWidth = 1; c.font = `${fs}px Helvetica Neue,Arial`; c.fillStyle = INK; c.textAlign = "center";
+  for (let th = -90; th <= 90; th += 30) { c.beginPath(); c.moveTo(X(th), t); c.lineTo(X(th), b); c.stroke(); c.fillText(`${th}°`, X(th), b + fs * 1.15); }
+  c.textAlign = "right"; for (const v of [0, 1, 2]) { c.beginPath(); c.moveTo(l, Y(v)); c.lineTo(r, Y(v)); c.stroke(); c.fillText(v, l - 6, Y(v) + fs * 0.35); }
+  c.strokeStyle = INK; c.lineWidth = 2; c.strokeRect(l, t, r - l, b - t);
+  c.textAlign = "center"; c.fillText("scattering angle θ", (l + r) / 2, h - 4);
+  const curve = (f, col, lw, dash) => {
+    c.strokeStyle = col; c.lineWidth = lw; c.setLineDash(dash || []); c.beginPath();
+    for (let i = 0; i <= 900; i++) { const th = -90 + 180 * i / 900, y = f(th * Math.PI / 180); i ? c.lineTo(X(th), Y(y)) : c.moveTo(X(th), Y(y)); }
+    c.stroke(); c.setLineDash([]);
+  };
+  const ideal = (th) => 1 + Math.cos(2 * Math.PI * Math.sin(th) / p.lam);
+  const vis = (th) => Math.exp(-1 / (2 * p.lperp * p.lperp)) * Math.exp(-(Math.sin(th) ** 2) / (2 * p.lpar * p.lpar));
+  curve(() => 1, "#9fb3c2", 2, [8, 6]);
+  curve(ideal, "#b9c4cd", 1.5);
+  curve((th) => 1 + vis(th) * Math.cos(2 * Math.PI * Math.sin(th) / p.lam), BLUE, 3.5);
+
+}
+function info(p) {
+  $("o1").textContent = `${(+p.lam.toPrecision(2))} d`;
+  $("o2").textContent = `${(+p.lpar.toPrecision(2))} d`;
+  $("o3").textContent = `${(+p.lperp.toPrecision(2))} d`;
+  const V0 = Math.exp(-1 / (2 * p.lperp * p.lperp));
+  $("V").textContent = V0.toFixed(2);
+  const s = p.lam / 2;
+  $("T").textContent = s <= 1 ? `θ = ${(Math.asin(s) * 180 / Math.PI).toFixed(0)}°` : "none (λ > 2d)";
+  let hint;
+  if (p.lam > 2) hint = "λ > 2d: no dark fringe at any angle. The two points look like one.";
+  else if (V0 < 0.3) hint = "The front is not coherent across d: the two points scatter independently. Fringes gone, although λ is short.";
+  else if (p.lpar < 0.6) hint = "Short packet: the two scattered waves stop overlapping at large angles. Fringes fade away from θ = 0, their spacing stays.";
+  else hint = "Fringe spacing is set by λ/d alone. Make λ shorter: more fringes, finer detail.";
+  $("hint").textContent = hint;
+  document.querySelectorAll("#pre button").forEach((b) => { const v = b.dataset.p.split(",").map(Number); b.classList.toggle("on", Math.abs(v[0] - $("lam").value) < 0.01 && Math.abs(v[1] - $("lpar").value) < 0.01 && Math.abs(v[2] - $("lperp").value) < 0.01); });
+}
+function frame(now) { const p = P(); drawMap(p, (now - t0) / 1000); requestAnimationFrame(frame); }
+function update() { const p = P(); info(p); drawPat(p); }
+["lam", "lpar", "lperp"].forEach((id) => $(id).addEventListener("input", update));
+document.querySelectorAll("#pre button").forEach((b) => b.onclick = () => { const v = b.dataset.p.split(","); $("lam").value = v[0]; $("lpar").value = v[1]; $("lperp").value = v[2]; update(); });
+const q = new URLSearchParams(location.search);
+window.addEventListener("resize", update); update();
+// ?static: freeze the packet on the scatterers (for the poster)
+if (q.has("static")) { const p = P(), w = $("map").clientWidth, h = $("map").clientHeight; drawMap(p, ((w / (h / 4.2)) + 6 * p.lpar) / 2 / 1.6); }
+else requestAnimationFrame(frame);
+</script>

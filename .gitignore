@@ -151,3 +151,10 @@
 !slides/lectures/Lecture_12/widgets/*.html
 !slides/lectures/Lecture_12/widgets/*-poster.png
 !slides/lectures/Lecture_12/scripts/*.py
+
+# Lecture 15: source, layout, offline widgets and their posters.
+!slides/lectures/Lecture_15/lecture.css
+!slides/lectures/Lecture_15/layout.html
+!slides/lectures/Lecture_15/README.md
+!slides/lectures/Lecture_15/widgets/*.html
+!slides/lectures/Lecture_15/widgets/*-poster.png

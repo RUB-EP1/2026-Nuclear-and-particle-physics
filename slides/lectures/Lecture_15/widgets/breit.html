@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One q, many frames</title>
+<style>
+:root{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;color:#12202d;background:#fff;font-size:20px;--blue:#007dc5;--orange:#c86418;--red:#bd3249;--green:#23734e;--muted:#5e6e7b}
+*{box-sizing:border-box}
+body{margin:0;padding:20px 32px}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:25px;border-bottom:2px solid #dde5eb;padding-bottom:8px}
+h1{font-size:32px;margin:0;letter-spacing:-.025em}
+header p{color:var(--muted);margin:0;font-size:18px}
+.layout{display:grid;grid-template-columns:350px 1fr;gap:28px;margin-top:12px}
+aside{border-right:1px solid #dde5eb;padding-right:22px}
+label{display:block;font-size:18px;font-weight:600;margin:0 0 14px}
+label output{float:right;color:var(--blue);font-variant-numeric:tabular-nums;font-weight:600}
+input[type=range]{display:block;width:100%;accent-color:var(--blue);margin-top:5px}
+label.boost output{color:var(--orange)}label.boost input{accent-color:var(--orange)}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:4px 0 14px}
+.choices button{font:inherit;font-size:16px;border:1px solid #b8c7d2;background:#fff;border-radius:5px;padding:6px 4px;cursor:pointer;color:inherit}
+.choices button.on{background:var(--orange);border-color:var(--orange);color:#fff}
+table.vals{border-collapse:collapse;width:100%;font-size:19px;margin:6px 0 8px}
+table.vals td{padding:4px 0;border-bottom:1px solid #eef2f5}
+table.vals td.v{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;color:var(--orange)}
+table.vals tr.inv td.v{color:var(--blue)}
+.hint{color:var(--muted);font-size:16px;line-height:1.38;margin:10px 0 0;border-left:4px solid var(--orange);padding-left:12px}
+main{display:grid;grid-template-columns:1fr 1fr;gap:10px 30px}
+.ptitle{font-size:18px;font-weight:600;margin:0 0 2px}
+.ptitle span{color:var(--muted);font-weight:400}
+.gk{font-family:"Times New Roman",STIXGeneral,serif;font-style:italic;font-size:1.12em}
+canvas{width:100%;display:block}
+#mom,#hyp{height:640px}
+footer{margin-top:6px;font-size:13px;color:var(--muted);border-top:1px solid #dde5eb;padding-top:6px}
+button:focus-visible,input:focus-visible{outline:3px solid #007dc5;outline-offset:3px}
+@media(min-width:1700px){:root{font-size:23px}body{padding:18px 40px 6px}h1{font-size:38px}header p{font-size:21px}.layout{grid-template-columns:420px 1fr;gap:34px}label{font-size:21px}.choices button{font-size:19px}table.vals{font-size:22px}.hint{font-size:19px}.ptitle{font-size:21px}#mom,#hyp{height:740px}footer{font-size:15px}}
+</style>
+<header><h1>One four-vector q, many frames</h1><p>e⁻p → e⁻X, boosted along <b>q</b></p></header>
+<div class="layout">
+<aside>
+  <label>Q² <output id="oQ"></output><input id="Q2" type="range" min="-2" max="2" step="0.01" value="0" aria-label="Q squared in GeV squared, log10"></label>
+  <label>x <output id="ox"></output><input id="x" type="range" min="-2" max="0" step="0.01" value="0" aria-label="Bjorken x, log10"></label>
+  <label class="boost">boost along <b>q</b>, rapidity η <output id="oe"></output><input id="eta" type="range" min="0" max="5" step="any" value="0" aria-label="Rapidity of the frame relative to the lab"></label>
+  <div class="choices" id="frames"><button data-f="lab">lab (p at rest)</button><button data-f="breit">Breit (<i class="gk">ν</i> = 0)</button></div>
+  <table class="vals">
+    <tr><td>energy transfer <i class="gk">ν</i></td><td class="v" id="vnu"></td></tr>
+    <tr><td>momentum transfer |<b>q</b>|</td><td class="v" id="vq"></td></tr>
+    <tr class="inv"><td>Q² = |<b>q</b>|² − <i class="gk">ν</i>²</td><td class="v" id="vQ2"></td></tr>
+    <tr><td>ħc/|<b>q</b>|</td><td class="v" id="vpix"></td></tr>
+    <tr class="inv"><td>ħc/Q</td><td class="v" id="vpixQ"></td></tr>
+  </table>
+  <p class="hint" id="hint"></p>
+</aside>
+<main>
+  <div><p class="ptitle">Momenta in this frame <span>(z along <b>q</b>)</span></p><canvas id="mom" role="img" aria-label="Momentum arrows of the incoming and outgoing electron, the transferred momentum q, the target and the final hadronic state"></canvas></div>
+  <div><p class="ptitle">Where q sits <span>(every frame lies on the hyperbola)</span></p><canvas id="hyp" role="img" aria-label="Plane of energy transfer nu and momentum transfer magnitude; the hyperbola of constant Q squared; the lab and Breit points; the light cone of real photons"></canvas></div>
+</main>
+</div>
+<footer><i class="gk">ν</i>′ = <i class="gk">ν</i> cosh η − |<b>q</b>| sinh η,&nbsp; |<b>q</b>′| = |<b>q</b>| cosh η − <i class="gk">ν</i> sinh η.&nbsp; Lab: <i class="gk">ν</i> = Q²/2Mx, |<b>q</b>|² = Q² + <i class="gk">ν</i>².&nbsp; Breit frame: tanh η = <i class="gk">ν</i>/|<b>q</b>|, there <i class="gk">ν</i>′ = 0 and |<b>q</b>′| = Q, the smallest |<b>q</b>| of any frame.&nbsp; Beam energy chosen with y = <i class="gk">ν</i>/E = 0.3.&nbsp; M = 0.938 GeV, ħc = 0.1973 GeV fm.</footer>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const M = 0.93827, HBARC = 0.19733;
+const BLUE = "#007dc5", ORANGE = "#c86418", RED = "#bd3249", GREEN = "#23734e", INK = "#12202d", MUTED = "#5e6e7b", GRID = "#e3e9ee";
+const fmt = (v, d = 3) => (+v.toPrecision(d)).toString();
+function kin() {
+  const Q2 = 10 ** +$("Q2").value, x = 10 ** +$("x").value, eta = +$("eta").value;
+  const nu = Q2 / (2 * M * x), q = Math.sqrt(Q2 + nu * nu);
+  let y = 0.3; while (Q2 > 4 * (nu / y) * (nu / y - nu) && y > 1e-4) y *= 0.8;
+  const E = nu / y, Ep = E - nu, S = (E + Ep) * nu / q;
+  const kz = (q + S) / 2, kpz = (S - q) / 2, kx = Math.sqrt(Math.max(E * E - kz * kz, 0));
+  const ch = Math.cosh(eta), sh = Math.sinh(eta);
+  const B = (t, z) => [t * ch - z * sh, z * ch - t * sh];
+  const vec = (t, z, xx) => { const [tt, zz] = B(t, z); return { t: tt, z: zz, x: xx }; };
+  return {
+    Q2, x, eta, nu, q, E, etaB: Math.atanh(nu / q),
+    k: vec(E, kz, kx), kp: vec(Ep, kpz, kx), qq: vec(nu, q, 0), p: vec(M, 0, 0), X: vec(M + nu, q, 0)
+  };
+}
+function setup(cv) {
+  const dpr = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
+  cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+  const c = cv.getContext("2d"); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h);
+  return { c, w, h, fs: Math.max(15, Math.round(Math.min(h / 30, w / 32))) };
+}
+function arrow(c, x1, y1, x2, y2, col, lw, dash) {
+  const a = Math.atan2(y2 - y1, x2 - x1), hh = Math.min(lw * 5, Math.hypot(x2 - x1, y2 - y1) * 0.5);
+  c.strokeStyle = col; c.fillStyle = col; c.lineWidth = lw; c.setLineDash(dash || []);
+  c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2 - hh * 0.7 * Math.cos(a), y2 - hh * 0.7 * Math.sin(a)); c.stroke(); c.setLineDash([]);
+  c.beginPath(); c.moveTo(x2, y2); c.lineTo(x2 - hh * Math.cos(a - 0.4), y2 - hh * Math.sin(a - 0.4)); c.lineTo(x2 - hh * Math.cos(a + 0.4), y2 - hh * Math.sin(a + 0.4)); c.fill();
+}
+function drawMom(K) {
+  const { c, w, h, fs } = setup($("mom"));
+  const ox = w / 2, oy = h * 0.55;
+  const all = [K.k, K.kp, K.qq, K.p, K.X];
+  const m = Math.max(...all.map((v) => Math.hypot(v.z, v.x)), 1e-6);
+  const s = Math.min(w, h) * 0.42 / m;
+  c.strokeStyle = GRID; c.lineWidth = 1.5; c.beginPath(); c.moveTo(20, oy); c.lineTo(w - 20, oy); c.stroke();
+  c.fillStyle = MUTED; c.font = `${fs * 0.9}px Helvetica Neue,Arial`; c.textAlign = "left"; c.fillText("z axis = direction of q", 20, oy - fs * 0.6);
+  const lab = (v, txt, col, dy) => {
+    const ex = ox + v.z * s, ey = oy - v.x * s;
+    c.fillStyle = col; c.font = `700 ${fs}px Helvetica Neue,Arial`; c.textAlign = ex >= ox ? "left" : "right";
+    c.fillText(txt, ex + (ex >= ox ? 10 : -10), ey + (dy || 0));
+  };
+  // electron: incoming arrow ends at the origin, outgoing starts there
+  arrow(c, ox - K.k.z * s, oy + K.k.x * s, ox, oy, BLUE, 5); lab({ z: -K.k.z, x: -K.k.x }, "e⁻ in", BLUE, fs * 0.4);
+  arrow(c, ox, oy, ox + K.kp.z * s, oy - K.kp.x * s, BLUE, 3, [10, 7]); lab(K.kp, "e⁻ out", BLUE, -6);
+  arrow(c, ox, oy + 2, ox + K.qq.z * s, oy + 2, ORANGE, 6); lab({ z: K.qq.z, x: 0 }, "q", ORANGE, fs * 1.3);
+  // target: drawn below the axis
+  const ty = oy + h * 0.25;
+  c.fillStyle = MUTED; c.font = `${fs * 0.9}px Helvetica Neue,Arial`; c.textAlign = "left"; c.fillText("target and final state", 20, ty - fs * 2.2);
+  if (Math.abs(K.p.z * s) > 3) { arrow(c, ox - K.p.z * s, ty, ox, ty, GREEN, 5); lab({ z: -K.p.z, x: (oy - ty) / s }, "p in", GREEN, fs * 0.4); }
+  else { c.fillStyle = GREEN; c.beginPath(); c.arc(ox, ty, 8, 0, 7); c.fill(); c.font = `700 ${fs}px Helvetica Neue,Arial`; c.textAlign = "left"; c.fillText("p at rest", ox + 14, ty + fs * 0.35); }
+  arrow(c, ox, ty + 10, ox + K.X.z * s, ty + 10, GREEN, 3, [10, 7]); lab({ z: K.X.z, x: (oy - ty - 10) / s }, K.x > 0.999 ? "p out" : "X out", GREEN, fs * 1.2);
+  // scale bar
+  const unit = 10 ** Math.floor(Math.log10(m / 2)), L = unit * s;
+  c.strokeStyle = INK; c.lineWidth = 3; c.beginPath(); c.moveTo(20, h - 20); c.lineTo(20 + L, h - 20); c.stroke();
+  c.fillStyle = INK; c.font = `${fs * 0.9}px Helvetica Neue,Arial`; c.textAlign = "left"; c.fillText(`${fmt(unit)} GeV`, 28 + L, h - 14);
+}
+function drawHyp(K) {
+  const { c, w, h, fs } = setup($("hyp"));
+  const nuMax = K.nu * 1.15, qMax = Math.sqrt(K.Q2 + nuMax * nuMax) * 1.08;
+  const l = fs * 3.6, r = w - 14, t = 12, b = h - fs * 2.6;
+  const X = (v) => l + (v + nuMax) / (2 * nuMax) * (r - l), Y = (v) => b - v / qMax * (b - t);
+  c.strokeStyle = INK; c.lineWidth = 2; c.strokeRect(l, t, r - l, b - t);
+  c.font = `${fs}px Helvetica Neue,Arial`; c.fillStyle = INK; c.textAlign = "center";
+  { const a = "energy transfer ", g = "ν′", z = " (GeV)", fa = `${fs}px Helvetica Neue,Arial`, fg = `italic ${fs * 1.15}px Times New Roman,serif`;
+    c.font = fa; const wa = c.measureText(a).width, wz = c.measureText(z).width; c.font = fg; const wg = c.measureText(g).width;
+    let x0 = (l + r) / 2 - (wa + wg + wz) / 2; c.textAlign = "left";
+    c.font = fa; c.fillText(a, x0, h - 4); c.font = fg; c.fillText(g, x0 + wa, h - 4); c.font = fa; c.fillText(z, x0 + wa + wg, h - 4); c.textAlign = "center"; }
+  c.save(); c.translate(fs * 0.9, (t + b) / 2); c.rotate(-Math.PI / 2); c.fillText("|q′| (GeV)", 0, 0); c.restore();
+  [-K.nu, 0, K.nu].forEach((v) => { c.fillText(fmt(v, 2), X(v), b + fs * 1.15); });
+  c.textAlign = "right"; [0, Math.sqrt(K.Q2), K.q].forEach((v) => { c.fillText(fmt(v, 2), l - 6, Y(v) + fs * 0.35); c.strokeStyle = GRID; c.lineWidth = 1; c.beginPath(); c.moveTo(l, Y(v)); c.lineTo(r, Y(v)); c.stroke(); });
+  c.save(); c.beginPath(); c.rect(l, t, r - l, b - t); c.clip();
+  // light cone: real photons
+  c.fillStyle = "rgba(189,50,73,0.06)"; c.beginPath(); c.moveTo(X(0), Y(0)); c.lineTo(X(nuMax), Y(nuMax)); c.lineTo(X(nuMax), Y(0)); c.closePath(); c.fill();
+  c.beginPath(); c.moveTo(X(0), Y(0)); c.lineTo(X(-nuMax), Y(nuMax)); c.lineTo(X(-nuMax), Y(0)); c.closePath(); c.fill();
+  c.strokeStyle = RED; c.lineWidth = 2; c.setLineDash([9, 7]); c.beginPath(); c.moveTo(X(-nuMax), Y(nuMax)); c.lineTo(X(0), Y(0)); c.lineTo(X(nuMax), Y(nuMax)); c.stroke(); c.setLineDash([]);
+  // hyperbola
+  c.strokeStyle = BLUE; c.lineWidth = 4; c.beginPath();
+  for (let i = 0; i <= 400; i++) { const v = -nuMax + 2 * nuMax * i / 400, qq = Math.sqrt(K.Q2 + v * v); i ? c.lineTo(X(v), Y(qq)) : c.moveTo(X(v), Y(qq)); }
+  c.stroke(); c.restore();
+  const dot = (v, qq, col, txt, rad, below) => {
+    c.fillStyle = col; c.beginPath(); c.arc(X(v), Y(qq), rad, 0, 7); c.fill();
+    c.font = `700 ${fs}px Helvetica Neue,Arial`; c.textAlign = "center"; c.fillText(txt, X(v), Y(qq) + (below ? fs * 1.6 : -14));
+  };
+  dot(K.nu, K.q, MUTED, "lab", 7, true);
+  dot(0, Math.sqrt(K.Q2), MUTED, "Breit", 7, true);
+  dot(K.qq.t, K.qq.z, ORANGE, "", 11);
+  c.fillStyle = ORANGE; c.font = `700 ${fs}px Helvetica Neue,Arial`; c.textAlign = X(K.qq.t) > (l + r) / 2 ? "right" : "left";
+  c.fillText("this frame", X(K.qq.t) + (X(K.qq.t) > (l + r) / 2 ? -16 : 16), Y(K.qq.z) - 16);
+  c.fillStyle = RED; c.font = `${fs * 0.9}px Helvetica Neue,Arial`; c.textAlign = "left"; c.fillText("inside the cone: |q| < |ν|, a real or timelike photon", l + 10, b - 10);
+  c.fillStyle = BLUE; c.textAlign = "right"; c.fillText(`Q² = ${fmt(K.Q2)} GeV² in every frame`, r - 10, t + fs * 1.2);
+}
+function update() {
+  let K = kin();
+  const mx = Math.max(0.5, 2 * K.etaB);
+  if (+$("eta").max !== mx) { const f = +$("eta").value / +$("eta").max; $("eta").max = mx; $("eta").value = Math.min(mx, +$("eta").value); K = kin(); }
+  $("oQ").textContent = `${fmt(K.Q2)} GeV²`; $("ox").textContent = fmt(K.x, 2); $("oe").textContent = K.eta.toFixed(2);
+  $("vnu").textContent = `${fmt(K.qq.t)} GeV`; $("vq").textContent = `${fmt(K.qq.z)} GeV`;
+  $("vQ2").textContent = `${fmt(K.qq.z ** 2 - K.qq.t ** 2)} GeV²`;
+  $("vpix").textContent = `${fmt(HBARC / Math.abs(K.qq.z))} fm`; $("vpixQ").textContent = `${fmt(HBARC / Math.sqrt(K.Q2))} fm`;
+  const d = K.eta - K.etaB;
+  $("hint").innerHTML = (K.eta < 0.01 ? `Lab: the target recoils with energy ν = Q²/2Mx. |q| is larger than Q by ${fmt(100 * (K.q / Math.sqrt(K.Q2) - 1), 2)}%.`
+    : Math.abs(d) < 0.02 ? (K.x > 0.999 ? "Breit frame: no energy transfer. The electron and the proton bounce back as off a brick wall: q flips their momenta." : "Breit frame: no energy transfer, |q| = Q. The probe is a pure momentum kick.")
+    : d < 0 ? "Between lab and Breit: ν shrinks, |q| shrinks. Q² stays." : "Beyond Breit: ν < 0, the target gives energy to the electron. |q| grows again.").replace(/ν/g, '<i class="gk">ν</i>');
+  document.querySelectorAll("#frames button").forEach((b) => b.classList.toggle("on", b.dataset.f === "lab" ? K.eta < 0.01 : Math.abs(d) < 0.02));
+  drawMom(K); drawHyp(K);
+}
+["Q2", "x", "eta"].forEach((id) => $(id).addEventListener("input", update));
+document.querySelectorAll("#frames button").forEach((b) => b.onclick = () => { $("eta").value = b.dataset.f === "lab" ? 0 : kin().etaB; update(); });
+const qs = new URLSearchParams(location.search);
+if (qs.has("Q2")) $("Q2").value = Math.log10(+qs.get("Q2")); if (qs.has("x")) $("x").value = Math.log10(+qs.get("x"));
+if (qs.get("frame") === "breit") $("eta").value = kin().etaB;
+window.addEventListener("resize", update); update();
+</script>

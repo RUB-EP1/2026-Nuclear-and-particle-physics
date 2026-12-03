@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wavelength ladder</title>
+<style>
+:root{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;color:#12202d;background:#fff;font-size:20px;--blue:#007dc5;--orange:#c86418;--muted:#5e6e7b}
+*{box-sizing:border-box}
+body{margin:0;padding:20px 36px}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:25px;border-bottom:2px solid #dde5eb;padding-bottom:8px}
+h1{font-size:32px;margin:0;letter-spacing:-.025em}
+header p{color:var(--muted);margin:0;font-size:18px}
+canvas{width:100%;display:block;touch-action:none;cursor:ew-resize}
+#cv{height:520px;margin-top:10px}
+.slider{margin:6px 0 0}
+.slider input{width:100%;accent-color:var(--blue)}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:14px}
+.num{border-top:5px solid var(--blue);padding-top:6px}
+.num.o{border-top-color:var(--orange)}
+.num .k{font-size:17px;color:var(--muted);font-weight:600}
+.num .v{font-size:40px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--blue)}
+.num.o .v{color:var(--orange)}
+.num .s{font-size:16px;color:var(--muted)}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.presets button{font:inherit;font-size:16px;border:1px solid #b8c7d2;background:#fff;border-radius:5px;padding:5px 12px;cursor:pointer;color:inherit}
+.presets button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+footer{margin-top:10px;font-size:14px;color:var(--muted);border-top:1px solid #dde5eb;padding-top:6px}
+button:focus-visible,input:focus-visible{outline:3px solid #007dc5;outline-offset:3px}
+@media(min-width:1700px){:root{font-size:23px}h1{font-size:40px}header p{font-size:22px}#cv{height:560px}.num .k{font-size:20px}.num .v{font-size:50px}.num .s{font-size:19px}.presets button{font-size:19px}footer{font-size:17px}}
+</style>
+<header><h1>The wavelength ladder: what can a probe resolve?</h1><p>photon or fast electron: λ = hc/E, hc = 1240 MeV fm</p></header>
+<canvas id="cv" role="img" aria-label="Logarithmic axis of wavelength from kilometres to attometres, with sources of radiation above and objects of matching size below; objects larger than the wavelength are highlighted"></canvas>
+<div class="slider"><input id="E" type="range" min="-9" max="12" step="0.01" value="0.35" aria-label="Probe energy, log10 of electronvolts"></div>
+<div class="presets" id="presets"></div>
+<div class="nums">
+  <div class="num"><div class="k">energy E</div><div class="v" id="vE"></div><div class="s" id="sE"></div></div>
+  <div class="num"><div class="k">wavelength λ = hc/E</div><div class="v" id="vL"></div><div class="s" id="sL"></div></div>
+  <div class="num o"><div class="k">photons per second in 1 W</div><div class="v" id="vN"></div><div class="s" id="sN"></div></div>
+  <div class="num"><div class="k">smallest object resolved</div><div class="v" id="vO" style="font-size:.8em"></div><div class="s" id="sO"></div></div>
+</div>
+<footer>Drag on the axis or use the slider. An object is drawn as resolved when its size exceeds λ (a rule of thumb: diffraction limit ≈ λ/2). Above a few MeV the probes are accelerator electrons; their de Broglie wavelength h/p equals hc/E when E ≫ m.</footer>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const HC = 1.23984e-6; // eV m
+const BLUE = "#007dc5", ORANGE = "#c86418", INK = "#12202d", MUTED = "#5e6e7b", GREY = "#b9c4cd";
+const LMAX = 4, LMIN = -18; // log10 of lambda in m, left to right
+const bands = [
+  [4, 0, "radio", "#e9eef3"], [0, -3, "microwave", "#e2ecf4"], [-3, -6.15, "infrared", "#f6e3dc"],
+  [-6.15, -6.42, "", "rainbow"], [-6.42, -8, "UV", "#ece4f5"], [-8, -11, "X-ray", "#e3eef0"], [-11, -14, "γ-ray", "#e6efe7"], [-14, -18, "accelerator electrons", "#eef0f2"]];
+const sources = [  // [lambda in m, label, row]
+  [3, "FM radio, 100 MHz", 0], [0.21, "21 cm line, radio astronomy", 2], [0.15, "mobile phone, 2 GHz", 1], [1.06e-3, "microwave background", 0],
+  [1e-5, "body heat", 1], [5.5e-7, "visible light", 2], [1.54e-10, "X-ray tube, 8 keV", 0], [2.4e-12, "PET photon, 511 keV", 1],
+  [2.5e-15, "Hofstadter, e⁻ 0.5 GeV", 2], [6.2e-17, "SLAC, e⁻ 20 GeV", 0], [4.4e-18, "HERA, 280 GeV", 1]];
+const objects = [
+  [100, "radio dish"], [1.7, "person"], [0.15, "phone"], [7e-5, "hair"], [8e-6, "red blood cell"], [1e-6, "bacterium"],
+  [1e-7, "virus"], [2e-9, "DNA strand"], [1e-10, "atom"], [1.4e-14, "lead nucleus"], [1.7e-15, "proton"], [1e-18, "quark: no size seen"]];
+const presets = [["FM radio", 3], ["phone", 0.15], ["visible", 5.5e-7], ["X-ray", 1.54e-10], ["0.5 GeV e⁻", 2.5e-15], ["20 GeV e⁻", 6.2e-17]];
+
+function fmtSI(v, unit) {
+  const p = [[1e3, "k"], [1, ""], [1e-3, "m"], [1e-6, "μ"], [1e-9, "n"], [1e-12, "p"], [1e-15, "f"], [1e-18, "a"], [1e-21, "z"]];
+  if (unit !== "m") p.unshift([1e12, "T"], [1e9, "G"], [1e6, "M"]);
+  for (const [f, s] of p) if (v >= f * 0.9995) return `${(+(v / f).toPrecision(3))} ${s}${unit}`;
+  const [f, s] = p[p.length - 1]; return `${(+(v / f).toPrecision(3))} ${s}${unit}`;
+}
+function sci(v) { const e = Math.floor(Math.log10(v)), m = v / 10 ** e; return `${m.toFixed(1)}×10${String(e).replace(/-/, "⁻").replace(/\d/g, (d) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[d])}`; }
+
+const cv = $("cv");
+let geo = null;
+function draw() {
+  const logE = +$("E").value, E = 10 ** logE, lam = HC / E, ll = Math.log10(lam);
+  const dpr = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
+  cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+  const c = cv.getContext("2d"); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h);
+  const fs = Math.max(15, Math.round(h / 30)), l = 20, r = w - 20, ay = h * 0.44, bh = fs * 1.9;
+  const X = (lg) => l + (LMAX - lg) / (LMAX - LMIN) * (r - l);
+  geo = { X, l, r };
+  // bands
+  c.font = `600 ${fs * 0.85}px Helvetica Neue,Arial`; c.textAlign = "center"; c.textBaseline = "middle";
+  for (const [a, b, name, col] of bands) {
+    const x1 = X(a), x2 = X(b);
+    if (col === "rainbow") { const g = c.createLinearGradient(x1, 0, x2, 0); ["#d0312d", "#f08c1f", "#efd31d", "#3aa655", "#2d7fd0", "#6b3fb0"].forEach((cc, i) => g.addColorStop(i / 5, cc)); c.fillStyle = g; }
+    else c.fillStyle = col;
+    c.fillRect(x1, ay - bh / 2, x2 - x1, bh);
+    if (name) { c.fillStyle = MUTED; c.fillText(name, (x1 + x2) / 2, ay); }
+  }
+  // ticks: decades
+  c.font = `${fs * 0.8}px Helvetica Neue,Arial`; c.fillStyle = MUTED; c.strokeStyle = "#c6d0d8"; c.lineWidth = 1;
+  const named = { 3: "1 km", 0: "1 m", "-3": "1 mm", "-6": "1 μm", "-9": "1 nm", "-10": "1 Å", "-12": "1 pm", "-15": "1 fm", "-18": "1 am" };
+  for (let k = LMAX; k >= LMIN; k--) {
+    const x = X(k); c.beginPath(); c.moveTo(x, ay + bh / 2); c.lineTo(x, ay + bh / 2 + 7); c.stroke();
+    if (named[k]) { c.textBaseline = "top"; c.fillText(named[k], x, ay + bh / 2 + 10); }
+  }
+  // sources above (two staggered rows)
+  c.textBaseline = "alphabetic";
+  sources.forEach(([s, name, row]) => {
+    const x = X(Math.log10(s)), y = ay - bh / 2 - fs * (1.6 + row * 2.2);
+    c.strokeStyle = "#9fb3c2"; c.beginPath(); c.moveTo(x, ay - bh / 2); c.lineTo(x, y + 6); c.stroke();
+    c.fillStyle = "#9fb3c2"; c.beginPath(); c.arc(x, ay - bh / 2, 4, 0, 7); c.fill();
+    c.fillStyle = INK; c.font = `${fs * 0.86}px Helvetica Neue,Arial`;
+    c.textAlign = x < w * 0.12 ? "left" : x > w * 0.88 ? "right" : "center"; c.fillText(name, x, y);
+  });
+  // objects below
+  let smallest = null;
+  objects.forEach(([s, name], i) => {
+    const x = X(Math.log10(s)), row = i % 2, y = ay + bh / 2 + fs * (3.4 + row * 2.7), ok = s >= lam;
+    if (ok) smallest = name;
+    c.strokeStyle = ok ? BLUE : GREY; c.lineWidth = ok ? 2 : 1;
+    c.beginPath(); c.moveTo(x, ay + bh / 2 + fs * 1.6); c.lineTo(x, y - fs * 0.9); c.stroke();
+    c.fillStyle = ok ? BLUE : GREY; c.font = `${ok ? 600 : 400} ${fs}px Helvetica Neue,Arial`;
+    c.textAlign = x < w * 0.08 ? "left" : x > w * 0.92 ? "right" : "center"; c.fillText(name, x, y);
+  });
+  // wavelength marker and resolved region
+  const xl = X(ll);
+  c.fillStyle = "rgba(0,125,197,0.06)"; c.fillRect(l, ay + bh / 2 + fs * 1.4, xl - l, h - (ay + bh / 2 + fs * 1.4));
+  c.strokeStyle = ORANGE; c.lineWidth = 4; c.beginPath(); c.moveTo(xl, fs * 0.4); c.lineTo(xl, h - 4); c.stroke();
+  c.fillStyle = ORANGE; c.font = `700 ${fs * 1.1}px Helvetica Neue,Arial`; c.textAlign = xl > w * 0.85 ? "right" : "left";
+  c.fillText(`λ = ${fmtSI(lam, "m")}`, xl + (xl > w * 0.85 ? -10 : 10), fs * 1.2);
+  c.fillStyle = BLUE; c.font = `600 ${fs * 0.9}px Helvetica Neue,Arial`; c.textAlign = "right";
+  if (xl > l + 200) c.fillText("resolved: larger than λ ←", xl - 10, h - fs * 0.5);
+  // readouts
+  $("vE").textContent = fmtSI(E, "eV"); $("sE").textContent = `frequency ${fmtSI(2.418e14 * E, "Hz")}`;
+  $("vL").textContent = fmtSI(lam, "m"); $("sL").textContent = `ƛ = λ/2π = ${fmtSI(lam / 2 / Math.PI, "m")}`;
+  const N = 1 / (E * 1.602177e-19); $("vN").textContent = sci(N);
+  $("sN").textContent = N > 1e15 ? "a classical wave: photons uncountable" : N > 1e9 ? "countable: one click each" : "one particle at a time";
+  $("vO").textContent = smallest || "none"; $("sO").textContent = smallest ? "everything smaller is a blur" : "";
+  document.querySelectorAll("#presets button").forEach((b) => b.classList.toggle("on", Math.abs(+b.dataset.l - ll) < 0.02));
+}
+presets.forEach(([name, l]) => {
+  const b = document.createElement("button"); b.textContent = name; b.dataset.l = Math.log10(l);
+  b.onclick = () => { $("E").value = Math.log10(HC / l); draw(); }; $("presets").appendChild(b);
+});
+function fromPointer(e) { const rect = cv.getBoundingClientRect(), x = e.clientX - rect.left; const lg = LMAX - (x - geo.l) / (geo.r - geo.l) * (LMAX - LMIN); $("E").value = Math.min(12, Math.max(-9, Math.log10(HC) - lg)); draw(); }
+let drag = false;
+cv.addEventListener("pointerdown", (e) => { drag = true; cv.setPointerCapture(e.pointerId); fromPointer(e); });
+cv.addEventListener("pointermove", (e) => { if (drag) fromPointer(e); });
+cv.addEventListener("pointerup", () => { drag = false; });
+$("E").addEventListener("input", draw);
+const q = new URLSearchParams(location.search); if (q.has("lambda")) $("E").value = Math.log10(HC / +q.get("lambda"));
+window.addEventListener("resize", draw); draw();
+</script>
