@@ -167,13 +167,14 @@ sessions:
     reading: Ch. 8
     status: given
     topics:
-      - "Recap 1: structure explorer widget, how the Q² dependence encodes the structure (point, cloud, constituents)"
-      - "Recap 2: elastic kinematics has one variable (E′ fixed by θ, x = 1); kinematics widget"
-      - "Inelastic kinematics (slides, presented at the board): ν, Q², W, x, y; 0 < x ≤ 1; resonance region vs DIS"
-      - "From G_E, G_M to F₁, F₂ (technical, short): elastic cross section in Q², y form, then two variables and two structure functions"
-      - "What F₂ becomes: point (δ(1 − x)), cloud (G² δ(1 − x)), constituents (Coulomb sum rule: Z² → Σe²), quasi-elastic peak at x = m/M, smearing by motion, sea and gluons; structure explorer widget"
-      - "Bjorken scaling and the parton model (core): SLAC 1968, point-like constituents, fast-proton frame, ξ = x, F₂ = x Σ e_q² q(x), Callan–Gross"
-      - "Consolidation: F₂ for p and n, isospin, sum rules (number, momentum: gluons carry about half, Gottfried and d̄ > ū), F₂ⁿ/F₂ᵖ, scaling violations as a QCD teaser"
+      - "From e⁻μ⁻ to e⁻p: ℳ from the diagram, spin-averaged traces, muon at rest in the lab, the cross section, Rutherford/Mott/Dirac as neighbours of one formula, the general vertex and form factors, the magnetic moment"
+      - "Recap: the Q² dependence is a picture of the target; elastic kinematics has one variable (kinematics widget)"
+      - "Breaking the proton: e⁻p → e⁻X, Q², x (and its meaning: which parton is hit), ν and y, kinematics explorer, resonances vs deep inelastic"
+      - "From G_E, G_M to F₁, F₂: elastic cross section in invariants, then two structure functions"
+      - "What F₂ becomes: point or cloud (x = 1 only), coherent vs incoherent constituents, where the strength goes, four scenarios, structure explorer widget"
+      - "Bjorken scaling and the parton model: SLAC–MIT 1968, scaling, Feynman's fast proton, F₂ = x Σ e_q² q(x), Callan–Gross, quick check"
+      - "What is inside the proton: q(x) vs x q(x), u and d, F₂ for p and n, F₂ⁿ/F₂ᵖ, number and momentum sum rules, Gottfried (d̄ > ū), PDFs today"
+      - "Backup: hadronic tensor, Bloom–Gilman duality"
 
   - date: 2026-12-04
     id: Lecture_15
