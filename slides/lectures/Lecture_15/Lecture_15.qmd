@@ -34,7 +34,7 @@ Mikhail Mikhasenko · KT1 · Winter semester 2026/27 · Thomson, Chapters 8–10
 ::::
 
 ::: {.notes}
-Draft, first part only (about 60 minutes). Two recap blocks, then the new language. (1) Seeing small things: wavelength, photons, the three lengths of a wave packet, resolution as momentum transfer, 0–20. (2) Q² as the invariant pixel: four-vector q, which frame, Breit-frame widget, 20–32. (3) Lagrangians and symmetries: Euler–Lagrange, Dirac and Maxwell from a Lagrangian, indices, Noether, global to local, the gauge field, groups and generators, the symmetries ahead, 32–60. Isospin (Thomson Ch. 9) follows in the second part. Board: Q² = 4EE′ sin²(θ/2) from q = k − k′; the Breit frame; Euler–Lagrange for the Dirac Lagrangian; ∂_μ j^μ = 0 from the Dirac equation; the covariant derivative.
+Draft, first part only (about 60 minutes). Two recap blocks, then the new language. (1) Seeing small things: wavelength, photons, the three lengths of a wave packet, resolution as momentum transfer, 0–20. (2) Q² as the invariant spatial resolution: four-vector q, which frame, Breit-frame widget, 20–32. (3) Lagrangians and symmetries: Euler–Lagrange, Dirac and Maxwell from a Lagrangian, indices, Noether, global to local, the gauge field, groups and generators, the symmetries ahead, 32–60. Isospin (Thomson Ch. 9) follows in the second part. Board: Q² = 4EE′ sin²(θ/2) from q = k − k′; the Breit frame; Euler–Lagrange for the Dirac Lagrangian; ∂_μ j^μ = 0 from the Dirac equation; the covariant derivative.
 :::
 
 ## 1 · Seeing small things {.section-title}
@@ -49,7 +49,7 @@ Recap of Lectures 12–14
 
 ::::
 
-## What sets the pixel?
+## What sets the spatial resolution?
 
 :::: {.slide-body}
 
@@ -157,10 +157,10 @@ Only $\lambda$ sets the detail. $\ell_\parallel$ and $\ell_\perp$ decide whether
 ::::
 
 ::: {.notes}
-4 minutes. Start with the default. (1) Slide λ: the fringe spacing changes, nothing else does. At λ > 2d there is no dark fringe at any angle: the two points look like one. That is the resolution limit. (2) Laser: everything coherent, perfect fringes. (3) Short packet: the fringes near θ = 0 survive, at large angles they fade, because the two scattered wavelets no longer overlap in time (path difference d sinθ > ℓ∥). Their spacing does not change. (4) Narrow front: the two points are lit with unrelated phases; they add as intensities, no fringes at all, although λ is short. So: λ says how fine, the packet sizes say whether at all.
+4 minutes. Start with the default. (1) Slide λ: the fringe spacing changes, nothing else does. At λ > 2d there is no dark fringe at any angle: the two points look like one. That is the resolution limit. (2) Laser: everything coherent, perfect fringes. (3) Short packet: the fringes near θ = 0 survive, at large angles they fade, because the two scattered wavelets no longer overlap in time (path difference d sinθ > ℓ∥). Their spacing does not change. (4) Narrow front: watch the crests. At each instant they are bent and broken on the scale ℓ⊥ (faint where the amplitude is small), and the shape changes every coherence time ℓ‖/c. The thin grey line is the fringe pattern of one instant: well defined, but it wanders sideways as the front changes. The screen records the time average (blue), which washes out, although λ is short. A front bent once and frozen (a piece of bumpy glass) would only shift the fringes, not erase them: coherence is about the random change in time. ℓ⊥ is also not the beam width: the beam is wider than the picture; ℓ⊥ is how far across it the phase stays in step. So: λ says how fine, the packet sizes say whether at all.
 :::
 
-## The pixel is a momentum transfer {.landmark}
+## Spatial resolution is a momentum transfer {.landmark}
 
 :::: {.slide-body}
 
@@ -192,7 +192,7 @@ A GeV probe: the proton sits deep inside any packet, it sees a plane wave. Only 
 3 minutes. This is the form factor of Lectures 12–13 written for light: the same Fourier transform. Two scatterers at ±d/2 give A ∝ cos(q·d/2), the fringes of the widget. Bragg's law in its usual form 2d sinθ_B = nλ uses the glancing angle θ_B = θ/2. The packet of an accelerator electron is many orders of magnitude larger than the proton: the proton is always lit coherently and sees a plane wave, so the resolution is set by q alone. For a photon in vacuum q is fixed by λ and θ. With an electron probe the photon is virtual and q is not tied to a wavelength any more: next section.
 :::
 
-## 2 · Q²: the invariant pixel {.section-title}
+## 2 · Q²: the invariant spatial resolution {.section-title}
 
 :::: {.slide-body}
 
@@ -293,7 +293,7 @@ Form factors and structure functions: $F(Q^2)$, $F_2(x,Q^2)$
 :::
 
 ::: {.rule}
-[It is the pixel]{.rule-head}
+[It sets the spatial resolution]{.rule-head}
 
 $\hbar c/Q$, the same for every observer:
 
@@ -306,7 +306,7 @@ $Q^2=10^4$ GeV² → 0.002 fm, HERA
 :::::
 
 ::: {.take-home}
-$\theta$, $E'$ and $|\mathbf q|$ depend on the frame. $Q^2$ is the one number every observer agrees on: the size of the pixel.
+$\theta$, $E'$ and $|\mathbf q|$ depend on the frame. $Q^2$ is the one number every observer agrees on: it sets the spatial resolution.
 :::
 
 ::::
@@ -759,7 +759,7 @@ Local: a gauge field for each generator (1 photon, 8 gluons). Global: no new fie
 :::: {.slide-body}
 
 - Resolution is set by $\lambda$ for light and by the momentum transfer in scattering; packet length and width only decide coherence.
-- $Q^2=-q^2$ is invariant: the $|\mathbf q|^2$ of the Breit frame, the smallest kick of any frame, the pixel $\hbar c/Q$.
+- $Q^2=-q^2$ is invariant: the $|\mathbf q|^2$ of the Breit frame, the smallest kick of any frame, the spatial resolution $\hbar c/Q$.
 - $\mathcal L$ gives the equations of motion; its continuous symmetries give conserved currents (Noether).
 - Local phase invariance requires $A_\mu$, gives the QED vertex and a massless photon.
 - Symmetries are groups; their generators and commutators fix the multiplets.
