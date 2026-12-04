@@ -322,7 +322,7 @@ How the $Q^2$ dependence encodes the structure, and why elastic kinematics has o
 :::: {.slide-body}
 
 ::: {.ff-line}
-$F(Q^2)=\displaystyle\int\rho(\mathbf r)\,e^{i\mathbf q\cdot\mathbf r}\,d^3r$, $\;F(0)=1$ · slope at $0$: $\langle r^2\rangle$ · pixel $\hbar c/Q$: $1$ GeV² ↔ $0.2$ fm
+$F(Q^2)=\displaystyle\int\rho(\mathbf r)\,e^{i\mathbf q\cdot\mathbf r}\,d^3r$, $\;F(0)=1$ · slope at $0$: $\langle r^2\rangle$ · spatial resolution $\hbar c/Q$: $1$ GeV² ↔ $0.2$ fm
 :::
 
 ::: {.wide-figure style="--fig-h:500px"}
@@ -421,7 +421,7 @@ Real photon: $q^2=0$. Here $q^2<0$: off its mass shell. $Q^2$ says **how virtual
 ::: {.rule}
 [Resolution]{.rule-head}
 
-Pixel $\hbar c/Q$: $\;Q^2=1$ GeV² ↔ $0.2$ fm.
+Spatial resolution $\hbar c/Q$: $\;Q^2=1$ GeV² ↔ $0.2$ fm.
 :::
 :::::
 
@@ -630,7 +630,7 @@ Excitations of the proton as a whole. Their peaks fall with $Q^2$ like form fact
 
 $Q^2\gtrsim1$ GeV², $W\gtrsim2$ GeV.
 
-Pixel $\hbar c/Q\lesssim0.2$ fm, many hadrons in the final state.
+Spatial resolution $\hbar c/Q\lesssim0.2$ fm, many hadrons in the final state.
 :::
 :::::
 
@@ -889,7 +889,7 @@ The shape of $F_2(x)$ is a momentum distribution: who carries which fraction of 
 ::::
 
 ::: {.notes}
-8 minutes. Two panels: the target and its spectrum. (1) Preset 3: press "sweep Q²". The blue elastic arrow shrinks, the orange arrow at x = ⅓ grows to ⅓ and stays. (2) Switch the axis to ν and sweep again: the peaks run away (ν = Q²/2m), in x they stand still. (3) Preset 4, bound quarks: the peak is smeared; the width does not change with Q² in x. Grey band: W < 2 GeV, resonance region; at small Q² the quark peak sits inside it (DIS needs Q² ≳ 1 GeV²). (4) Increase "size of each constituent" and sweep: the quark peak now shrinks with Q² too. Extended constituents break scaling. Preset 2 is the extreme case. (5) Preset 7, ¹²C: quasi-elastic peak at x ≈ 1/12, falling with Q² because nucleons have a size: the nucleus scales only until the pixel resolves the nucleons. (6) Preset 5 and 6: gluons pull the valence peak to smaller x; log x shows the sea.
+8 minutes. Two panels: the target and its spectrum. (1) Preset 3: press "sweep Q²". The blue elastic arrow shrinks, the orange arrow at x = ⅓ grows to ⅓ and stays. (2) Switch the axis to ν and sweep again: the peaks run away (ν = Q²/2m), in x they stand still. (3) Preset 4, bound quarks: the peak is smeared; the width does not change with Q² in x. Grey band: W < 2 GeV, resonance region; at small Q² the quark peak sits inside it (DIS needs Q² ≳ 1 GeV²). (4) Increase "size of each constituent" and sweep: the quark peak now shrinks with Q² too. Extended constituents break scaling. Preset 2 is the extreme case. (5) Preset 7, ¹²C: quasi-elastic peak at x ≈ 1/12, falling with Q² because nucleons have a size: the nucleus scales only until the spatial resolution ħc/Q is fine enough to resolve the nucleons. (6) Preset 5 and 6: gluons pull the valence peak to smaller x; log x shows the sea.
 :::
 
 ## 6 · Bjorken scaling and the parton model {.section-title}
@@ -1341,7 +1341,7 @@ HERA ($\sqrt s=320$ GeV): down to $x\sim10^{-5}$.
 ::::
 
 ::: {.notes}
-3 minutes. Modern PDFs (CT, MSHT, NNPDF) come from global fits of DIS, Drell–Yan and LHC jets; every LHC cross section starts from them. Scaling violations are logarithmic in Q²: the pixel resolves a quark into quark + gluon (DGLAP evolution). Teaser for Lecture 18 (running coupling). Widget: preset 6, tick "QCD scaling violations" and sweep Q² in log x.
+3 minutes. Modern PDFs (CT, MSHT, NNPDF) come from global fits of DIS, Drell–Yan and LHC jets; every LHC cross section starts from them. Scaling violations are logarithmic in Q²: at finer spatial resolution a quark is resolved into quark + gluon (DGLAP evolution). Teaser for Lecture 18 (running coupling). Widget: preset 6, tick "QCD scaling violations" and sweep Q² in log x.
 :::
 
 ## Take-home messages

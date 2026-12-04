@@ -183,7 +183,7 @@ sessions:
     status: draft  # first part written (31 slides); isospin still to come
     topics:
       - "Seeing small things: λ = hc/E, wavelength-ladder widget (radio to 20 GeV), one photon or a wave, the three lengths of a wave (λ, packet length, coherent width), wave-packet widget, resolution as momentum transfer (Bragg)"
-      - "Q² as the invariant pixel: q = k − k′, Q² = 4EE′ sin²(θ/2), |q|² = Q² + ν², lab versus Breit frame, Breit-frame widget, why the invariant"
+      - "Q² as the invariant spatial resolution: q = k − k′, Q² = 4EE′ sin²(θ/2), |q|² = Q² + ν², lab versus Breit frame, Breit-frame widget, why the invariant"
       - "Lagrangians and symmetries: Euler–Lagrange, Dirac and Maxwell from 𝓛, indices as spaces, Noether (j^μ = ψ̄γ^μψ), global to local phase, clock-grid gauge widget, covariant derivative, the QED vertex and a massless photon for free, phases as conventions (Aharonov–Bohm)"
       - "Groups: four rules, generators and algebra (rotations), representations and multiplets (2 ⊗ 2 = 3 ⊕ 1), table of the symmetries ahead (U(1), isospin, SU(3) flavour, colour)"
       - "To come: isospin (Thomson Ch. 9)"

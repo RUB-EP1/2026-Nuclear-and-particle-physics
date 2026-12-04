@@ -239,8 +239,8 @@ function drawPic(m) {
   const bx = w * 0.08, by = h * 0.86;
   if (rp < h * 0.35) {
     c.strokeStyle = ORANGE; c.lineWidth = 2.5; c.beginPath(); c.arc(bx + rp, by - rp, Math.max(rp, 1.5), 0, 2 * Math.PI); c.stroke();
-    c.fillText(`photon pixel ħc/Q = ${fmt(res)} fm`, bx + 2 * rp + 10, by - rp + fs * 0.35);
-  } else c.fillText(`photon pixel ħc/Q = ${fmt(res)} fm  ≫ target`, bx, by);
+    c.fillText(`spatial resolution ħc/Q = ${fmt(res)} fm`, bx + 2 * rp + 10, by - rp + fs * 0.35);
+  } else c.fillText(`spatial resolution ħc/Q = ${fmt(res)} fm  ≫ target`, bx, by);
   // scale bar
   c.strokeStyle = INK; c.lineWidth = 3; const sb = (m.t === "C" ? 2 : 0.5) * k;
   c.beginPath(); c.moveTo(w * 0.95 - sb, h * 0.94); c.lineTo(w * 0.95, h * 0.94); c.stroke();
