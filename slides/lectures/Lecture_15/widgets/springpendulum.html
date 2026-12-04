@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spring and pendulum: equations of motion</title>
+<style>
+:root{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;color:#12202d;background:#fff;font-size:20px;--blue:#007dc5;--orange:#c86418;--red:#bd3249;--green:#23734e;--muted:#5e6e7b}
+*{box-sizing:border-box}
+body{margin:0;padding:20px 32px}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:25px;border-bottom:2px solid #dde5eb;padding-bottom:8px}
+h1{font-size:32px;margin:0;letter-spacing:-.025em}
+header p{color:var(--muted);margin:0;font-size:18px}
+.layout{display:grid;grid-template-columns:420px 1fr 470px;gap:30px;margin-top:12px}
+aside{border-left:1px solid #dde5eb;padding-left:24px}
+canvas{width:100%;display:block}
+#rig{height:800px}
+#tr{height:800px}
+.v{color:var(--red);font-style:italic;font-weight:700}
+i{font-family:'Times New Roman',Times,serif;font-size:1.12em}
+.acc{position:relative;display:inline-block}
+.acc::before{content:attr(data-a);position:absolute;left:0;right:0;top:-.62em;text-align:center;font-style:normal;font-weight:700;letter-spacing:-.05em}
+.eqs{border:2px solid #b8d4ea;background:#f3f8fc;border-radius:6px;padding:10px 16px;margin:4px 0 16px;font-size:22px;line-height:2.1}
+.eqs div{white-space:nowrap}
+.group{font-size:15px;color:var(--muted);margin:2px 0 4px;font-weight:600}
+label{display:block;font-size:18px;font-weight:600;margin:6px 0 14px}
+label output{float:right;color:var(--red);font-variant-numeric:tabular-nums}
+input[type=range]{display:block;width:100%;accent-color:var(--red);margin-top:5px}
+.buttons{display:flex;gap:10px;margin:4px 0 14px}
+.buttons button{font:inherit;font-size:19px;border:1px solid #b8c7d2;background:#fff;border-radius:5px;padding:9px 16px;cursor:pointer;color:inherit}
+.buttons button:hover{border-color:var(--blue)}
+.buttons button.main{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700;min-width:120px}
+.presets{display:grid;gap:7px;margin:4px 0 14px}
+.presets button{font:inherit;font-size:17px;border:1px solid #b8c7d2;background:#fff;border-radius:5px;padding:7px 12px;cursor:pointer;color:inherit;text-align:left}
+.presets button:hover{border-color:var(--blue)}
+.hint{color:var(--muted);font-size:16px;line-height:1.38;margin:10px 0 0;border-left:4px solid var(--orange);padding-left:12px}
+footer{margin-top:6px;font-size:13px;color:var(--muted);border-top:1px solid #dde5eb;padding-top:6px}
+button:focus-visible,input:focus-visible{outline:3px solid #007dc5;outline-offset:3px}
+@media(min-width:1700px){:root{font-size:23px}body{padding:18px 40px 6px}h1{font-size:38px}header p{font-size:21px}.layout{grid-template-columns:470px 1fr 540px}.eqs{font-size:27px}label{font-size:21px}.group{font-size:17px}.buttons button{font-size:22px}.presets button{font-size:20px}.hint{font-size:19px}#rig,#tr{height:900px}footer{font-size:15px}}
+</style>
+<header><h1>Spring and pendulum: one Lagrangian, two coupled equations</h1><p>numerical solution of the Euler–Lagrange equations</p></header>
+<div class="layout">
+<main><canvas id="rig" role="img" aria-label="Animated block on a spring with a pendulum hanging from it; the displacement y and the angle theta are drawn in red"></canvas></main>
+<main><canvas id="tr" role="img" aria-label="Time traces of y and theta over the last fifteen seconds"></canvas></main>
+<aside>
+  <div class="group">Equations of motion (from L = T − V)</div>
+  <div class="eqs">
+    <div>(<i>M</i>+<i>m</i>) <i class="v acc" data-a="¨">y</i> − <i>ml</i> (<i class="v acc" data-a="¨">θ</i> sin<i class="v">θ</i> + <i class="v acc" data-a="˙">θ</i>² cos<i class="v">θ</i>) + <i>k</i><i class="v">y</i> = 0</div>
+    <div><i>l</i> <i class="v acc" data-a="¨">θ</i> = −(<i>g</i> − <i class="v acc" data-a="¨">y</i>) sin<i class="v">θ</i></div>
+  </div>
+  <div class="group">Start (at rest)</div>
+  <label>y₀, block below equilibrium <output id="oy"></output><input id="y0" type="range" min="-0.25" max="0.25" step="0.005" value="0.15" aria-label="Initial displacement y in metres"></label>
+  <label>θ₀, pendulum angle <output id="ot"></output><input id="t0" type="range" min="-90" max="90" step="1" value="10" aria-label="Initial angle theta in degrees"></label>
+  <div class="buttons"><button id="play" class="main">▶ Play</button><button id="reset">↺ Reset</button></div>
+  <div class="group">Try</div>
+  <div class="presets">
+    <button data-y="0.2" data-t="1">bounce, with a tiny swing</button>
+    <button data-y="0" data-t="40">swing only</button>
+    <button data-y="0.12" data-t="70">large swing and bounce</button>
+  </div>
+  <p class="hint" id="hint">The spring is tuned to twice the pendulum frequency. Start it bouncing with a tiny swing: the energy flows into the swing and back.</p>
+</aside>
+</div>
+<footer>M = 1 kg, m = 0.5 kg, l = 1 m, g = 9.81 m/s², k = 4(M+m)g/l ≈ 59 N/m (spring frequency 2 × pendulum frequency). y from the equilibrium of the spring, downward. Both equations solved together at each step (Runge–Kutta, Δt = 1 ms); the energy T + V stays constant.</footer>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const RED = "#bd3249", INK = "#12202d", MUTED = "#8a97a3", BLOCK = "#dceaf5", BLUE = "#007dc5";
+const M = 1, m = 0.5, l = 1, g = 9.81, k = 4 * (M + m) * g / l;
+const DT = 0.001, WIN = 15, STATIC = new URLSearchParams(location.search).has("static");
+
+// state [y, θ, ẏ, θ̇]; the two equations are linear in (ÿ, θ̈): solve the 2×2 system
+function deriv([y, th, vy, w]) {
+  const s = Math.sin(th), c = Math.cos(th);
+  const r1 = m * l * w * w * c - k * y;        // (M+m)ÿ − ml s θ̈ = r1
+  const r2 = -g * s;                           // −s ÿ + l θ̈ = r2
+  const det = (M + m) * l - m * l * s * s;
+  const ay = (r1 * l + m * l * s * r2) / det;
+  const at = ((M + m) * r2 + s * r1) / det;
+  return [vy, w, ay, at];
+}
+function rk4(S, h) {
+  const add = (a, b, f) => a.map((x, i) => x + f * b[i]);
+  const k1 = deriv(S), k2 = deriv(add(S, k1, h / 2)), k3 = deriv(add(S, k2, h / 2)), k4 = deriv(add(S, k3, h));
+  return S.map((x, i) => x + h / 6 * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]));
+}
+
+let S, t, hist, playing = false, last = null;
+function reset() {
+  S = [+$("y0").value, +$("t0").value * Math.PI / 180, 0, 0];
+  t = 0; hist = [[0, S[0], S[1]]];
+  $("oy").textContent = `${(S[0] * 100).toFixed(1)} cm`;
+  $("ot").textContent = `${(+$("t0").value).toFixed(0)}°`;
+  draw();
+}
+function advance(dt) {
+  const n = Math.max(1, Math.round(dt / DT));
+  for (let i = 0; i < n; i++) {
+    S = rk4(S, DT); t += DT;
+    if (i % 10 === 9) hist.push([t, S[0], S[1]]);
+  }
+  while (hist.length && hist[0][0] < t - WIN - 0.5) hist.shift();
+}
+
+function setup(cv) {
+  const r = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
+  if (cv.width !== Math.round(W * r)) { cv.width = Math.round(W * r); cv.height = Math.round(H * r); }
+  const c = cv.getContext("2d"); c.setTransform(r, 0, 0, r, 0, 0); c.clearRect(0, 0, W, H);
+  c.lineCap = "round"; c.lineJoin = "round";
+  return [c, W, H];
+}
+function arrow(c, x0, y0, x1, y1, col, w) {
+  const a = Math.atan2(y1 - y0, x1 - x0), L = 14;
+  c.strokeStyle = c.fillStyle = col; c.lineWidth = w;
+  c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1 - 0.6 * L * Math.cos(a), y1 - 0.6 * L * Math.sin(a)); c.stroke();
+  c.beginPath(); c.moveTo(x1, y1);
+  c.lineTo(x1 - L * Math.cos(a - 0.4), y1 - L * Math.sin(a - 0.4));
+  c.lineTo(x1 - L * Math.cos(a + 0.4), y1 - L * Math.sin(a + 0.4)); c.closePath(); c.fill();
+}
+const ital = (sz) => `italic ${sz}px 'Times New Roman',Times,serif`;
+
+function drawRig() {
+  const [c, W, H] = setup($("rig"));
+  const s = Math.min(280, H * 0.34);            // pixels per metre
+  const cx = W * 0.5, top = 40, eq = top + 0.9 * s, bw = 0.5 * s, bh = 0.24 * s;
+  const yb = eq + S[0] * s;                     // top of the block
+  // ceiling
+  c.fillStyle = "#eef2f5"; c.fillRect(cx - 150, top - 22, 300, 22);
+  c.strokeStyle = MUTED; c.lineWidth = 1.2;
+  for (let x = cx - 150; x < cx + 150; x += 12) { c.beginPath(); c.moveTo(x, top); c.lineTo(x + 12, top - 22); c.stroke(); }
+  c.strokeStyle = INK; c.lineWidth = 2.5; c.beginPath(); c.moveTo(cx - 150, top); c.lineTo(cx + 150, top); c.stroke();
+  // spring: fixed number of zigzags between ceiling and block
+  const a = top + 14, b = yb - 14, N = 16, amp = 18;
+  c.lineWidth = 2.2; c.beginPath(); c.moveTo(cx, top); c.lineTo(cx, a);
+  for (let i = 0; i < N; i++) c.lineTo(cx + (i % 2 ? -amp : amp), a + (i + 0.5) * (b - a) / N);
+  c.lineTo(cx, b); c.lineTo(cx, yb); c.stroke();
+  c.fillStyle = INK; c.font = ital(30); c.textAlign = "right"; c.textBaseline = "middle";
+  c.fillText("k", cx - 34, (top + yb) / 2);
+  // equilibrium line and y
+  c.setLineDash([8, 7]); c.strokeStyle = MUTED; c.lineWidth = 1.5;
+  c.beginPath(); c.moveTo(cx - 170, eq); c.lineTo(cx + 175, eq); c.stroke(); c.setLineDash([]);
+  const ax = cx + bw / 2 + 55;
+  c.strokeStyle = RED; c.lineWidth = 1.5; c.beginPath(); c.moveTo(cx + bw / 2 + 6, yb); c.lineTo(ax + 18, yb); c.stroke();
+  if (Math.abs(yb - eq) > 16) arrow(c, ax, eq, ax, yb, RED, 3.5);
+  c.fillStyle = RED; c.font = "italic bold 34px 'Times New Roman',Times,serif"; c.textAlign = "left";
+  c.fillText("y", ax + 14, (eq + yb) / 2 + (Math.abs(yb - eq) > 16 ? 0 : -22));
+  // block
+  c.fillStyle = BLOCK; c.strokeStyle = INK; c.lineWidth = 2.5;
+  c.fillRect(cx - bw / 2, yb, bw, bh); c.strokeRect(cx - bw / 2, yb, bw, bh);
+  c.fillStyle = INK; c.font = ital(30); c.textAlign = "center"; c.fillText("M", cx, yb + bh / 2);
+  // pendulum
+  const px = cx, py = yb + bh, th = S[1];
+  const bx = px + l * s * Math.sin(th), by = py + l * s * Math.cos(th);
+  c.setLineDash([7, 7]); c.strokeStyle = MUTED; c.lineWidth = 1.5;
+  c.beginPath(); c.moveTo(px, py); c.lineTo(px, py + 1.12 * l * s); c.stroke(); c.setLineDash([]);
+  c.strokeStyle = INK; c.lineWidth = 3; c.beginPath(); c.moveTo(px, py); c.lineTo(bx, by); c.stroke();
+  const R = 0.42 * s;
+  if (Math.abs(th) > 0.03) {
+    c.strokeStyle = RED; c.lineWidth = 3.5; c.beginPath();
+    c.arc(px, py, R, Math.PI / 2, Math.PI / 2 - th, th > 0); c.stroke();
+  }
+  const ma = Math.PI / 2 - th / 2, lr = R + 26;
+  c.fillStyle = RED; c.font = "italic bold 34px 'Times New Roman',Times,serif";
+  c.fillText("θ", px + lr * Math.cos(ma) + (Math.abs(th) < 0.2 ? (th >= 0 ? -20 : 20) : 0), py + lr * Math.sin(ma));
+  c.fillStyle = INK; c.beginPath(); c.arc(px, py, 5, 0, 2 * Math.PI); c.fill();
+  c.fillStyle = BLOCK; c.lineWidth = 2.5; c.beginPath(); c.arc(bx, by, 22, 0, 2 * Math.PI); c.fill(); c.stroke();
+  c.fillStyle = INK; c.font = ital(24); c.fillText("m", bx, by);
+  // gravity
+  arrow(c, cx - 150, H - 150, cx - 150, H - 80, MUTED, 2.5);
+  c.fillStyle = MUTED; c.font = ital(30); c.textAlign = "right"; c.fillText("g", cx - 164, H - 115);
+}
+
+function drawTraces() {
+  const [c, W, H] = setup($("tr"));
+  const L = 92, Rr = 20, gap = 70, ph = (H - 70 - gap) / 2;
+  const t1 = Math.max(t, WIN), t0 = t1 - WIN;
+  const X = (tt) => L + (tt - t0) / WIN * (W - L - Rr);
+  const panel = (y0, idx, scale, unit, name, uname, tick) => {
+    const Y = (v) => y0 + ph / 2 - v / scale * ph / 2;
+    c.strokeStyle = "#dde5eb"; c.lineWidth = 1; c.strokeRect(L, y0, W - L - Rr, ph);
+    c.beginPath(); c.moveTo(L, Y(0)); c.lineTo(W - Rr, Y(0)); c.stroke();
+    c.fillStyle = MUTED; c.font = "17px 'Helvetica Neue',Helvetica,Arial,sans-serif"; c.textAlign = "right"; c.textBaseline = "middle";
+    for (const v of [-tick, 0, tick]) c.fillText(`${v > 0 ? "+" : ""}${+(v * unit).toFixed(1)}`, L - 10, Y(v));
+    c.save(); c.translate(26, y0 + ph / 2); c.rotate(-Math.PI / 2); c.textAlign = "center";
+    c.fillStyle = RED; c.font = "italic bold 32px 'Times New Roman',Times,serif"; c.fillText(name, -28, 0);
+    c.fillStyle = MUTED; c.font = "18px 'Helvetica Neue',Helvetica,Arial,sans-serif"; c.fillText(`(${uname})`, 14, 0); c.restore();
+    c.save(); c.beginPath(); c.rect(L, y0, W - L - Rr, ph); c.clip();
+    c.strokeStyle = RED; c.lineWidth = 3; c.beginPath();
+    hist.forEach((p, i) => { const x = X(p[0]), y = Y(p[idx]); i ? c.lineTo(x, y) : c.moveTo(x, y); });
+    c.stroke(); c.restore();
+  };
+  const nice = (v) => { const e = 10 ** Math.floor(Math.log10(v)); let r = e; for (const f of [1, 2, 5]) if (f * e <= v) r = f * e; return r; };  // round down: ticks stay inside
+  const my = Math.max(0.02, ...hist.map((p) => Math.abs(p[1]))) * 1.15;
+  const mt = Math.max(5 * Math.PI / 180, ...hist.map((p) => Math.abs(p[2]))) * 1.15;
+  const ty = nice(my * 100 * 0.8) / 100, tt = nice(mt * 180 / Math.PI * 0.8) * Math.PI / 180;
+  panel(10, 1, my, 100, "y", "cm", ty);
+  panel(10 + ph + gap, 2, mt, 180 / Math.PI, "θ", "deg", tt);
+  c.fillStyle = MUTED; c.font = "17px 'Helvetica Neue',Helvetica,Arial,sans-serif"; c.textAlign = "center"; c.textBaseline = "top";
+  for (let s = Math.ceil(t0 / 5) * 5; s <= t1 + 1e-9; s += 5) c.fillText(`${s}`, X(s), 10 + 2 * ph + gap + 8);
+  c.fillText("time (s)", (L + W - Rr) / 2, 10 + 2 * ph + gap + 34);
+}
+function draw() { drawRig(); drawTraces(); }
+
+function frame(now) {
+  if (!playing) return;
+  if (last !== null) advance(Math.min(0.05, (now - last) / 1000));
+  last = now; draw(); requestAnimationFrame(frame);
+}
+function setPlaying(p) {
+  playing = p; last = null; $("play").textContent = p ? "❚❚ Pause" : "▶ Play";
+  if (p) requestAnimationFrame(frame);
+}
+$("play").onclick = () => setPlaying(!playing);
+$("reset").onclick = () => { setPlaying(false); reset(); };
+for (const id of ["y0", "t0"]) $(id).oninput = () => { setPlaying(false); reset(); };
+document.querySelectorAll(".presets button").forEach((b) => b.onclick = () => {
+  $("y0").value = b.dataset.y; $("t0").value = b.dataset.t; reset(); setPlaying(true);
+});
+window.addEventListener("resize", draw);
+reset();
+if (STATIC) { $("y0").value = 0.2; $("t0").value = 1; reset(); for (let i = 0; i < 1200; i++) advance(0.01); draw(); }
+</script>
+</html>

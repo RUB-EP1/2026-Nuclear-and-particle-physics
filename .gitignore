@@ -158,3 +158,6 @@
 !slides/lectures/Lecture_15/README.md
 !slides/lectures/Lecture_15/widgets/*.html
 !slides/lectures/Lecture_15/widgets/*-poster.png
+!slides/lectures/Lecture_15/figures/*.svg
+!slides/lectures/Lecture_15/scripts/*.py
+!slides/lectures/Lecture_15/scripts/*.tex

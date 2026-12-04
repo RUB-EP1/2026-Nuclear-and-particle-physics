@@ -34,7 +34,7 @@ Mikhail Mikhasenko · KT1 · Winter semester 2026/27 · Thomson, Chapters 8–10
 ::::
 
 ::: {.notes}
-Draft, first part only (about 60 minutes). Two recap blocks, then the new language. (1) Seeing small things: wavelength, photons, the three lengths of a wave packet, resolution as momentum transfer, 0–20. (2) Q² as the invariant spatial resolution: four-vector q, which frame, Breit-frame widget, 20–32. (3) Lagrangians and symmetries: Euler–Lagrange, Dirac and Maxwell from a Lagrangian, indices, Noether, global to local, the gauge field, groups and generators, the symmetries ahead, 32–60. Isospin (Thomson Ch. 9) follows in the second part. Board: Q² = 4EE′ sin²(θ/2) from q = k − k′; the Breit frame; Euler–Lagrange for the Dirac Lagrangian; ∂_μ j^μ = 0 from the Dirac equation; the covariant derivative.
+Draft, first part only (about 60 minutes). Two recap blocks, then the new language. (1) Seeing small things: wavelength, photons, the three lengths of a wave packet, resolution as momentum transfer, 0–20. (2) Q² as the invariant spatial resolution: four-vector q, which frame, Breit-frame widget, 20–32. (3) Lagrangians and symmetries: Euler–Lagrange, Dirac and Maxwell from a Lagrangian, indices, Noether, global to local, the gauge field, the coupled QED equations. (4) Groups and their matrices: permutations of three objects, their matrices, U(1), generators and exponentiation, rotations, representations, the symmetries ahead. Sections 3–4 now run past 60 minutes: trim on the day. Isospin (Thomson Ch. 9) follows in the second part. Board: Q² = 4EE′ sin²(θ/2) from q = k − k′; the Breit frame; Euler–Lagrange for the Dirac Lagrangian; ∂_μ j^μ = 0 from the Dirac equation; the covariant derivative.
 :::
 
 ## 1 · Seeing small things {.section-title}
@@ -162,34 +162,42 @@ Only $\lambda$ sets the detail. $\ell_\parallel$ and $\ell_\perp$ decide whether
 
 ## Spatial resolution is a momentum transfer {.landmark}
 
-:::: {.slide-body}
-
-The scattered amplitude adds the wavelets from every point of the target:
-
-$$A(\mathbf q)\propto\int\rho(\mathbf r)\,e^{i\mathbf q\cdot\mathbf r}\,d^3r,\qquad\mathbf q=\mathbf k-\mathbf k',\qquad|\mathbf q|=2k\sin\frac\theta2$$
-
-::::: {.two-col .big-rules}
-::: {.rule}
-[Detail $d$ shows up at]{.rule-head}
-
-$|\mathbf q|\,d\sim1\;\Rightarrow\;d\sim\hbar c/|\mathbf q|$
-
-X-rays on a crystal: Bragg's law $2d\sin\frac\theta2=n\lambda$ is $|\mathbf q|=2\pi n/d$.
+::: {.slide-refs}
+Original figure
 :::
 
-::: {.rule}
-[Best at $\theta=180°$]{.rule-head}
+:::: {.slide-body}
 
-$|\mathbf q|\le2k$: backscattering gives twice the momentum of the probe.
+::::: {.picture-layout .qd-layout}
+::: {.picture-copy}
+The wavelets from all points of the target add up:
 
-A GeV probe: the proton sits deep inside any packet, it sees a plane wave. Only $\mathbf q$ is left.
+$$A(\mathbf q)\propto\int\rho(\mathbf r)\,e^{i\mathbf q\cdot\mathbf r}\,d^3r$$
+
+Two points a distance $d$ apart: $\;|A|^2\propto\cos^2\dfrac{qd}{2\hbar c}$
+
+Small $q$: all in phase, **one point**. The pair shows up once $qd\sim\hbar c$.
+
+::: {.eq-box}
+$$d_{\min}\approx\frac{\hbar c}{q}$$
+:::
+
+Larger $q$, finer detail.
+
+::: {.check}
+Light: $q=2k\sin\frac\theta2\le2k$. Backscattering resolves best.
+:::
+:::
+
+::: {.picture-visual}
+![](figures/qd.svg){fig-alt="Scattered intensity from two point scatterers versus momentum transfer q, for separations of 1, 0.5 and 0.25 fermi. Each curve starts at 1, where the pair looks like one point, and falls to its first dip at q equal to pi times h-bar c over d: 0.62, 1.24 and 2.48 GeV. Smaller separations need larger q."}
 :::
 :::::
 
 ::::
 
 ::: {.notes}
-3 minutes. This is the form factor of Lectures 12–13 written for light: the same Fourier transform. Two scatterers at ±d/2 give A ∝ cos(q·d/2), the fringes of the widget. Bragg's law in its usual form 2d sinθ_B = nλ uses the glancing angle θ_B = θ/2. The packet of an accelerator electron is many orders of magnitude larger than the proton: the proton is always lit coherently and sees a plane wave, so the resolution is set by q alone. For a photon in vacuum q is fixed by λ and θ. With an electron probe the photon is virtual and q is not tied to a wavelength any more: next section.
+3 minutes. This is the form factor of Lectures 12–13 for the simplest target: two points at ±d/2 give A ∝ cos(q·d/2ħc) (q along the separation), the fringes of the widget. Read the figure from left to right: at small q every curve is flat at 1, the probe cannot tell the pair from a single point of the same charge. The pattern starts to change around q ~ ħc/d and has its first zero at q = πħc/d: 0.62 GeV for 1 fm, 1.24 GeV for 0.5 fm, 2.48 GeV for 0.25 fm. Halve the distance, double the momentum transfer. The same holds for any shape: details of size d appear in F(q) at q ~ ħc/d (radius from the slope at q → 0, structure at larger q). X-rays on a crystal: Bragg's law 2d sinθ_B = nλ with the glancing angle θ_B = θ/2 is the same statement, q = 2πnħ/d. For light q is limited by 2k, best at θ = 180°. The packet of an accelerator electron is many orders of magnitude larger than the proton: the proton is lit coherently and sees a plane wave, so the resolution is set by q alone. With an electron probe the photon is virtual and q is not tied to a wavelength any more: next section.
 :::
 
 ## 2 · Q²: the invariant spatial resolution {.section-title}
@@ -315,6 +323,43 @@ $\theta$, $E'$ and $|\mathbf q|$ depend on the frame. $Q^2$ is the one number ev
 2 minutes. End of the recap. The electron's own wavelength is not the resolution: a 20 GeV electron scattered forward transfers almost nothing. What matters is the virtual photon, and of it only the invariant Q². Lorentz invariance is a symmetry, and it forced us to the right variable. That is the theme of the next section: symmetries tell us what physics can depend on.
 :::
 
+## Exam-style: DIS in the lab {.quiz-slide}
+
+::: {.slide-refs}
+Original figure
+:::
+
+:::: {.slide-body}
+
+::::: {.picture-layout .exam-layout}
+::: {.picture-copy}
+SLAC, 1968: electrons of $E=20$ GeV hit protons at rest. The spectrometer at $\theta=6^\circ$ selects events with $W=3.0$ GeV.
+
+Given:
+$$\begin{aligned}
+Q^2&=-q^2, & \nu&=p\cdot q/M,\\
+x&=Q^2/2\,p\cdot q, & y&=p\cdot q/p\cdot k,\\
+W^2&=(p+q)^2
+\end{aligned}$$
+
+**Find $E'$, then $Q^2$, $\nu$, $x$, $y$.**
+
+::: {.check}
+$m_e\to0$, $M=0.938$ GeV. Write the four-vectors first.
+:::
+:::
+
+::: {.picture-visual}
+![](figures/dis-lab.svg){fig-alt="Deep inelastic scattering in the lab. An electron with four-momentum k = (E, 0, 0, E) comes in along the beam axis and leaves with k prime = (E prime, E prime sin theta, 0, E prime cos theta) at angle theta. A virtual photon q = k minus k prime goes down to a blob where a proton at rest, p = (M, 0, 0, 0), breaks up into a spray of hadrons X with W squared = (p + q) squared."}
+:::
+:::::
+
+::::
+
+::: {.notes}
+5 minutes, pairs. Exam style: definitions given as scalar products, the work is to evaluate them in the lab. Start from the four-vectors in the figure; the angle is drawn larger than 6°.
+:::
+
 ## 3 · Lagrangians and symmetries {.section-title}
 
 :::: {.slide-body}
@@ -329,6 +374,55 @@ Thomson 9.1 and 10.1 · toward the quark model and QCD
 
 ::: {.notes}
 Slow down here. The goal of this section: one language for QED, the quark model and QCD. Every step uses something the students already know: the Dirac equation (Lecture 10), Maxwell, the QED vertex (Lecture 11), angular momentum and spin (Lecture 3, QM).
+:::
+
+## A reminder: Lagrangian mechanics {.tint-coords}
+
+:::: {.slide-body}
+
+::::: {.picture-layout .sp-layout}
+::: {.picture-copy}
+Two coordinates: $y$ and $\theta$. Write two scalars:
+
+$$T=\tfrac12(M+m)\,\dot y^2-ml\,\dot y\,\dot\theta\sin\theta+\tfrac12ml^2\dot\theta^2$$
+
+$$V=\tfrac12k\,y^2-mgl\cos\theta$$
+
+::: {.eq-box}
+$$L=T-V$$
+:::
+
+One rule for every coordinate $q=y,\theta$:
+
+$$\frac{d}{dt}\frac{\partial L}{\partial\dot q}=\frac{\partial L}{\partial q}$$
+
+::: {.check}
+$\theta$: $\;l\,\ddot\theta=-(g-\ddot y)\sin\theta$. The pendulum feels gravity minus the support's acceleration.
+:::
+:::
+
+::: {.picture-visual}
+![](figures/spring-pendulum.svg){fig-alt="A block of mass M hangs from the ceiling on a spring k. Its displacement y from the dashed equilibrium line is marked in red. A pendulum of length l with a bob m hangs from the block, at an angle theta, in red, from the dashed vertical. Gravity g points down."}
+:::
+:::::
+
+::::
+
+::: {.notes}
+3 minutes. A reminder from Theoretical Mechanics, before fields. No forces, no constraint forces, no free-body diagrams: pick coordinates (y from the equilibrium of the spring, θ from the vertical), write the kinetic and potential energies as scalars, and the Euler–Lagrange equation gives every equation of motion. The bob sits at (l sinθ, y + l cosθ), y and the vertical counted downward; its speed squared gives the cross term −ml ẏ θ̇ sinθ, the coupling of the two motions. Gravity on y is linear and cancels against the static stretch of the spring, so only ½ky² is left. Board, the θ equation: ∂L/∂θ̇ = ml²θ̇ − ml ẏ sinθ, ∂L/∂θ = −ml ẏ θ̇ cosθ − mgl sinθ, which gives l θ̈ = −(g − ÿ) sinθ: in the frame of the block the pendulum sees an effective gravity g − ÿ. The y equation: (M+m) ÿ − ml(θ̈ sinθ + θ̇² cosθ) + k y = 0. Two coupled nonlinear equations, from one line. Next: the same idea, with fields instead of coordinates.
+:::
+
+## Spring and pendulum in motion {.demo-slide}
+
+:::: {.slide-body}
+
+::: {.widget data-src="widgets/springpendulum.html" data-poster="widgets/springpendulum-poster.png" data-alt="Interactive simulation of a block on a spring with a pendulum hanging from it: sliders set the starting displacement y and angle theta, a play button runs the numerical solution of the two coupled equations of motion, and two traces show y and theta against time"}
+:::
+
+::::
+
+::: {.notes}
+3 minutes. The two Euler–Lagrange equations, solved numerically. The sliders set the start (both at rest), Play runs it. The spring is tuned to twice the pendulum frequency, k = 4(M+m)g/l: (1) "bounce, with a tiny swing": the bouncing support pumps the pendulum (parametric resonance, the swing on a playground), the swing grows, the bouncing dies, then the energy flows back. Nobody wrote down a force between the two motions: it is all in the cross term −ml ẏ θ̇ sinθ of one scalar L. (2) "swing only": the swinging pendulum pulls the block at twice its frequency, the block starts to bounce. (3) Large amplitudes: irregular, chaotic motion; still the same two lines. The message for what follows: write the scalar, the dynamics follow.
 :::
 
 ## Why a Lagrangian?
@@ -403,6 +497,8 @@ Vary $A_\nu$:
 
 $$\partial_\mu F^{\mu\nu}=j^\nu\qquad\Longleftrightarrow\qquad\nabla\cdot\mathbf E=\rho,\quad\nabla\times\mathbf B-\partial_t\mathbf E=\mathbf j$$
 
+In $A$: $\;\Box A^\nu-\partial^\nu(\partial_\mu A^\mu)=j^\nu$. The wave equation $\Box A^\nu=j^\nu$ of Lecture 11 needs a choice, $\partial_\mu A^\mu=0$ (Lorenz gauge): allowed, since $A_\mu\to A_\mu+\partial_\mu\chi$ leaves $F$ unchanged.
+
 ::: {.check}
 The other two, $\nabla\cdot\mathbf B=0$ and Faraday's law, hold automatically because $F$ is built from $A$.
 :::
@@ -410,7 +506,7 @@ The other two, $\nabla\cdot\mathbf B=0$ and Faraday's law, hold automatically be
 ::::
 
 ::: {.notes}
-2 minutes. Heaviside–Lorentz units with c = 1, as in Thomson. ∂𝓛/∂(∂_μA_ν) = −F^{μν} and ∂𝓛/∂A_ν = −j^ν. The source term −j·A is put in by hand here. Hold that thought: in a few slides it will come out by itself, with j^μ the Dirac current.
+2 minutes. Heaviside–Lorentz units with c = 1, as in Thomson. ∂𝓛/∂(∂_μA_ν) = −F^{μν} and ∂𝓛/∂A_ν = −j^ν. If students try it: F_{μν}F^{μν} contains ∂_μA_ν twice (once in each F, and again with the indices swapped), so the derivative of −¼FF gives 4 × ¼ F^{μν} with a minus sign: −F^{μν}. Written in A, the field equation is □A^ν − ∂^ν(∂·A) = j^ν, not yet the wave equation. A is not unique: A_μ → A_μ + ∂_μχ leaves F, so E and B, unchanged. Use that freedom to set ∂·A = 0 (Lorenz gauge; it costs one condition on χ, □χ = −∂·A) and the second term drops: □A^ν = j^ν, the equation behind the photon propagator 1/q² of Lecture 11. This freedom is the gauge symmetry of the next slides; here it is only a convenience. Also: ∂_ν∂_μF^{μν} = 0 identically (antisymmetric F), so the equation is consistent only if ∂_νj^ν = 0: Maxwell's equations require a conserved current. The source term −j·A is put in by hand here. Hold that thought: in a few slides it will come out by itself, with j^μ the Dirac current.
 :::
 
 ## Indices: where the fields live {.landmark}
@@ -487,17 +583,41 @@ $$\partial_\mu j^\mu=\frac{\partial\rho}{\partial t}+\nabla\cdot\mathbf j=0\quad
 3 minutes. Emmy Noether, 1918. The meaning: what flows out through the surface of a volume is lost inside. Conservation laws are not separate laws of nature, they are symmetries. Energy is conserved because the laws do not change in time. For the phase the conserved number counts particles minus antiparticles: electric charge, and (with other phases) baryon number and lepton number. Exam style question: what symmetry is behind charge conservation?
 :::
 
+## Why the current is conserved
+
+:::: {.slide-body}
+
+A symmetry: the change $\delta\psi$ leaves $\mathcal L$ unchanged,
+
+$$0=\delta\mathcal L=\frac{\partial\mathcal L}{\partial\psi}\,\delta\psi+\frac{\partial\mathcal L}{\partial(\partial_\mu\psi)}\,\partial_\mu\delta\psi$$
+
+Euler–Lagrange turns the first factor into $\partial_\mu\big[\partial\mathcal L/\partial(\partial_\mu\psi)\big]$; the product rule makes the sum one derivative:
+
+::: {.eq-box}
+$$\partial_\mu j^\mu=0,\qquad j^\mu=\frac{\partial\mathcal L}{\partial(\partial_\mu\psi)}\,\delta\psi$$
+:::
+
+::: {.check}
+Mechanics: $L$ unchanged by $q\to q+\varepsilon$ means $\partial L/\partial q=0$, so $\frac{d}{dt}\frac{\partial L}{\partial\dot q}=0$: the momentum $p=\partial L/\partial\dot q$ is constant.
+:::
+
+::::
+
+::: {.notes}
+3 minutes, at the board. Two ingredients: the symmetry (δ𝓛 = 0 for this particular δψ) and the equations of motion (Euler–Lagrange). Without the second, there is no conservation: the current is conserved on solutions only. The step is the product rule read backwards: ∂_μ(Π^μ δψ) = (∂_μΠ^μ) δψ + Π^μ ∂_μδψ with Π^μ = ∂𝓛/∂(∂_μψ), and Euler–Lagrange turns ∂_μΠ^μ into ∂𝓛/∂ψ. With several fields (ψ and ψ̄) sum over them; for the Dirac Lagrangian the ψ̄ term drops, 𝓛 has no ∂ψ̄. For spacetime translations 𝓛 changes by a total derivative and one more term enters: that gives the energy–momentum tensor; not needed here. The mechanics line is the same argument in one dimension: a cyclic coordinate gives a conserved momentum.
+:::
+
 ## Noether at work: the phase
 
 :::: {.slide-body}
 
-Small phase: $\;\psi\to(1+i\alpha)\psi$. The current is
+Small phase: $\;\delta\psi=i\alpha\psi$, and $\;\partial\mathcal L/\partial(\partial_\mu\psi)=i\bar\psi\gamma^\mu$. The recipe gives $-\alpha\,\bar\psi\gamma^\mu\psi$; drop the constant:
 
 ::: {.eq-box}
 $$j^\mu=\bar\psi\,\gamma^\mu\,\psi,\qquad\rho=j^0=\psi^\dagger\psi$$
 :::
 
-Check with the Dirac equation, $\;\gamma^\mu\partial_\mu\psi=-im\psi\;$ and $\;\partial_\mu\bar\psi\,\gamma^\mu=im\bar\psi$:
+Check directly with the Dirac equation, $\;\gamma^\mu\partial_\mu\psi=-im\psi\;$ and $\;\partial_\mu\bar\psi\,\gamma^\mu=im\bar\psi$:
 
 $$\partial_\mu(\bar\psi\gamma^\mu\psi)=im\,\bar\psi\psi-im\,\bar\psi\psi=0$$
 
@@ -508,7 +628,7 @@ Times the charge $q$: $\;q\,\bar\psi\gamma^\mu\psi$ is the electric current. The
 ::::
 
 ::: {.notes}
-3 minutes, at the board. The general recipe: j^μ = ∂𝓛/∂(∂_μψ) δψ, here with δψ = iαψ, gives −αψ̄γ^μψ; the normalisation is free. ψ†ψ is the probability density of Lecture 10: positive for particles, and in the field theory it counts particles minus antiparticles. We have seen this current before, as the spinor sandwich ū(p₃)γ^μu(p₁).
+3 minutes, at the board. The recipe of the previous slide, j^μ = ∂𝓛/∂(∂_μψ) δψ, with δψ = iαψ gives −αψ̄γ^μψ; the normalisation is free (any constant times a conserved current is conserved). The direct check uses only the Dirac equation and its adjoint. ψ†ψ is the probability density of Lecture 10: positive for particles, and in the field theory it counts particles minus antiparticles. We have seen this current before, as the spinor sandwich ū(p₃)γ^μu(p₁).
 :::
 
 ## Global or local?
@@ -612,6 +732,44 @@ QED = the Dirac Lagrangian + local phase invariance. Nothing else was put in.
 3 minutes. The landmark of the lecture. The interaction is not a choice: its form (a current times the field), its Lorentz structure (γ^μ) and the fact that the same charge q couples the electron to the photon everywhere all follow. In Feynman rules the term −qψ̄γ^μψA_μ becomes the vertex factor −iqγ^μ (with q = −e and Thomson's sign conventions: the −ieγ^μ of Lecture 11). What it does not fix: the value of q. Why charges come in units of e/3 is not explained by U(1). Mass: m_γ < 10⁻¹⁸ eV experimentally.
 :::
 
+## QED: two coupled equations
+
+:::: {.slide-body}
+
+Euler–Lagrange for the QED Lagrangian:
+
+::::: {.two-col .big-rules}
+::: {.rule}
+[Vary $\bar\psi$: the electron]{.rule-head}
+
+$$(i\gamma^\mu\partial_\mu-m)\,\psi=q\,\gamma^\mu A_\mu\,\psi$$
+
+The field $A_\mu$ pushes the electron.
+:::
+
+::: {.rule}
+[Vary $A_\nu$: the photon]{.rule-head}
+
+$$\partial_\mu F^{\mu\nu}=q\,\bar\psi\gamma^\nu\psi$$
+
+The electron is the source of $A_\mu$.
+:::
+:::::
+
+::: {.statement-box}
+Interacting fields: each one drives the other
+:::
+
+::: {.take-home}
+No exact solution. Start from free fields (plane waves), treat the right-hand sides as small, $\alpha\approx1/137$: perturbation theory, one vertex per order, the Feynman diagrams of Lecture 11.
+:::
+
+::::
+
+::: {.notes}
+3 minutes. The same move as for the spring and pendulum: one Lagrangian, two coupled equations, and the coupling comes from a single term, here −qψ̄γ^μψA_μ (there the cross term in T). Left: ∂𝓛/∂ψ̄ = (iγ^μ∂_μ − m)ψ − qγ^μA_μψ; equivalently iγ^μD_μψ = mψ, the Dirac equation with ∂ → D. Right: ∂𝓛/∂(∂_μA_ν) = −F^{μν}, ∂𝓛/∂A_ν = −qψ̄γ^νψ: Maxwell with the Dirac current as source, the j^μ of the previous slides. Set q = 0 and both are free: the Dirac equation of Lecture 10 and the free Maxwell equations, solved by u(p)e^{−ip·x} and ε^μe^{−ik·x}. With q ≠ 0, nobody can solve them exactly. Perturbation theory: put the free solutions into the right-hand sides, solve for the correction, repeat. Every order brings one more power of q, one more vertex: this is where the expansion in Feynman diagrams, and the factor α per pair of vertices, comes from.
+:::
+
 ## Phases as conventions
 
 :::: {.slide-body}
@@ -648,29 +806,183 @@ $\psi$ and $A_\mu$ separately are conventions. Physics lives in $D_\mu\psi$ and 
 3 minutes. The conceptually hard step, so give it time. Renaming the local currency (a gauge transformation) changes every price and every exchange rate, but not what you can buy, and not the profit of a round trip. A nonzero round-trip profit is the field strength: it cannot be removed by renaming. Aharonov–Bohm (1959, observed by Chambers 1960, Tonomura 1986): an electron beam split around a shielded solenoid; the interference shifts by qΦ/ħ although the electrons never see a magnetic field. The phase of the links is physical, around closed loops.
 :::
 
-## Groups: four rules
+## 4 · Groups and their matrices {.section-title}
 
 :::: {.slide-body}
 
-The phases $e^{i\alpha}$ **compose**: $\;e^{i\alpha}e^{i\beta}=e^{i(\alpha+\beta)}$. A set with a product like this is a **group**:
+Symmetries combine: they form groups
 
-::: {.compare-table .tight}
-| rule | for the phases |
-|---|---|
-| closure: $g_1g_2$ is in the set | $e^{i\alpha}e^{i\beta}=e^{i(\alpha+\beta)}$ |
-| identity $e$ | $\alpha=0$ |
-| inverse $g^{-1}$ | $e^{-i\alpha}$ |
-| associativity $(g_1g_2)g_3=g_1(g_2g_3)$ | multiplication of numbers |
-:::
-
-::: {.check}
-The phases are U(1): $1\times1$ unitary matrices. They commute: an **Abelian** group.
+::: {.subtle}
+Permutations, phases, rotations · Thomson 9.2–9.4
 :::
 
 ::::
 
 ::: {.notes}
-2 minutes. How formal to be: this slide is the whole definition, nothing more is needed. Examples that the students know: rotations in 3D (SO(3)), Lorentz transformations, permutations. The group is the abstract multiplication table; U(1) is the simplest continuous group, the circle.
+The logic of this section in three steps. (1) A group is a multiplication table: permutations of three objects. (2) It is easier to work with matrices that multiply in the same way: a representation. (3) For a continuous group it is easier still to work with the matrices of the algebra, the generators, and to get the group by exponentiation. Then rotations, spin, and the symmetries of the quark model.
+:::
+
+## What is a group?
+
+:::: {.slide-body}
+
+::::: {.picture-layout .s3-layout}
+::: {.picture-copy}
+A **state**: three objects in three places.
+
+An **action** changes the state: reorder the objects. There are six, doing nothing ($e$) included.
+
+Two actions in a row are again **one of the six**. Every action can be **undone**.
+
+::: {.statement-box}
+A group: the actions and how they combine
+:::
+
+::: {.check}
+The objects do not matter, only the actions: the same group reorders three quarks.
+:::
+:::
+
+::: {.picture-visual}
+![](figures/s3.svg){fig-alt="Top: a blue square, a yellow circle and a green triangle in places 1, 2, 3. Middle: the six actions, e, (12), (23), (13), (123), (132), each shown with the arrangement it produces. Bottom: swapping places 2 and 3, then places 1 and 2, gives the same arrangement as the cyclic shift (123) in one step."}
+:::
+:::::
+
+::::
+
+::: {.notes}
+2 minutes. Before any table: a group is about doing things to a state. (12) swaps the objects in places 1 and 2; (123) moves the object in place 1 to place 2, 2 to 3, 3 to 1. Read the bottom row: first (23), then (12); the result is one of the six, (123). That is closure; e is doing nothing; each swap undoes itself and (123) is undone by (132). The group is the set of actions with its rule of combination: next slide, the full table. The colours and shapes are only there to make the state visible.
+:::
+
+## A group: permutations of three objects
+
+:::: {.slide-body}
+
+::::: {.two-col .wide-left .big-rules}
+::: {.rule}
+[The multiplication table]{.rule-head}
+
+::: {.compare-table .tight .group-table}
+| $g\cdot h$ | $e$ | $(12)$ | $(23)$ | $(13)$ | $(123)$ | $(132)$ |
+|---|---|---|---|---|---|---|
+| $e$ | $e$ | $(12)$ | $(23)$ | $(13)$ | $(123)$ | $(132)$ |
+| $(12)$ | $(12)$ | $e$ | $(123)$ | $(132)$ | $(23)$ | $(13)$ |
+| $(23)$ | $(23)$ | $(132)$ | $e$ | $(123)$ | $(13)$ | $(12)$ |
+| $(13)$ | $(13)$ | $(123)$ | $(132)$ | $e$ | $(12)$ | $(23)$ |
+| $(123)$ | $(123)$ | $(13)$ | $(12)$ | $(23)$ | $(132)$ | $e$ |
+| $(132)$ | $(132)$ | $(23)$ | $(13)$ | $(12)$ | $e$ | $(123)$ |
+:::
+:::
+
+::: {.rule .rule-list}
+[Four rules]{.rule-head}
+
+**closure**: every product is in the table
+
+**identity**: $e$
+
+**inverse**: every row contains $e$ once
+
+**associativity**: $(gh)k=g(hk)$
+
+::: {.check}
+$(12)(23)=(123)$ but $(23)(12)=(132)$: the order matters, **non-Abelian**.
+:::
+:::
+:::::
+
+::::
+
+::: {.notes}
+3 minutes. (123) means 1 → 2 → 3 → 1. The product g·h: first h, then g (row g, column h). Work one product at the board with three cards: swap 2 and 3, then swap 1 and 2, compare with the other order. The table is the whole group: nothing else defines it. This is S₃, the smallest non-Abelian group. It comes back with identical particles: the symmetry of a wavefunction of three quarks under exchange (Lecture 16).
+:::
+
+## The same group as matrices
+
+:::: {.slide-body}
+
+Let each permutation act on $(x_1,x_2,x_3)$:
+
+$$P_{(12)}=\begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix}\qquad P_{(23)}=\begin{pmatrix}1&0&0\\0&0&1\\0&1&0\end{pmatrix}\qquad P_{(123)}=\begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix}$$
+
+::: {.statement-box}
+$P_{(12)}\,P_{(23)}=P_{(123)}$: the matrix product reproduces the table
+:::
+
+A **representation**: matrices that multiply like the group. The same group has many:
+
+::: {.compare-table .tight}
+| size | matrices | name |
+|---|---|---|
+| $1\times1$ | every $g\to1$ | trivial |
+| $1\times1$ | swaps $\to-1$, shifts $\to+1$ | the sign |
+| $3\times3$ | $P_g$ above | the permutation matrices |
+:::
+
+::::
+
+::: {.notes}
+3 minutes. Matrix multiplication is associative and has an identity and inverses for free, so a representation is the practical way to compute in any group. Check the product at the board. The sign representation tells symmetric from antisymmetric: fermions. The 3 × 3 one is reducible: (1, 1, 1) is never changed, it is the trivial one inside, and the plane orthogonal to it carries a 2 × 2 representation: 3 = 1 ⊕ 2. Splitting a representation into irreducible pieces is what produces multiplets.
+:::
+
+## A continuous group: the phases U(1)
+
+:::: {.slide-body}
+
+$$U(\varphi)=e^{-i\varphi},\qquad U(\varphi_1)\,U(\varphi_2)=U(\varphi_1+\varphi_2)$$
+
+Infinitely many elements, one label $\varphi$. The four rules: identity $\varphi=0$, inverse $-\varphi$, closure by adding angles.
+
+The same group as $2\times2$ rotations of a plane:
+
+$$R(\varphi)=\begin{pmatrix}\cos\varphi&-\sin\varphi\\ \sin\varphi&\cos\varphi\end{pmatrix},\qquad R(\varphi_1)R(\varphi_2)=R(\varphi_1+\varphi_2)$$
+
+::: {.check}
+A table is useless now. Look near the identity instead: $\;e^{-i\varphi}\approx1-i\varphi$.
+:::
+
+::::
+
+::: {.notes}
+2 minutes. U(1): the 1 × 1 unitary matrices, the phases of ψ, Abelian. The rotation of a plane, SO(2), is the same group in a 2 × 2 representation: a complex number e^{iφ}z is a rotation of (Re z, Im z). The phase of ψ is exactly this: a rotation in the plane of Re ψ and Im ψ. Lie groups: the elements depend smoothly on continuous parameters, so everything is fixed by what happens close to the identity.
+:::
+
+## From the group to the algebra
+
+:::: {.slide-body}
+
+Near the identity: $\;U\approx1-i\,\varepsilon\,T$. Many small steps make a finite one:
+
+::: {.eq-box}
+$$U(\varphi)=\lim_{N\to\infty}\Big(1-i\frac{\varphi}{N}T\Big)^N=e^{-i\varphi T}$$
+:::
+
+::::: {.two-col .big-rules}
+::: {.rule}
+[One generator for U(1)]{.rule-head}
+
+$1\times1$: $\;T=1$, $\;U=e^{-i\varphi}$.
+
+$2\times2$: $\;T=\begin{pmatrix}0&-i\\i&0\end{pmatrix}$, $\;e^{-i\varphi T}=R(\varphi)$.
+:::
+
+::: {.rule}
+[Why it is easier]{.rule-head}
+
+One matrix $T$ instead of infinitely many $U$. Products of $U$ become sums in the exponent.
+
+$T$ Hermitian $\Rightarrow$ $U$ unitary.
+:::
+:::::
+
+::: {.take-home}
+Work with the generators (the algebra); exponentiate to get the group.
+:::
+
+::::
+
+::: {.notes}
+3 minutes, at the board: T² = 1 for the 2 × 2 generator, so e^{−iφT} = cos φ − iT sin φ, which is R(φ). That is the whole point of the exponential: the series can be summed with T² = 1. For U(1) one generator; for rotations in 3D there are three, and they do not commute: next slide. If generators commute, e^{−iαT}e^{−iβT} = e^{−i(α+β)T}; if not, the product of exponentials is fixed by the commutators: the algebra.
 :::
 
 ## Rotations do not commute

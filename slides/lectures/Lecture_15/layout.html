@@ -5,6 +5,10 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("section.tint-theta mi, section.tint-vars mi").forEach((mi) => {
     if (mi.textContent === "θ") mi.classList.add("v-theta");
   });
+  // Generalized coordinates in red on slides with class tint-coords.
+  document.querySelectorAll("section.tint-coords mi").forEach((mi) => {
+    if (mi.textContent === "θ" || mi.textContent === "y") mi.classList.add("v-theta");
+  });
   document.querySelectorAll("section.tint-vars mi").forEach((mi) => {
     if (mi.textContent === "ν") mi.classList.add("v-nu");
   });

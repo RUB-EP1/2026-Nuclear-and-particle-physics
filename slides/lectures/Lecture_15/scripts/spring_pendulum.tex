@@ -1,0 +1,45 @@
+% Spring + pendulum: a block M on a vertical spring k, with a pendulum (l, m) hanging from it.
+% Dynamic variables y (displacement of the block from equilibrium) and theta, in red.
+% Build (from this folder):
+%   pdflatex spring_pendulum.tex && pdftocairo -svg spring_pendulum.pdf ../figures/spring-pendulum.svg
+\documentclass[tikz,border=4pt]{standalone}
+\usetikzlibrary{decorations.pathmorphing,patterns,arrows.meta,calc}
+\definecolor{ink}{HTML}{12202D}
+\definecolor{var}{HTML}{BD3249}
+\definecolor{muted}{HTML}{8A97A3}
+\definecolor{block}{HTML}{DCEAF5}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, ink, line width=1.1pt, >={Stealth[length=7pt]}]
+  % ceiling
+  \fill[pattern=north east lines, pattern color=muted] (-1.7,0) rectangle (1.7,0.28);
+  \draw (-1.7,0) -- (1.7,0);
+  % spring
+  \draw (0,0) -- (0,-0.25);
+  \draw[decorate, decoration={coil, aspect=0.45, segment length=6.2pt, amplitude=7pt, pre length=2pt, post length=2pt}] (0,-0.25) -- (0,-2.35);
+  \draw (0,-2.35) -- (0,-2.6);
+  \node[left=9pt] at (0,-1.3) {\large $k$};
+  % equilibrium position of the top of the block
+  \draw[muted, dashed, line width=0.8pt] (-1.5,-2.0) -- (1.9,-2.0);
+  % block
+  \draw[fill=block] (-0.75,-2.6) rectangle (0.75,-3.4);
+  \node at (0,-3.0) {\large $M$};
+  % y: displacement from equilibrium
+  \draw[var, line width=1.6pt, ->] (1.55,-2.0) -- (1.55,-2.6);
+  \draw[var, line width=0.8pt] (0.8,-2.6) -- (1.75,-2.6);
+  \node[var, right=2pt] at (1.55,-2.3) {\Large $y$};
+  % pendulum
+  \coordinate (P) at (0,-3.4);
+  \coordinate (B) at ($(P)+(-60:2.8)$);
+  \draw[muted, dashed, line width=0.8pt] (P) -- ++(0,-3.1);
+  \draw[line width=1.4pt] (P) -- (B);
+  \fill (P) circle (2.2pt);
+  \draw[var, line width=1.6pt] ($(P)+(0,-1.25)$) arc[start angle=-90, end angle=-60, radius=1.25];
+  \node[var] at ($(P)+(-75:1.62)$) {\Large $\theta$};
+  \node[above right=-1pt] at ($(P)!0.55!(B)$) {\large $l$};
+  \draw[fill=block] (B) circle (0.27);
+  \node at (B) {$m$};
+  % gravity
+  \draw[->, muted, line width=1.3pt] (-1.45,-4.3) -- (-1.45,-5.3);
+  \node[muted, left] at (-1.45,-4.8) {\large $g$};
+\end{tikzpicture}
+\end{document}

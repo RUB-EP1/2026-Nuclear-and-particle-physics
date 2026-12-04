@@ -207,3 +207,30 @@
 .reveal .hub2 .hub-box math[display="block"]{font-size:35px!important}
 .reveal .hub2{grid-template-columns:1.15fr 200px 1.25fr 200px 1.15fr}
 .reveal .hub2 .hub-arrow{font-size:23px}
+
+/* Lecture 15: resolution versus q (text left, plot right). */
+.reveal .qd-layout{grid-template-columns:minmax(0,.42fr) minmax(0,.58fr)!important}
+.reveal .qd-layout .picture-copy p{font-size:34px;margin:.35em 0}
+.reveal .qd-layout .eq-box{font-size:50px;margin:12px 0}
+.reveal .qd-layout .check{margin-top:14px}
+.reveal .qd-layout .picture-visual img{height:640px}
+.reveal .qd-layout .picture-copy math[display="block"]{font-size:1em!important;margin:.2em 0}
+.reveal .qd-layout .eq-box math[display="block"]{font-size:1.3em!important}
+.reveal .qd-layout .picture-copy p math{font-size:1.05em}
+.reveal .sp-layout{grid-template-columns:minmax(0,.64fr) minmax(0,.36fr)!important;gap:30px}
+.reveal .sp-layout .picture-copy p{font-size:36px;margin:.35em 0}
+.reveal .sp-layout .picture-copy math[display="block"]{font-size:1.3em!important;margin:.2em 0}
+.reveal .sp-layout .eq-box{font-size:56px;margin:14px 0}
+.reveal .sp-layout .check{font-size:34px}
+.reveal .sp-layout .check{margin-top:12px}
+.reveal .sp-layout .picture-visual img{height:740px;width:auto}
+.reveal .group-table table{font-size:30px!important}
+.reveal .group-table math{font-size:1.1em}
+.reveal .group-table td,.reveal .group-table th{padding:6px 8px!important;text-align:center}
+.reveal .group-table td:first-child{color:#007dc5;font-weight:700}
+.reveal .rule-list p{font-size:30px;margin:.3em 0}
+.reveal .s3-layout{grid-template-columns:minmax(0,.36fr) minmax(0,.64fr)!important;gap:36px}
+.reveal .s3-layout .picture-copy p{font-size:34px;margin:.35em 0}
+.reveal .s3-layout .statement-box{font-size:36px;margin:18px 0}
+.reveal .s3-layout .picture-visual img{width:100%;height:auto;max-height:780px!important;max-width:100%!important}
+.reveal .exam-layout{grid-template-columns:minmax(0,.44fr) minmax(0,.56fr)}
