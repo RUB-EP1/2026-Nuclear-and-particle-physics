@@ -1,5 +1,5 @@
 ---
-pagetitle: "KT1 · Lecture 15 · From resolution to symmetry"
+pagetitle: "KT1 · Lecture 15 · Lagrangian and symmetries"
 format:
   revealjs:
     theme: simple
@@ -26,7 +26,7 @@ format:
 :::: {.slide-body}
 
 ::: {.subtitle}
-From resolution to symmetry
+Lagrangian and symmetries
 :::
 
 Mikhail Mikhasenko · KT1 · Winter semester 2026/27 · Thomson, Chapters 8–10

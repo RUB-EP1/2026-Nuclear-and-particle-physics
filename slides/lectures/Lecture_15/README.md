@@ -1,4 +1,4 @@
-# Lecture 15: From resolution to symmetry
+# Lecture 15: Lagrangian and symmetries
 
 KT1 2026/27, Friday 4 December 2026. Thomson, *Modern Particle Physics*, Chapter 8 (recap), Sections 9.1 and 10.1, then Chapter 9.
 

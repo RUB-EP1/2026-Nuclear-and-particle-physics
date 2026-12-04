@@ -217,14 +217,14 @@ and the sum rules, with interactive kinematics and structure explorers.
 :::
 
 ::: {.course-card}
-[Lecture 15 · From resolution to symmetry]{.card-tag}
+[Lecture 15 · Lagrangian and symmetries]{.card-tag}
 
-### Seeing small things, and what does not change
+### Fields, indices, and what does not change
 
-Resolution as momentum transfer and Q² in the Breit frame; Lagrangians from
-a pendulum to QED, Noether's theorem, local phase invariance and the photon;
-groups from permutations to generators, with interactive packet, gauge and
-pendulum widgets.
+Lagrangians from a pendulum to QED, Noether's theorem, local phase invariance
+and the photon; groups from permutations to generators. Opens with a recap of
+resolution and Q² in the Breit frame. Interactive packet, gauge and pendulum
+widgets.
 
 [Open slides](slides/lectures/Lecture_15/Lecture_15.qmd){.btn-main}
 [Download PDF](slides/lectures/Lecture_15/Lecture_15.pdf){.chip download="Lecture_15.pdf"}

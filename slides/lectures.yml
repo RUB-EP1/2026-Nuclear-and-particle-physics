@@ -178,7 +178,7 @@ sessions:
 
   - date: 2026-12-04
     id: Lecture_15
-    title: From resolution to symmetry; isospin
+    title: Lagrangian and symmetries; isospin
     reading: Ch. 8 (recap), 9.1, 10.1, then Ch. 9
     status: draft  # first part written (31 slides); isospin still to come
     topics:
