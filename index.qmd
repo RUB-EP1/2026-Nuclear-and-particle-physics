@@ -315,6 +315,17 @@ Class work: which cross-section formula do I need, and beyond the elastic peak.
 
 [Download sheet 7 (PDF)](exercises/Sheet_7/Sheet_7.pdf){.btn-main}
 :::
+
+::: {.course-card}
+[Sheet 8 · Dec 4 → Dec 11]{.card-tag}
+
+### Exercise 8
+
+Thomson problems **8.2, 8.6, and 8.8**; hand in at the tutorial.
+Class work: how much of the proton is quarks, neutron over proton, and the sea.
+
+[Download sheet 8 (PDF)](exercises/Sheet_8/Sheet_8.pdf){.btn-main}
+:::
 ::::
 
 ## Exams {.section-title}
