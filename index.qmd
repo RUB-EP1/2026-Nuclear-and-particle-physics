@@ -326,6 +326,17 @@ Class work: how much of the proton is quarks, neutron over proton, and the sea.
 
 [Download sheet 8 (PDF)](exercises/Sheet_8/Sheet_8.pdf){.btn-main}
 :::
+
+::: {.course-card}
+[Sheet 9 · Dec 11 → Dec 18]{.card-tag}
+
+### Exercise 9
+
+Thomson problems **9.3, 9.5, 9.6, and 9.9**; hand in at the tutorial.
+Class work: find the mistakes in the decuplet (Exam I 2025), and climbing the isospin ladder from quark content to multiplets, with SU(3) as an extra.
+
+[Download sheet 9 (PDF)](exercises/Sheet_9/Sheet_9.pdf){.btn-main}
+:::
 ::::
 
 ## Exams {.section-title}
