@@ -38,7 +38,7 @@ Mikhail Mikhasenko · KT1 · Winter semester 2026/27 · Thomson, Chapter 9
 ::::
 
 ::: {.notes}
-About 90 minutes. (1) Groups repeated: S₃ and Z₆, the table defines the group, representations, U(1), 0–15. (2) Rotations and angular momentum: SO(3), reflections, SU(2), generators as operators, J = 1 in two bases, Wigner D, the spin widget from Lecture 1, adding two spins, 15–45. (3) Isospin: u and d as spin up and down, Ξcc, Σc and Λc, Clebsch–Gordan, antiquarks and pions, isospin counts light quarks, 45–65. (4) SU(3): weights, the meson nonet, the decuplet and the Ω⁻, the octet, 65–78. (5) Spin × flavour: the proton wavefunction and the magnetic moments, 78–90. Drawing convention for the whole lecture: a hadron is a bag; quarks red, green, blue; antiquarks in the anticolours cyan, magenta, yellow with a bar over the letter; grey balls when a meson is a superposition (π⁰, η). Every hadron is a colour singlet: the colours in a bag are a reminder, not a fixed assignment.
+About 90 minutes, as given. (1) Groups repeated: S₃ and Z₆, the table defines the group, representations, U(1), 0–15. (2) Rotations and angular momentum: SO(3), reflections, SU(2), generators as operators, J = 1 in two bases, Wigner D, the spin widget from Lecture 1, adding two spins, 15–45. (3) Isospin: u and d as spin up and down, Ξcc, Σc and Λc, Clebsch–Gordan, antiquarks and pions, isospin counts light quarks, 45–80. (4) SU(3): weights and the meson nonet, 80–90. The baryon multiplets and spin × flavour moved to Lecture 17. Drawing convention for the whole lecture: a hadron is a bag; quarks red, green, blue; antiquarks in the anticolours cyan, magenta, yellow with a bar over the letter; grey balls when a meson is a superposition (π⁰, η). Every hadron is a colour singlet: the colours in a bag are a reminder, not a fixed assignment.
 :::
 
 ## 1 · Groups, repeated {.section-title}
@@ -772,7 +772,7 @@ $Y=B+S+C+\tilde B+T$: hypercharge, same for the whole multiplet.
 Add the strange quark
 
 ::: {.subtle}
-weights, the meson nonet, the decuplet and the Ω⁻ · Thomson 9.6–9.7
+weights and the meson nonet · Thomson 9.6–9.7
 :::
 
 ::::
@@ -827,180 +827,6 @@ Kaons: one $s$ or $\bar s$, 350 MeV heavier than pions.
 3 minutes. Apply the ladder operators: starting from K⁺ = us̄, I_− gives K⁰ = ds̄, etc. At the centre: π⁰ = (uū − dd̄)/√2 (I = 1), η₈ = (uū + dd̄ − 2ss̄)/√6 (octet), η₁ = (uū + dd̄ + ss̄)/√3 (singlet). Physical η, η′ are mixtures of η₈ and η₁. The η′ is heavy for a deeper reason (the axial anomaly), beyond this course. The kaons are the shortest way to see SU(3) breaking: m_K − m_π ≈ 355 MeV.
 :::
 
-## Baryons: the decuplet
-
-::::: {.picture-layout .multiplet-layout}
-::: {.picture-copy}
-$\mathbf3\otimes\mathbf3\otimes\mathbf3=\mathbf{10}\oplus\mathbf8\oplus\mathbf8\oplus\mathbf1$
-
-The **10**: fully symmetric, $J^P=\tfrac32^+$. Equal steps of about 150 MeV per s quark.
-
-::: {.check}
-1962: one corner empty. Gell-Mann predicts sss at 1680 MeV. Brookhaven, 1964: Ω⁻ at 1672.
-:::
-:::
-
-::: {.picture-visual}
-![](figures/decuplet.svg){fig-alt="The baryon decuplet as a triangle in the I3–Y plane, each baryon a bag with three coloured quarks. Top row: Delta minus (ddd), Delta zero (udd), Delta plus (uud), Delta plus plus (uuu) at 1232 MeV. Next: Sigma star minus, zero, plus at 1385 MeV. Next: Xi star minus and zero at 1533 MeV. Bottom corner, glowing: Omega minus (sss) at 1672 MeV, predicted 1962, found 1964. On the right the mass ladder with steps of +153, +148 and +139 MeV."}
-:::
-:::::
-
-::: {.notes}
-4 minutes. The famous prediction: at the 1962 CERN conference Gell-Mann pointed out the equal spacing (Δ, Σ*, Ξ*) and predicted the missing member, its strangeness −3, charge −1 and mass. Barnes et al. found it in a bubble-chamber photograph in 1964 (K⁻p → Ω⁻K⁺K⁰). The Ω⁻ cannot decay strongly (no lighter state with S = −3), so it lives long enough to leave a track: weak decay, τ ≈ 0.8 × 10⁻¹⁰ s. Equal spacing follows from m_s − m_ud being the only source of breaking (to first order).
-:::
-
-## Baryons: the octet
-
-::::: {.picture-layout .multiplet-layout}
-::: {.picture-copy}
-The lightest baryons, $J^P=\tfrac12^+$: the proton and neutron in a family of eight.
-
-Centre: $\Sigma^0$ ($I=1$) and $\Lambda$ ($I=0$), both $uds$.
-
-::: {.check}
-No uuu, ddd, sss in the octet: why? Section 5.
-:::
-:::
-
-::: {.picture-visual}
-![](figures/octet.svg){fig-alt="The baryon octet as a hexagon in the I3–Y plane. Top: n (udd, 940 MeV) and p (uud, 938 MeV). Middle: Sigma minus (dds, 1197), Sigma plus (uus, 1189), and at the centre Sigma zero (uds, 1193) and Lambda (uds, 1116). Bottom: Xi minus (dss, 1322) and Xi zero (uss, 1315)."}
-:::
-:::::
-
-::: {.notes}
-2 minutes. The Σ⁰–Λ pair is the Σc⁺–Λc⁺ pair with c replaced by s: ud in isospin 1 or 0. The question at the bottom is the bridge: uuu with spin ½ would need two identical quarks with antiparallel spins in a symmetric state; the symmetry of the full wavefunction forbids it.
-:::
-
-## 5 · Spin × flavour {.section-title}
-
-:::: {.slide-body}
-
-The proton wavefunction and its magnetic moment
-
-::: {.subtle}
-Thomson 9.4–9.5
-:::
-
-::::
-
-## The full baryon wavefunction
-
-::::: {.picture-layout .delta-layout}
-::: {.picture-copy}
-$$\psi=\psi_\text{space}\;\psi_\text{colour}\;\psi_\text{spin}\;\psi_\text{flavour}$$
-
-Three identical fermions: $\psi$ antisymmetric under any swap.
-
-- colour singlet: **antisymmetric**
-- ground state, $L=0$: symmetric
-- so spin × flavour: **symmetric**
-
-::: {.check}
-Δ⁺⁺ = u↑u↑u↑ is symmetric in everything but colour. Without colour it could not exist.
-:::
-:::
-
-::: {.picture-visual}
-![](figures/delta-pp.svg){fig-alt="The Delta plus plus as a bag with three u quarks, red, green and blue, all with spin up: symmetric in flavour and spin."}
-:::
-:::::
-
-::: {.notes}
-3 minutes. The colour singlet ε_ijk r g b is antisymmetric under any swap: that is the only way three colours make a singlet. This was the historical puzzle of the Δ⁺⁺ (Greenberg 1964, Han–Nambu 1965, the debate on Sheet 8). The decuplet (J = 3/2) is then symmetric in spin and symmetric in flavour: 4 spin states × 10 flavour states. The octet must combine the mixed-symmetry spin and flavour states.
-:::
-
-## Spin ½ from mixed symmetry
-
-:::: {.slide-body}
-
-For three spins: $\mathbf2\otimes\mathbf2\otimes\mathbf2=\mathbf4_S\oplus\mathbf2_{MS}\oplus\mathbf2_{MA}$. Same for $u,d$ flavour.
-
-::::: {.two-col .big-rules}
-::: {.rule}
-[Symmetric in quarks 1, 2]{.rule-head}
-
-$\chi_S=\frac1{\sqrt6}\big(2\text{↑}\text{↑}\text{↓}-\text{↑}\text{↓}\text{↑}-\text{↓}\text{↑}\text{↑}\big)$
-
-$\phi_S=\frac1{\sqrt6}\big(2uud-udu-duu\big)$
-:::
-
-::: {.rule}
-[Antisymmetric in quarks 1, 2]{.rule-head}
-
-$\chi_A=\frac1{\sqrt2}\big(\text{↑}\text{↓}\text{↑}-\text{↓}\text{↑}\text{↑}\big)$
-
-$\phi_A=\frac1{\sqrt2}\big(udu-duu\big)$
-:::
-:::::
-
-::: {.eq-box}
-$$p\text{↑}\;=\frac1{\sqrt2}\big(\phi_S\,\chi_S+\phi_A\,\chi_A\big)$$
-:::
-
-::::
-
-::: {.notes}
-4 minutes. Neither combination φ_Sχ_S nor φ_Aχ_A is symmetric under all swaps, but the sum is: under 1 ↔ 2 both terms are symmetric (S·S, A·A); under 1 ↔ 3 they mix into each other and the sum stays. χ_S: first two spins in spin 1, coupled with the third to ½ (Clebsch–Gordan 1 ⊗ ½ from the earlier slide: √(2/3)|1,1⟩↓ − √(1/3)|1,0⟩↑). χ_A: first two in spin 0. Count: decuplet 4 × 10 = 40, octet 2 × 8 = 16, total 56 = the symmetric irrep of SU(6).
-:::
-
-## The proton wavefunction {.landmark}
-
-:::: {.slide-body}
-
-$$p\text{↑}=\frac1{\sqrt{18}}\Big(2u\text{↑} u\text{↑} d\text{↓}-u\text{↑} u\text{↓} d\text{↑}-u\text{↓} u\text{↑} d\text{↑}+\text{permutations}\Big)$$
-
-::: {.wide-figure style="--fig-h:520px"}
-![](figures/proton-spin.svg){fig-alt="Two proton bags with quarks u, u, d and spin arrows. Left, probability 2/3: u up, u up, d down, magnetic moment 2 mu u minus mu d. Right, probability 1/3: u up, u down, d up, magnetic moment mu d. Caption: the two u quarks in spin 1, the d quark balances it to J = 1/2."}
-:::
-
-::::
-
-::: {.notes}
-3 minutes. Expand the product: nine terms, three with coefficient 2 (u↑u↑d↓ in each of the three orderings), six with −1, norm (3 × 4 + 6)/18 = 1. Probability of finding the d spin down: 3 × 4/18 = 2/3. The two u quarks are always in spin 1 (symmetric flavour of uu requires symmetric spin): |1, 1⟩↓ with weight 2/3 and |1, 0⟩↑ with weight 1/3, the Clebsch–Gordan numbers again. Full explicit form in Thomson eq. (9.40).
-:::
-
-## The magnetic moment operator
-
-:::: {.slide-body}
-
-Each quark is a Dirac particle (Lecture 14): $\;\mu_q=\dfrac{e_q}{2m_q}$, with $e_u=+\tfrac23e$, $e_d=-\tfrac13e$.
-
-::: {.eq-box .long}
-$$\hat\mu_z=\sum_{i=1}^3\mu_{q_i}\,\sigma_z^{(i)}\qquad\Rightarrow\qquad \mu_p=\langle p\text{↑}\rvert\hat\mu_z\lvert p\text{↑}\rangle=\tfrac23(2\mu_u-\mu_d)+\tfrac13\mu_d=\tfrac13(4\mu_u-\mu_d)$$
-:::
-
-::: {.compare-table .tight}
-| | quark model | measured |
-|---|---|---|
-| $\mu_p$ | $\tfrac13(4\mu_u-\mu_d)$ | $+2.793\,\mu_N$ |
-| $\mu_n$ | $\tfrac13(4\mu_d-\mu_u)$ | $-1.913\,\mu_N$ |
-| $\mu_p/\mu_n$ | $-\tfrac32$ (for $m_u=m_d$) | $-1.460$ |
-:::
-
-::::
-
-::: {.notes}
-5 minutes, at the board. The neutron follows from the proton by u ↔ d (isospin!). With m_u = m_d: μ_u = −2μ_d, so μ_p = (4μ_u − μ_d)/3 = (−8μ_d − μ_d)/3 = −3μ_d, μ_n = (4μ_d + 2μ_d)/3 = 2μ_d: ratio −3/2, within 3% of experiment, with no free parameter. Fit μ_p = 2.79 μ_N: μ_u = (2/3)(m_p/m_q) μ_N → m_q ≈ 336 MeV, the constituent quark mass: much larger than the 2–5 MeV in the Lagrangian. The proton's "anomalous" moment (Lecture 14, κ_p = 1.79) is explained by its quark content.
-:::
-
-## Quick check {.quiz-slide}
-
-:::: {.slide-body}
-
-::: {.prompt}
-The Δ⁺⁺ with $J_z=+\tfrac32$ is $u\text{↑} u\text{↑} u\text{↑}$. What is $\mu_{\Delta^{++}}$ in units of $\mu_p$?
-:::
-
-::: {.check}
-Use $m_u=m_d$ and $\mu_p=\tfrac13(4\mu_u-\mu_d)$.
-:::
-
-::::
-
-::: {.notes}
-2 minutes, pairs. μ(Δ⁺⁺) = 3μ_u. With μ_d = −μ_u/2: μ_p = (4μ_u + μ_u/2)/3 = (3/2)μ_u. So μ(Δ⁺⁺) = 2μ_p ≈ 5.6 μ_N. Measured (radiative π⁺p scattering, large uncertainty): 3.7–7.5 μ_N (PDG range), consistent. Optional second question: μ_Λ = μ_s (the ud pair has spin 0); measured −0.613 μ_N gives m_s ≈ 510 MeV.
-:::
-
 ## Take-home messages
 
 :::: {.slide-body}
@@ -1009,11 +835,10 @@ Use $m_u=m_d$ and $\mu_p=\tfrac13(4\mu_u-\mu_d)$.
 - Rotations: SO(3), covered twice by SU(2); generators become operators, irreps become multiplets $\lvert j,m\rangle$, the matrices are $D^j$.
 - Adding systems: the tensor product splits into irreps by a change of basis; the coefficients are Clebsch–Gordan.
 - Isospin is the same algebra in flavour space: the number of light quarks fixes $I$, the projection fixes the charge.
-- SU(3) puts hadrons on the $(I_3,Y)$ plane: nonet, octet, decuplet; the Ω⁻ was predicted.
-- Spin × flavour × colour: the proton wavefunction gives $\mu_p/\mu_n=-3/2$.
+- SU(3) puts hadrons on the $(I_3,Y)$ plane: $\mathbf3\otimes\bar{\mathbf3}=\mathbf8\oplus\mathbf1$ for the mesons.
 
 ::::
 
 ::: {.notes}
-Next lecture: colour made local, QCD.
+Next lecture: the baryon multiplets (decuplet, octet, the Ω⁻), spin × flavour and the proton magnetic moment, then QCD.
 :::

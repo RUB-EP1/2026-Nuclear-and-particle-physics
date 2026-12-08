@@ -562,7 +562,7 @@ if __name__ == "__main__":
     for name, fn in (("s3-z6", triangle_hexagon), ("o3-islands", o3_islands), ("tensor-blocks", tensor_blocks),
                      ("ud-doublet", ud_doublet), ("xicc", xicc), ("sigmac", sigmac), ("pions", pions),
                      ("isospin-ladders", isospin_ladders), ("su3-triplets", su3_triplets), ("nonet", nonet),
-                     ("octet", octet), ("decuplet", decuplet), ("proton-spin", proton_spin), ("delta-pp", delta_pp),
                      ("title-hadrons", title_hadrons)):
+        # octet, decuplet, delta_pp and proton_spin are drawn here but used in Lecture 17 (its script imports them)
         (OUT / f"{name}.svg").write_text(fn())
         print("wrote", name)

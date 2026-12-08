@@ -236,8 +236,9 @@ widgets.
 ### Quarks and hadrons from symmetry
 
 Groups and their representations, rotations and SU(2), Wigner D-matrices and
-adding spins; isospin from Ξcc to Σc, Λc and the pions; SU(3) multiplets and the
-Ω⁻; the proton wavefunction and its magnetic moment.
+adding spins; isospin from Ξcc to Σc, Λc and the pions; SU(3) flavour and the
+meson nonet. Hadrons drawn as bags of coloured quarks; the spin widget from
+Lecture 1.
 
 [Open slides](slides/lectures/Lecture_16/Lecture_16.qmd){.btn-main}
 [Download PDF](slides/lectures/Lecture_16/Lecture_16.pdf){.chip download="Lecture_16.pdf"}

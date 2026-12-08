@@ -170,3 +170,10 @@
 !slides/lectures/Lecture_16/widgets/*-poster.png
 !slides/lectures/Lecture_16/figures/*.svg
 !slides/lectures/Lecture_16/scripts/*.py
+
+# Lecture 17: source, layout, figures (hadron drawings from Lecture 16) and their script.
+!slides/lectures/Lecture_17/lecture.css
+!slides/lectures/Lecture_17/layout.html
+!slides/lectures/Lecture_17/README.md
+!slides/lectures/Lecture_17/figures/*.svg
+!slides/lectures/Lecture_17/scripts/*.py
