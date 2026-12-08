@@ -190,9 +190,15 @@ sessions:
 
   - date: 2026-12-08
     id: Lecture_16
-    title: SU(3) flavour symmetry
+    title: From group theory to physical laws
     reading: Ch. 9
-    status: planned
+    status: draft  # 42 slides, about 90 minutes
+    topics:
+      - "Groups repeated: S₃ next to Z₆ (same size, different tables, orders of elements), the table defines the group, representations defined, Z₆, S₃ and U(1) examples, R(φ) = two phases in another basis"
+      - "Rotations: SO(3), reflections as a separate piece (det = −1), SU(2) covers SO(3) twice, generators and J², the math–physics dictionary, J = 1 in the |j,m⟩ and x,y,z bases, Wigner D-matrices, spin widget from Lecture 1, 2 ⊗ 2 = 3 ⊕ 1 as a change of basis, one diagonal operator, states and operators"
+      - "Isospin: u, d as |½,±½⟩, Ξcc⁺⁺ and its partner, qqc: Σc triplet and Λc singlet, Clebsch–Gordan, counting dimensions, antiquarks (−d̄, ū) and the pions, Q = I₃ + Y/2"
+      - "SU(3): weights in (I₃, Y), ladders I±, U±, V±, the pseudoscalar nonet, the decuplet and the Ω⁻, the octet"
+      - "Spin × flavour: colour antisymmetry and Δ⁺⁺, mixed-symmetry spin and flavour states, the proton wavefunction, magnetic moments μ_p/μ_n = −3/2, quick check μ(Δ⁺⁺)"
 
   - date: 2026-12-11
     id: Lecture_17

@@ -1,0 +1,1019 @@
+---
+pagetitle: "KT1 · Lecture 16 · From group theory to physical laws"
+format:
+  revealjs:
+    theme: simple
+    controls: false
+    slide-number: true
+    chalkboard: false
+    preview-links: auto
+    css: [../../styles.css, ../../lecture-styles.css, lecture.css]
+    width: 1920
+    height: 1080
+    margin: 0.05
+    min-scale: 0.2
+    max-scale: 2.0
+    auto-stretch: false
+    html-math-method: mathml
+    include-in-header:
+      - file: layout.html
+      - file: ../../scripts/frames.html
+      - file: ../../scripts/widget.html
+---
+
+## Lecture 16 {.title-card}
+
+:::: {.slide-body}
+
+::: {.subtitle}
+From group theory to physical laws
+:::
+
+Mikhail Mikhasenko · KT1 · Winter semester 2026/27 · Thomson, Chapter 9
+
+::: {.title-figure}
+![](figures/title-hadrons.svg){fig-alt="Four hadrons drawn as soft bags with three or two coloured quark balls inside, joined by curly gluon lines: the proton (u u d), the positive pion (u and anti-d), the doubly charmed baryon Xi cc plus plus (c c u) and the Omega minus (s s s)."}
+:::
+
+::::
+
+::: {.notes}
+About 90 minutes. (1) Groups repeated: S₃ and Z₆, the table defines the group, representations, U(1), 0–15. (2) Rotations and angular momentum: SO(3), reflections, SU(2), generators as operators, J = 1 in two bases, Wigner D, the spin widget from Lecture 1, adding two spins, 15–45. (3) Isospin: u and d as spin up and down, Ξcc, Σc and Λc, Clebsch–Gordan, antiquarks and pions, isospin counts light quarks, 45–65. (4) SU(3): weights, the meson nonet, the decuplet and the Ω⁻, the octet, 65–78. (5) Spin × flavour: the proton wavefunction and the magnetic moments, 78–90. Drawing convention for the whole lecture: a hadron is a bag; quarks red, green, blue; antiquarks in the anticolours cyan, magenta, yellow with a bar over the letter; grey balls when a meson is a superposition (π⁰, η). Every hadron is a colour singlet: the colours in a bag are a reminder, not a fixed assignment.
+:::
+
+## 1 · Groups, repeated {.section-title}
+
+:::: {.slide-body}
+
+A group is its multiplication table
+
+::: {.subtle}
+Permutations and rotations of a hexagon · representations · Thomson 9.1–9.2
+:::
+
+::::
+
+## What is a group?
+
+:::: {.slide-body}
+
+::::: {.picture-layout .s3-layout}
+::: {.picture-copy}
+A **state**: three objects in three places.
+
+An **action** changes the state. Two actions in a row are again **one of the six**. Every action can be **undone**.
+
+::: {.statement-box}
+A group: the actions and how they combine
+:::
+
+**closure · identity · inverse · associativity**
+:::
+
+::: {.picture-visual}
+![](figures/s3.svg){fig-alt="Top: a blue square, a yellow circle and a green triangle in places 1, 2, 3. Middle: the six actions, e, (12), (23), (13), (123), (132), each shown with the arrangement it produces. Bottom: swapping places 2 and 3, then places 1 and 2, gives the same arrangement as the cyclic shift (123) in one step."}
+:::
+:::::
+
+::::
+
+::: {.notes}
+2 minutes, recap of Lecture 15. Ask the room for the four rules before showing them. The objects do not matter, only the actions; the same group reorders three identical quarks (section 5).
+:::
+
+## Another group with six elements
+
+:::: {.slide-body}
+
+::: {.wide-figure style="--fig-h:640px"}
+![](figures/s3-z6.svg){fig-alt="Left: an equilateral triangle with corners 1, 2, 3, a curved arrow for a rotation by 120 degrees and three dashed mirror axes; caption S3, rotate by 120 degrees or flip, orders of the elements 1, 2, 2, 2, 3, 3. Right: a hexagon with six flags all pointing the same way round, so that it has no mirror symmetry, and a curved arrow for a rotation by 60 degrees; caption Z6, rotate by 60 degrees, no flips, orders of the elements 1, 6, 3, 2, 3, 6."}
+:::
+
+::: {.check}
+S₃ = the symmetries of a triangle. Z₆ = the rotations of a pinwheel: $r^0,r^1,\dots,r^5$ with $r^6=e$.
+:::
+
+::::
+
+::: {.notes}
+2 minutes. The three corners of the triangle are the three places of the previous slide: a rotation by 120° is the cyclic shift (123), a flip about the axis through corner 3 is the swap (12). So S₃ is the symmetry group of the triangle. The pinwheel has flags that all point clockwise, so a flip maps it onto a different object: only the six rotations by multiples of 60° remain. Both groups have six elements. Are they the same group? Next slide.
+:::
+
+## Same size, different groups
+
+:::: {.slide-body}
+
+::::: {.two-col .big-rules}
+::: {.rule}
+[S₃: permutations]{.rule-head}
+
+::: {.compare-table .tight .group-table}
+| $g\cdot h$ | $e$ | $a$ | $b$ | $c$ | $r$ | $r^2$ |
+|---|---|---|---|---|---|---|
+| $e$ | $e$ | $a$ | $b$ | $c$ | $r$ | $r^2$ |
+| $a$ | $a$ | $e$ | $r$ | $r^2$ | $b$ | $c$ |
+| $b$ | $b$ | $r^2$ | $e$ | $r$ | $c$ | $a$ |
+| $c$ | $c$ | $r$ | $r^2$ | $e$ | $a$ | $b$ |
+| $r$ | $r$ | $c$ | $a$ | $b$ | $r^2$ | $e$ |
+| $r^2$ | $r^2$ | $b$ | $c$ | $a$ | $e$ | $r$ |
+:::
+
+$a,b,c$: the three swaps; $r$: the shift. **Not symmetric**: $ab\neq ba$.
+:::
+
+::: {.rule}
+[Z₆: rotations by 60°]{.rule-head}
+
+::: {.compare-table .tight .group-table}
+| $g\cdot h$ | $e$ | $r$ | $r^2$ | $r^3$ | $r^4$ | $r^5$ |
+|---|---|---|---|---|---|---|
+| $e$ | $e$ | $r$ | $r^2$ | $r^3$ | $r^4$ | $r^5$ |
+| $r$ | $r$ | $r^2$ | $r^3$ | $r^4$ | $r^5$ | $e$ |
+| $r^2$ | $r^2$ | $r^3$ | $r^4$ | $r^5$ | $e$ | $r$ |
+| $r^3$ | $r^3$ | $r^4$ | $r^5$ | $e$ | $r$ | $r^2$ |
+| $r^4$ | $r^4$ | $r^5$ | $e$ | $r$ | $r^2$ | $r^3$ |
+| $r^5$ | $r^5$ | $e$ | $r$ | $r^2$ | $r^3$ | $r^4$ |
+:::
+
+$r^m r^n=r^{m+n\ \mathrm{mod}\ 6}$. **Symmetric**: Abelian.
+:::
+:::::
+
+::::
+
+::: {.notes}
+3 minutes. Notation: a = (12), b = (23), c = (13), r = (123), r² = (132); the S₃ table is the one of Lecture 15 with new names. Z₆ is just addition modulo 6, every row is the previous one shifted. Fingerprint without the table: the order of an element is the smallest n with gⁿ = e. Z₆ has an element of order 6 (r itself); S₃ has none, its largest order is 3. No relabelling can make two tables with different orders agree, so these are two different groups of the same size.
+:::
+
+## What defines a group {.landmark}
+
+:::: {.slide-body}
+
+::::: {.two-col .big-rules}
+::: {.rule}
+[Fixed by the group]{.rule-head}
+
+the multiplication table
+
+the number of elements
+
+the order of each element: $g^n=e$
+
+Abelian or not
+:::
+
+::: {.rule}
+[Not part of the group]{.rule-head}
+
+the names of the elements
+
+what they act on: places, a triangle, quarks
+
+the matrices we use to compute
+:::
+:::::
+
+::: {.statement-box}
+Two groups with the same table (after renaming) are the same group
+:::
+
+::: {.check}
+Rotations by 0°, 120°, 240° sit inside both: S₃ ⊃ Z₃ ⊂ Z₆.
+:::
+
+::::
+
+::: {.notes}
+2 minutes. "Isomorphic" is the word for same table after renaming. The rotations of the triangle (e, r, r²) and the even powers of the pinwheel rotation (e, r², r⁴) are both Z₃: a subgroup is a subset closed under the product. The last line of the left column leads to the next slide: matrices are a tool to compute in the group, not the group.
+:::
+
+## Representations
+
+:::: {.slide-body}
+
+A **representation** of a group $G$ on a vector space $V$ of dimension $n$: a matrix $D(g)$ for every $g\in G$ with
+
+::: {.eq-box}
+$$D(g)\,D(h)=D(g\cdot h),\qquad D(e)=\mathbb 1$$
+:::
+
+::::: {.two-col .big-rules}
+::: {.rule}
+[Words]{.rule-head}
+
+**dimension** $n$: the number of states in $V$
+
+**equivalent**: $D'(g)=S\,D(g)\,S^{-1}$, a change of basis
+
+**unitary**: $D^\dagger D=\mathbb 1$, probabilities kept
+:::
+
+::: {.rule}
+[Reducible or not]{.rule-head}
+
+**reducible**: a basis exists in which all $D(g)$ are block-diagonal
+
+**irreducible** (irrep): no such basis; the building block
+:::
+:::::
+
+::::
+
+::: {.notes}
+3 minutes. Then D(g⁻¹) = D(g)⁻¹ follows. A representation need not be faithful: the trivial one maps everything to 1. Equivalent representations are the same physics in different coordinates; the J = 1 example below shows one representation in two bases. Every representation of a finite or compact group can be chosen unitary and splits into irreducible blocks; the irreps are the multiplets.
+:::
+
+## Examples: one group, many matrices
+
+:::: {.slide-body}
+
+::: {.compare-table .tight}
+| group | dimension | $D$ | |
+|---|---|---|---|
+| Z₆ | 1 | $D_k(r^n)=e^{2\pi i\,kn/6}$, $\;k=0,\dots,5$ | six irreps, all $1\times1$ (Abelian) |
+| S₃ | 1 | all $\to1$; or swaps $\to-1$ | trivial; sign |
+| S₃ | 2 | symmetries of the triangle in the plane | the only 2-dim irrep |
+| U(1) | 1 | $D(\varphi)=e^{i\varphi}$ | a phase |
+| U(1) | 2 | $R(\varphi)=\begin{pmatrix}\cos\varphi&-\sin\varphi\\ \sin\varphi&\cos\varphi\end{pmatrix}$ | rotation of a plane |
+:::
+
+::: {.statement-box}
+$R(\varphi)=S\begin{pmatrix}e^{i\varphi}&0\\0&e^{-i\varphi}\end{pmatrix}S^{-1}$: reducible, $\;2=1\oplus1$
+:::
+
+::::
+
+::: {.notes}
+3 minutes. The columns of S are (1, −i)/√2 and (1, i)/√2: the eigenvectors of R, circular polarisations. Check at the board: R(φ)(1, −i)ᵀ = e^{iφ}(1, −i)ᵀ. So the 2 × 2 rotation is two phases in a clever basis. The same step comes back with J = 1: the Cartesian basis x, y, z versus the m basis. Abelian groups have only 1 × 1 irreps; non-Abelian groups need larger ones, and that is where multiplets with several members come from.
+:::
+
+## 2 · Rotations and angular momentum {.section-title}
+
+:::: {.slide-body}
+
+To understand angular momentum, understand the rotation group
+
+::: {.subtle}
+SO(3), SU(2), generators, Wigner D-matrices, adding spins
+:::
+
+::::
+
+## Rotations in three dimensions form a group
+
+:::: {.slide-body}
+
+$$R^{\mathsf T}R=\mathbb 1,\qquad \det R=+1:\qquad \text{SO(3)}$$
+
+Two rotations in a row are a rotation; the order matters: **non-Abelian**, three parameters.
+
+::::: {.two-col .big-rules}
+::: {.rule}
+[Symmetry]{.rule-head}
+
+$H$ does not change under rotations: $\;[H,U(R)]=0$
+:::
+
+::: {.rule}
+[Physics]{.rule-head}
+
+angular momentum is conserved; states come in multiplets $|j,m\rangle$ of $2j+1$ equal energies
+:::
+:::::
+
+::: {.take-home}
+Angular momentum is what the rotation group looks like in quantum mechanics.
+:::
+
+::::
+
+::: {.notes}
+2 minutes. Noether from Lecture 15: invariance under rotations gives conservation of angular momentum. In quantum mechanics a rotation acts on states by a unitary operator U(R), and the representations of the rotation group are exactly the allowed sets of angular-momentum states. That is why j comes in 0, ½, 1, ... and m in steps of one: it is a property of the group, not of a particular Hamiltonian.
+:::
+
+## Rotations and reflections
+
+:::: {.slide-body}
+
+::: {.wide-figure style="--fig-h:620px"}
+![](figures/o3-islands.svg){fig-alt="Two islands. Left, blue: det R = +1, the rotations, containing the identity 1 and a dotted continuous path to a rotation R of theta, and a right-handed triad x, y, z. Right, orange: det R = −1, containing the mirror diag(1, 1, −1) and the parity −1, with a left-handed triad. Between them a crossed-out arrow: no continuous path. Caption: O(3), all R with R transpose R = 1, two disconnected pieces."}
+:::
+
+::: {.check}
+$\mathrm{diag}(1,1,-1)$ keeps lengths but is **not** a rotation: no small steps from $\mathbb 1$ reach it. Parity is a separate symmetry.
+:::
+
+::::
+
+::: {.notes}
+2 minutes. RᵀR = 1 gives det R = ±1, and the determinant cannot jump along a continuous path. Everything built from small steps (the generators) stays in the det = +1 piece. Reflections must be studied separately: parity, conserved by the strong and electromagnetic interactions, violated by the weak one (Wu 1957, later in the course).
+:::
+
+## The connected part and SU(2)
+
+:::: {.slide-body}
+
+$$U=e^{-i\theta\,\mathbf n\cdot\boldsymbol\sigma/2},\qquad U^\dagger U=\mathbb 1,\qquad\det U=1:\qquad\text{SU(2)}$$
+
+Each $U$ rotates a vector: $\;U(\mathbf x\cdot\boldsymbol\sigma)U^\dagger=(R\,\mathbf x)\cdot\boldsymbol\sigma$
+
+::::: {.two-col .big-rules}
+::: {.rule}
+[Same near the identity]{.rule-head}
+
+Same generators, same commutators: one algebra.
+:::
+
+::: {.rule}
+[Twice as large]{.rule-head}
+
+$U$ and $-U$ give the same $R$. A turn by $2\pi$: $\;U=-\mathbb 1$.
+:::
+:::::
+
+::: {.take-home}
+Nature uses SU(2): this is why spin ½ exists.
+:::
+
+::::
+
+::: {.notes}
+3 minutes. SU(2) is the double cover of SO(3). Check at the board for θ = 2π about z: e^{−iπσ_z} = −1. The spin-½ state changes sign under a full turn (neutron interferometry, Rauch and Werner 1975, saw exactly this sign). Integer spins do not see the difference; half-integer spins do. From now on "the rotation group" means SU(2).
+:::
+
+## From the table to the algebra
+
+:::: {.slide-body}
+
+Instead of the multiplication law: three **generators** and their commutators
+
+::: {.eq-box}
+$$U(\theta,\mathbf n)=e^{-i\theta\,\mathbf n\cdot\mathbf J},\qquad [J_i,J_j]=i\,\varepsilon_{ijk}\,J_k$$
+:::
+
+::::: {.two-col .big-rules}
+::: {.rule}
+[What is gained]{.rule-head}
+
+Three matrices instead of infinitely many. The commutators fix the products near $\mathbb 1$, the exponential does the rest.
+:::
+
+::: {.rule}
+[A label for each irrep]{.rule-head}
+
+$\mathbf J^2$ commutes with all $J_i$: one number per irrep, $j(j+1)$.
+:::
+:::::
+
+::::
+
+::: {.notes}
+2 minutes. Recap of Lecture 15 with one new item, the Casimir operator J². In an irreducible representation it is a multiple of the identity (Schur), so j labels the irrep and 2j + 1 is its dimension. Units ħ = 1 throughout.
+:::
+
+## The language of physics {.landmark}
+
+:::: {.slide-body}
+
+::: {.compare-table}
+| group theory | quantum mechanics | example |
+|---|---|---|
+| element $g$ | symmetry operation $U(g)$ on states | a rotation by $\theta$ about $z$ |
+| generator | Hermitian operator, an observable | $J_z$ |
+| vector space $V$ | the space of states | spin states of one particle |
+| basis | a complete set of states | $\lvert j,m\rangle$ |
+| matrices in that basis | the representation | $\langle j,m'\rvert J_z\lvert j,m\rangle=m\,\delta_{m'm}$ |
+| irrep | multiplet | $2j+1$ states |
+:::
+
+::: {.take-home}
+The operators are fixed by the algebra; choosing the states fixes the representation.
+:::
+
+::::
+
+::: {.notes}
+3 minutes. The dictionary for the rest of the lecture. A state is expanded in a basis, |ψ⟩ = Σ c_m |j, m⟩; an operator becomes a matrix in that basis. The same operator J_z is a 2 × 2 matrix on spin-½ states and a 3 × 3 matrix on spin-1 states. Next: J = 1 in two bases.
+:::
+
+## J = 1 in the |j, m⟩ basis
+
+:::: {.slide-body}
+
+Basis $\lvert1,+1\rangle,\ \lvert1,0\rangle,\ \lvert1,-1\rangle$:
+
+$$J_z=\begin{pmatrix}1&0&0\\0&0&0\\0&0&-1\end{pmatrix}\qquad J_x=\frac1{\sqrt2}\begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix}\qquad J_y=\frac1{\sqrt2}\begin{pmatrix}0&-i&0\\i&0&-i\\0&i&0\end{pmatrix}$$
+
+A rotation about $z$ is diagonal:
+
+::: {.eq-box}
+$$R_z(\theta)=e^{-i\theta J_z}=\begin{pmatrix}e^{-i\theta}&0&0\\0&1&0\\0&0&e^{i\theta}\end{pmatrix}$$
+:::
+
+::::
+
+::: {.notes}
+3 minutes. J_x and J_y from the ladder operators: J_± |j, m⟩ = √[j(j+1) − m(m±1)] |j, m±1⟩, so for j = 1 every nonzero element of J_+ is √2; J_x = (J_+ + J_−)/2, J_y = (J_+ − J_−)/2i. Check [J_x, J_y] = iJ_z at the board for one entry. In this basis J_z is diagonal, so its exponential is trivial. Ordering m = +1, 0, −1 (top to bottom).
+:::
+
+## The same rotation in the x, y, z basis
+
+:::: {.slide-body}
+
+Change the basis (Condon–Shortley phases):
+
+$$\lvert x\rangle=\frac{\lvert1,-1\rangle-\lvert1,+1\rangle}{\sqrt2},\qquad \lvert y\rangle=i\,\frac{\lvert1,-1\rangle+\lvert1,+1\rangle}{\sqrt2},\qquad \lvert z\rangle=\lvert1,0\rangle$$
+
+::: {.eq-box}
+$$R_z(\theta)=\begin{pmatrix}\cos\theta&-\sin\theta&0\\ \sin\theta&\cos\theta&0\\0&0&1\end{pmatrix},\qquad (J_k)_{ij}=-i\,\varepsilon_{kij}$$
+:::
+
+::: {.check}
+The rotation matrix you know is the $j=1$ representation, in another basis: $D'=S\,D\,S^{-1}$.
+:::
+
+::::
+
+::: {.notes}
+3 minutes, at the board: act with R_z on |x⟩, each |1, ±1⟩ picks up e^{∓iθ}, and re-express in x, y: R_z|x⟩ = cos θ |x⟩ + sin θ |y⟩. Inverse relations: |1, +1⟩ = −(|x⟩ + i|y⟩)/√2, |1, −1⟩ = (|x⟩ − i|y⟩)/√2, the spherical basis vectors. A vector is spin 1. The same step as the U(1) example: the 2 × 2 rotation became two phases e^{∓iθ}.
+:::
+
+## Wigner D-matrices
+
+:::: {.slide-body}
+
+The rotation by Euler angles $\alpha,\beta,\gamma$ in the $j$ representation:
+
+::: {.eq-box .long}
+$$D^j_{m'm}(\alpha,\beta,\gamma)=\langle j,m'\rvert e^{-i\alpha J_z}e^{-i\beta J_y}e^{-i\gamma J_z}\lvert j,m\rangle=e^{-im'\alpha}\,d^j_{m'm}(\beta)\,e^{-im\gamma}$$
+:::
+
+$$d^{1/2}(\beta)=\begin{pmatrix}\cos\frac\beta2&-\sin\frac\beta2\\ \sin\frac\beta2&\cos\frac\beta2\end{pmatrix}\qquad d^{1}(\beta)=\begin{pmatrix}\frac{1+\cos\beta}2&-\frac{\sin\beta}{\sqrt2}&\frac{1-\cos\beta}2\\ \frac{\sin\beta}{\sqrt2}&\cos\beta&-\frac{\sin\beta}{\sqrt2}\\ \frac{1-\cos\beta}2&\frac{\sin\beta}{\sqrt2}&\frac{1+\cos\beta}2\end{pmatrix}$$
+
+::: {.check}
+Tables and formulas: [Wikipedia, Wigner D-matrix](https://en.wikipedia.org/wiki/Wigner_D-matrix) · PDG, Clebsch–Gordan coefficients and d-functions.
+:::
+
+::::
+
+::: {.notes}
+3 minutes. U(g) = D^j(g): the irreducible representations of the rotation group, one for each j. Only the middle rotation, about y, is not diagonal; d^j(β) is real in the standard phase convention. Check: β = 2π gives d^{1/2} = −1, d¹ = +1. The angular distributions of decays are |d^j_{m'm}(θ)|²: for example ρ⁰ → π⁺π⁻ from a polarised ρ goes as |d¹_{m0}|², cos²θ for m = 0. Next: the widget from Lecture 1 shows exactly d^j_{mj}(θ).
+:::
+
+## Spin: length and projection
+
+:::: {.slide-body}
+
+::: {.widget .spin-box data-src="widgets/spin-rotation.html" data-poster="widgets/spin-rotation-poster.png" data-alt="Interactive spin rotation from Lecture 1: choose j, rotate the state |j, j⟩ about y by θ, and see the amplitudes and probabilities of each m."}
+:::
+
+::: {.check}
+The bars are $\lvert d^j_{m\,j}(\theta)\rvert^2$: one column of the Wigner matrix.
+:::
+
+::::
+
+::: {.notes}
+4 minutes. The widget of Lecture 1, now with a name for what it shows: c_m = d^j_{mj}(θ) = ⟨j, m| e^{−iθJ_y} |j, j⟩. Start with j = ½ at 90°: 50/50. Switch to j = 1 at 90°: 1/4, 1/2, 1/4, which are (1 ± cos θ)²/4 and sin²θ/2 from the d¹ matrix on the previous slide. The amplitudes are the third column of d¹ read from the top: (1+cos θ)/2, sin θ/√2, (1−cos θ)/2.
+:::
+
+## Adding two spins: change the basis
+
+:::: {.slide-body}
+
+::: {.wide-figure style="--fig-h:560px"}
+![](figures/tensor-blocks.svg){fig-alt="Left: a 4 by 4 grid, all cells shaded, rows labelled up-up, up-down, down-up, down-down: the matrix of a rotation acting on two spins one half in the product basis, every entry mixes. An arrow labelled change of basis, Clebsch–Gordan. Right: the same matrix in the basis |1,1⟩, |1,0⟩, |1,−1⟩, |0,0⟩: a 3 by 3 block D¹ and a 1 by 1 block D⁰, zeros elsewhere. Caption: two blocks, 2 ⊗ 2 = 3 ⊕ 1."}
+:::
+
+$$D^{1/2}\otimes D^{1/2}=S\begin{pmatrix}D^1&0\\0&D^0\end{pmatrix}S^{-1}$$
+
+::::
+
+::: {.notes}
+3 minutes. Two particles: the state space is the tensor product, 2 × 2 = 4 states |m₁⟩|m₂⟩, and a rotation acts on both, D ⊗ D. This representation is reducible. The matrix S that makes it block-diagonal is the table of Clebsch–Gordan coefficients. The blocks are the irreps j = 1 and j = 0: states of definite total spin. Same story for any j₁ ⊗ j₂ = |j₁ − j₂| ⊕ ... ⊕ (j₁ + j₂).
+:::
+
+## One operator is diagonal
+
+:::: {.slide-body}
+
+$J_x$, $J_y$, $J_z$ do not commute: only **one** of them can be diagonal. We pick $J_z$.
+
+::::: {.two-col .big-rules}
+::: {.rule}
+[In every representation]{.rule-head}
+
+basis states = eigenstates of $\mathbf J^2$ and $J_z$
+
+$\lvert j,m\rangle$: $j$ names the irrep, $m$ the state in it
+:::
+
+::: {.rule}
+[How many labels?]{.rule-head}
+
+SU(2): one diagonal generator, $m$
+
+SU(3): two, $I_3$ and $Y$: the hadrons sit on a **plane**
+:::
+:::::
+
+::::
+
+::: {.notes}
+2 minutes. The number of generators that commute with each other is the rank of the group: 1 for SU(2), 2 for SU(3). This is why SU(2) multiplets are drawn on a line (m or I₃) and SU(3) multiplets on a plane (I₃, Y): the hexagons and triangles of section 4.
+:::
+
+## States and operators
+
+:::: {.slide-body}
+
+::: {.compare-table}
+| a particle is a **state** | a measured quantity is an **operator** | value: an eigenvalue |
+|---|---|---|
+| $\lvert j,m\rangle$ | $J_z$, $\;\mathbf J^2$ | $m$, $\;j(j+1)$ |
+| $\lvert I,I_3\rangle$ | $I_3$, $\;\mathbf I^2$ | isospin projection, isospin |
+| a hadron | $Q$, $\;\hat\mu_z$ | charge, magnetic moment |
+:::
+
+::: {.take-home}
+Physical particles are the basis states of the irreps: eigenstates of the diagonal operators.
+:::
+
+::::
+
+::: {.notes}
+2 minutes. The plan for the rest: replace spin up and down by u and d (isospin), add s (SU(3)), and at the end compute an expectation value of the magnetic-moment operator in the proton state.
+:::
+
+## 3 · Isospin {.section-title}
+
+:::: {.slide-body}
+
+SU(2) in flavour space
+
+::: {.subtle}
+u and d as spin up and down · Thomson 9.1–9.3
+:::
+
+::::
+
+## Isospin: rotations in flavour space
+
+:::: {.slide-body}
+
+The strong interaction does not see flavour, and $m_u\approx m_d$ (a few MeV, against hadron masses of 1 GeV):
+
+::: {.eq-box}
+$$\begin{pmatrix}u\\d\end{pmatrix}\to U\begin{pmatrix}u\\d\end{pmatrix},\qquad U\in\text{SU(2)}$$
+:::
+
+leaves $H_\text{strong}$ unchanged. Not a rotation in space: a rotation **in flavour**.
+
+::: {.check}
+Heisenberg 1932: $m_n-m_p=1.29$ MeV out of 939. Broken only by electromagnetism and $m_d-m_u$.
+:::
+
+::::
+
+::: {.notes}
+2 minutes. Heisenberg treated p and n as two states of one nucleon; today the doublet is (u, d). The light-quark masses: m_u ≈ 2.2 MeV, m_d ≈ 4.7 MeV (current masses, MS-bar at 2 GeV). The symmetry is global (same U everywhere), so no new gauge field, only multiplets (Lecture 15, last table).
+:::
+
+## Flavour as a spin
+
+::::: {.picture-layout .ud-layout}
+::: {.picture-copy}
+$$u=\lvert\tfrac12,+\tfrac12\rangle,\qquad d=\lvert\tfrac12,-\tfrac12\rangle$$
+
+Generators $I_i=\sigma_i/2$, ladders $I_\pm=I_1\pm iI_2$:
+
+$$I_+\,d=u,\qquad I_-\,u=d,\qquad I_+\,u=0$$
+
+::: {.check}
+Same algebra as spin, new space. Everything about adding spins carries over.
+:::
+:::
+
+::: {.picture-visual}
+![](figures/ud-doublet.svg){fig-alt="A red u quark at I3 = +1/2 and a red d quark at I3 = −1/2 on a horizontal I3 axis; the raising operator I+ arrow from d to u above, the lowering operator I− from u to d below; labels |1/2, −1/2⟩ and |1/2, +1/2⟩."}
+:::
+:::::
+
+::: {.notes}
+2 minutes. The isospin operators act only on the flavour label, not on spin, space or colour. The colour of the drawn quark stays red: flavour rotations and colour rotations are independent.
+:::
+
+## One light quark: Ξcc
+
+:::: {.slide-body}
+
+::: {.wide-figure style="--fig-h:600px"}
+![](figures/xicc.svg){fig-alt="Two baryon bags on an I3 axis. Right, at +1/2, glowing: Xi cc plus plus, quarks c, c, u, 3621.6 MeV, LHCb 2017. Left, at −1/2, dashed outline: Xi cc plus, quarks c, c, d, same mass expected, not yet seen. Between them I+ turns d into u and I− turns u into d: rotate the light quark."}
+:::
+
+::: {.check}
+The c quarks do not feel isospin. Rotate the light quark: $\;\Xi_{cc}^{++}\to\cos\tfrac\theta2\,ccu+\sin\tfrac\theta2\,ccd$. The basis states are the particles.
+:::
+
+::::
+
+::: {.notes}
+3 minutes. LHCb observed the Ξcc⁺⁺ in 2017 in Λc⁺K⁻π⁺π⁺, at 3621.6 MeV. Isospin says the ccd partner has the same mass up to a few MeV; searches for the Ξcc⁺ have so far not found a significant signal (it lives shorter). A rotated state is a fine state of the strong interaction but has no definite charge; electromagnetism picks the eigenstates of I₃ and Q, and those are the particles we see.
+:::
+
+## Two light quarks: qqc
+
+:::: {.slide-body}
+
+::::: {.picture-layout .sigma-layout}
+::: {.picture-copy}
+$2\otimes2$: four states $uu$, $ud$, $du$, $dd$. Start at the top, step down with $I_-=I_-^{(1)}+I_-^{(2)}$:
+
+$$\lvert1,1\rangle=uu,\quad \lvert1,-1\rangle=dd$$
+
+$$\lvert1,0\rangle=\tfrac{ud+du}{\sqrt2}$$
+
+The orthogonal state:
+
+$$\lvert0,0\rangle=\tfrac{ud-du}{\sqrt2}$$
+
+::: {.check}
+Triplet within 1 MeV; the singlet 170 MeV lower: different irreps, different masses.
+:::
+:::
+
+::: {.picture-visual}
+![](figures/sigmac.svg){fig-alt="Mass in MeV against I3. Three Sigma c baryons, uuc, udc, ddc, at I3 = +1, 0, −1 all at about 2454 MeV, labelled I = 1 triplet: uu, (ud + du)/√2, dd. Below, at 2286 MeV and I3 = 0, the Lambda c plus, labelled I = 0 singlet: (ud − du)/√2."}
+:::
+:::::
+
+::::
+
+::: {.notes}
+4 minutes, at the board: I_−uu = du + ud, normalise by √2. The state orthogonal to it with the same I₃ = 0 is (ud − du)/√2; I_+ and I_− both give zero on it, so it is a singlet. Σc(2455): 2453.97, 2452.65, 2453.75 MeV for ++, +, 0. Λc⁺: 2286.46 MeV. The mass difference is not isospin: in the Λc the ud pair is in isospin 0 and spin 0 (both antisymmetric), in the Σc it is isospin 1 and spin 1 (both symmetric); the spin-spin interaction makes the spin-0 diquark lighter. Isospin explains why the triplet is degenerate and why it is separate from the singlet.
+:::
+
+## Clebsch–Gordan coefficients
+
+:::: {.slide-body}
+
+$$\lvert J,M\rangle=\sum_{m_1+m_2=M}\langle j_1m_1;j_2m_2\vert JM\rangle\;\lvert j_1,m_1\rangle\lvert j_2,m_2\rangle$$
+
+::::: {.two-col .big-rules}
+::: {.rule}
+[½ ⊗ ½]{.rule-head}
+
+$\lvert1,0\rangle=\sqrt{\tfrac12}\,\text{↑}\text{↓}+\sqrt{\tfrac12}\,\text{↓}\text{↑}$
+
+$\lvert0,0\rangle=\sqrt{\tfrac12}\,\text{↑}\text{↓}-\sqrt{\tfrac12}\,\text{↓}\text{↑}$
+:::
+
+::: {.rule}
+[1 ⊗ ½]{.rule-head}
+
+$\lvert\tfrac32,\tfrac12\rangle=\sqrt{\tfrac13}\,\lvert1,1\rangle\text{↓}+\sqrt{\tfrac23}\,\lvert1,0\rangle\text{↑}$
+
+$\lvert\tfrac12,\tfrac12\rangle=\sqrt{\tfrac23}\,\lvert1,1\rangle\text{↓}-\sqrt{\tfrac13}\,\lvert1,0\rangle\text{↑}$
+:::
+:::::
+
+::: {.check}
+Projections: $\lvert\langle\ldots\rangle\rvert^2$ = probability of each combination. Table: PDG, "Clebsch–Gordan coefficients".
+:::
+
+::::
+
+::: {.notes}
+3 minutes. The coefficients are the entries of S on the block slide. Use them for decays: Δ⁺ (|3/2, 1/2⟩) → Nπ. With N ⊗ π written as 1 ⊗ ½: |3/2, 1/2⟩ = √(1/3) π⁺n + √(2/3) π⁰p, so Γ(Δ⁺ → pπ⁰) : Γ(Δ⁺ → nπ⁺) = 2 : 1 (Sheet 9). Sign conventions (Condon–Shortley) as in the PDG table.
+:::
+
+## Counting dimensions
+
+:::: {.slide-body}
+
+Irreps by their size, in bold:
+
+::: {.eq-big}
+$$\mathbf2\otimes\mathbf2=\mathbf3\oplus\mathbf1\qquad\mathbf2\otimes\mathbf2\otimes\mathbf2=\mathbf4\oplus\mathbf2\oplus\mathbf2$$
+:::
+
+::: {.compare-table .tight}
+| light quarks | states | isospin | examples |
+|---|---|---|---|
+| 1 | 2 | ½ | $\Xi_{cc}$, $D$ mesons |
+| 2 | 4 = 3 + 1 | 1, 0 | $\Sigma_c$ and $\Lambda_c$; $\pi$ and $\eta$ |
+| 3 | 8 = 4 + 2 + 2 | 3/2, ½, ½ | $\Delta$; $N=(p,n)$ |
+:::
+
+::::
+
+::: {.notes}
+2 minutes. Check that the dimensions add up: 2 × 2 = 4 = 3 + 1, 2 × 2 × 2 = 8 = 4 + 2 + 2. Three light quarks: (3 ⊕ 1) ⊗ 2 = (4 ⊕ 2) ⊕ 2. Two doublets of mixed symmetry: they matter for the proton wavefunction in section 5.
+:::
+
+## Antiquarks and the pions
+
+:::: {.slide-body}
+
+::::: {.picture-layout .pion-layout}
+::: {.picture-copy}
+$\bar q$ transforms with $U^*$. For SU(2) this is equivalent to $U$ again:
+
+::: {.eq-box}
+$$\begin{pmatrix}-\bar d\\ \bar u\end{pmatrix}\ \text{transforms like}\ \begin{pmatrix}u\\ d\end{pmatrix}$$
+:::
+
+Then $\mathbf2\otimes\bar{\mathbf2}=\mathbf3\oplus\mathbf1$ with the same coefficients.
+:::
+
+::: {.picture-visual}
+![](figures/pions.svg){fig-alt="The pion triplet on an I3 axis: pi minus = d anti-u at −1, pi zero = (u anti-u minus d anti-d)/√2 at 0, pi plus = minus u anti-d at +1, each drawn as a bag with a quark and an antiquark (anticolour, bar over the letter). Below the I = 0 state (u anti-u + d anti-d)/√2, which mixes with s anti-s in the eta and eta prime."}
+:::
+:::::
+
+::::
+
+::: {.notes}
+3 minutes. Why the minus sign: with ε = iσ₂, εU*ε⁻¹ = U for every SU(2) matrix, so ε applied to (ū, d̄) gives a doublet that transforms like (u, d): (d̄, −ū), equal to (−d̄, ū) up to an overall sign. With |½, +½⟩ = −d̄ and |½, −½⟩ = ū the ½ ⊗ ½ table gives |1, 1⟩ = −ud̄, |1, 0⟩ = (uū − dd̄)/√2, |1, −1⟩ = dū, |0, 0⟩ = (uū + dd̄)/√2 (Thomson 9.3). Without the sign the π⁰ and the singlet would swap: the sign is physics, not decoration. Overall phases of single particles (−ud̄) are conventions.
+:::
+
+## Isospin counts light quarks
+
+:::: {.slide-body}
+
+::::: {.picture-layout .ladder-layout}
+::: {.picture-copy}
+Only u, d carry isospin: the number of light quarks fixes the possible $I$.
+
+The projection gives the charge:
+
+::: {.eq-box}
+$$Q=I_3+\frac Y2$$
+:::
+
+$Y=B+S+C+\tilde B+T$: hypercharge, same for the whole multiplet.
+:::
+
+::: {.picture-visual}
+![](figures/isospin-ladders.svg){fig-alt="Hadrons sorted by the number of light quarks, each drawn as a bag with quarks, placed at its I3. 0: J/psi (c anti-c), I = 0. 1: Xi cc plus at −1/2 and Xi cc plus plus at +1/2, I = 1/2. 2: pi minus, pi zero, pi plus at −1, 0, +1, I = 1 (and 0). 3: Delta minus, zero, plus, plus plus at −3/2 to +3/2, I = 3/2 (and 1/2 for the nucleon)."}
+:::
+:::::
+
+::::
+
+::: {.notes}
+3 minutes. Gell-Mann–Nishijima. Checks with the room: p: I₃ = ½, Y = B = 1, Q = 1. Σc⁺⁺: I₃ = 1, Y = B + C = 2, Q = 2. Ξcc⁺⁺: I₃ = ½, Y = 1 + 2 = 3, Q = ½ + 3/2 = 2. π⁺: I₃ = 1, Y = 0. Antiquarks count with their quantum numbers: S = −1 for s, so s̄ has S = +1. The rows of the figure are the isospin ladders of Sheet 9.
+:::
+
+## 4 · SU(3) flavour {.section-title}
+
+:::: {.slide-body}
+
+Add the strange quark
+
+::: {.subtle}
+weights, the meson nonet, the decuplet and the Ω⁻ · Thomson 9.6–9.7
+:::
+
+::::
+
+## Three light flavours
+
+:::: {.slide-body}
+
+::::: {.picture-layout .su3-layout}
+::: {.picture-copy}
+$(u,d,s)\to U(u,d,s)$, $\;U\in$ SU(3): **8** generators $\lambda_a/2$.
+
+Two are diagonal: $I_3$ and $Y$. Every state is a point in the $(I_3,Y)$ plane.
+
+Six ladders: $I_\pm$, $U_\pm$, $V_\pm$.
+
+::: {.check}
+$m_s\approx95$ MeV: a rougher symmetry, about 150 MeV per s quark.
+:::
+:::
+
+::: {.picture-visual}
+![](figures/su3-triplets.svg){fig-alt="Left: the quark triplet in the I3–Y plane, a triangle with u at (1/2, 1/3), d at (−1/2, 1/3) and s at (0, −2/3); the ladder operators I± between d and u, U± between d and s, V± between u and s. Right: the antiquark triplet, the inverted triangle with anti-u at (−1/2, −1/3), anti-d at (1/2, −1/3), anti-s at (0, 2/3)."}
+:::
+:::::
+
+::::
+
+::: {.notes}
+3 minutes. SU(N) has N² − 1 generators. The Gell-Mann matrices are the 3 × 3 analogue of the Pauli matrices; λ₁, λ₂, λ₃ act on (u, d) and contain isospin; λ₈ is diagonal, Y = λ₈/√3. U-spin acts on (d, s), V-spin on (u, s): each is an SU(2) inside SU(3). For SU(3), 3̄ is not equivalent to 3: the antiquark triangle points the other way.
+:::
+
+## Mesons: 3 ⊗ 3̄ = 8 ⊕ 1
+
+::::: {.picture-layout .multiplet-layout}
+::: {.picture-copy}
+Nine $q\bar q$ states, all with $J^P=0^-$.
+
+The centre holds three: $\pi^0$, and two isoscalars $\eta$, $\eta'$.
+
+::: {.check}
+Kaons: one $s$ or $\bar s$, 350 MeV heavier than pions.
+:::
+:::
+
+::: {.picture-visual}
+![](figures/nonet.svg){fig-alt="The pseudoscalar meson nonet as a hexagon in the I3–Y plane, each meson a bag with a quark and an antiquark. Top row Y = +1: K0 (d anti-s, 498 MeV) and K+ (u anti-s, 494 MeV). Middle: pi minus (d anti-u, 140), pi plus (u anti-d, 140), and at the centre pi zero (135), eta (548) and eta prime (958). Bottom row Y = −1: K minus (s anti-u, 494) and anti-K0 (s anti-d, 498)."}
+:::
+:::::
+
+::: {.notes}
+3 minutes. Apply the ladder operators: starting from K⁺ = us̄, I_− gives K⁰ = ds̄, etc. At the centre: π⁰ = (uū − dd̄)/√2 (I = 1), η₈ = (uū + dd̄ − 2ss̄)/√6 (octet), η₁ = (uū + dd̄ + ss̄)/√3 (singlet). Physical η, η′ are mixtures of η₈ and η₁. The η′ is heavy for a deeper reason (the axial anomaly), beyond this course. The kaons are the shortest way to see SU(3) breaking: m_K − m_π ≈ 355 MeV.
+:::
+
+## Baryons: the decuplet
+
+::::: {.picture-layout .multiplet-layout}
+::: {.picture-copy}
+$\mathbf3\otimes\mathbf3\otimes\mathbf3=\mathbf{10}\oplus\mathbf8\oplus\mathbf8\oplus\mathbf1$
+
+The **10**: fully symmetric, $J^P=\tfrac32^+$. Equal steps of about 150 MeV per s quark.
+
+::: {.check}
+1962: one corner empty. Gell-Mann predicts sss at 1680 MeV. Brookhaven, 1964: Ω⁻ at 1672.
+:::
+:::
+
+::: {.picture-visual}
+![](figures/decuplet.svg){fig-alt="The baryon decuplet as a triangle in the I3–Y plane, each baryon a bag with three coloured quarks. Top row: Delta minus (ddd), Delta zero (udd), Delta plus (uud), Delta plus plus (uuu) at 1232 MeV. Next: Sigma star minus, zero, plus at 1385 MeV. Next: Xi star minus and zero at 1533 MeV. Bottom corner, glowing: Omega minus (sss) at 1672 MeV, predicted 1962, found 1964. On the right the mass ladder with steps of +153, +148 and +139 MeV."}
+:::
+:::::
+
+::: {.notes}
+4 minutes. The famous prediction: at the 1962 CERN conference Gell-Mann pointed out the equal spacing (Δ, Σ*, Ξ*) and predicted the missing member, its strangeness −3, charge −1 and mass. Barnes et al. found it in a bubble-chamber photograph in 1964 (K⁻p → Ω⁻K⁺K⁰). The Ω⁻ cannot decay strongly (no lighter state with S = −3), so it lives long enough to leave a track: weak decay, τ ≈ 0.8 × 10⁻¹⁰ s. Equal spacing follows from m_s − m_ud being the only source of breaking (to first order).
+:::
+
+## Baryons: the octet
+
+::::: {.picture-layout .multiplet-layout}
+::: {.picture-copy}
+The lightest baryons, $J^P=\tfrac12^+$: the proton and neutron in a family of eight.
+
+Centre: $\Sigma^0$ ($I=1$) and $\Lambda$ ($I=0$), both $uds$.
+
+::: {.check}
+No uuu, ddd, sss in the octet: why? Section 5.
+:::
+:::
+
+::: {.picture-visual}
+![](figures/octet.svg){fig-alt="The baryon octet as a hexagon in the I3–Y plane. Top: n (udd, 940 MeV) and p (uud, 938 MeV). Middle: Sigma minus (dds, 1197), Sigma plus (uus, 1189), and at the centre Sigma zero (uds, 1193) and Lambda (uds, 1116). Bottom: Xi minus (dss, 1322) and Xi zero (uss, 1315)."}
+:::
+:::::
+
+::: {.notes}
+2 minutes. The Σ⁰–Λ pair is the Σc⁺–Λc⁺ pair with c replaced by s: ud in isospin 1 or 0. The question at the bottom is the bridge: uuu with spin ½ would need two identical quarks with antiparallel spins in a symmetric state; the symmetry of the full wavefunction forbids it.
+:::
+
+## 5 · Spin × flavour {.section-title}
+
+:::: {.slide-body}
+
+The proton wavefunction and its magnetic moment
+
+::: {.subtle}
+Thomson 9.4–9.5
+:::
+
+::::
+
+## The full baryon wavefunction
+
+::::: {.picture-layout .delta-layout}
+::: {.picture-copy}
+$$\psi=\psi_\text{space}\;\psi_\text{colour}\;\psi_\text{spin}\;\psi_\text{flavour}$$
+
+Three identical fermions: $\psi$ antisymmetric under any swap.
+
+- colour singlet: **antisymmetric**
+- ground state, $L=0$: symmetric
+- so spin × flavour: **symmetric**
+
+::: {.check}
+Δ⁺⁺ = u↑u↑u↑ is symmetric in everything but colour. Without colour it could not exist.
+:::
+:::
+
+::: {.picture-visual}
+![](figures/delta-pp.svg){fig-alt="The Delta plus plus as a bag with three u quarks, red, green and blue, all with spin up: symmetric in flavour and spin."}
+:::
+:::::
+
+::: {.notes}
+3 minutes. The colour singlet ε_ijk r g b is antisymmetric under any swap: that is the only way three colours make a singlet. This was the historical puzzle of the Δ⁺⁺ (Greenberg 1964, Han–Nambu 1965, the debate on Sheet 8). The decuplet (J = 3/2) is then symmetric in spin and symmetric in flavour: 4 spin states × 10 flavour states. The octet must combine the mixed-symmetry spin and flavour states.
+:::
+
+## Spin ½ from mixed symmetry
+
+:::: {.slide-body}
+
+For three spins: $\mathbf2\otimes\mathbf2\otimes\mathbf2=\mathbf4_S\oplus\mathbf2_{MS}\oplus\mathbf2_{MA}$. Same for $u,d$ flavour.
+
+::::: {.two-col .big-rules}
+::: {.rule}
+[Symmetric in quarks 1, 2]{.rule-head}
+
+$\chi_S=\frac1{\sqrt6}\big(2\text{↑}\text{↑}\text{↓}-\text{↑}\text{↓}\text{↑}-\text{↓}\text{↑}\text{↑}\big)$
+
+$\phi_S=\frac1{\sqrt6}\big(2uud-udu-duu\big)$
+:::
+
+::: {.rule}
+[Antisymmetric in quarks 1, 2]{.rule-head}
+
+$\chi_A=\frac1{\sqrt2}\big(\text{↑}\text{↓}\text{↑}-\text{↓}\text{↑}\text{↑}\big)$
+
+$\phi_A=\frac1{\sqrt2}\big(udu-duu\big)$
+:::
+:::::
+
+::: {.eq-box}
+$$p\text{↑}\;=\frac1{\sqrt2}\big(\phi_S\,\chi_S+\phi_A\,\chi_A\big)$$
+:::
+
+::::
+
+::: {.notes}
+4 minutes. Neither combination φ_Sχ_S nor φ_Aχ_A is symmetric under all swaps, but the sum is: under 1 ↔ 2 both terms are symmetric (S·S, A·A); under 1 ↔ 3 they mix into each other and the sum stays. χ_S: first two spins in spin 1, coupled with the third to ½ (Clebsch–Gordan 1 ⊗ ½ from the earlier slide: √(2/3)|1,1⟩↓ − √(1/3)|1,0⟩↑). χ_A: first two in spin 0. Count: decuplet 4 × 10 = 40, octet 2 × 8 = 16, total 56 = the symmetric irrep of SU(6).
+:::
+
+## The proton wavefunction {.landmark}
+
+:::: {.slide-body}
+
+$$p\text{↑}=\frac1{\sqrt{18}}\Big(2u\text{↑} u\text{↑} d\text{↓}-u\text{↑} u\text{↓} d\text{↑}-u\text{↓} u\text{↑} d\text{↑}+\text{permutations}\Big)$$
+
+::: {.wide-figure style="--fig-h:520px"}
+![](figures/proton-spin.svg){fig-alt="Two proton bags with quarks u, u, d and spin arrows. Left, probability 2/3: u up, u up, d down, magnetic moment 2 mu u minus mu d. Right, probability 1/3: u up, u down, d up, magnetic moment mu d. Caption: the two u quarks in spin 1, the d quark balances it to J = 1/2."}
+:::
+
+::::
+
+::: {.notes}
+3 minutes. Expand the product: nine terms, three with coefficient 2 (u↑u↑d↓ in each of the three orderings), six with −1, norm (3 × 4 + 6)/18 = 1. Probability of finding the d spin down: 3 × 4/18 = 2/3. The two u quarks are always in spin 1 (symmetric flavour of uu requires symmetric spin): |1, 1⟩↓ with weight 2/3 and |1, 0⟩↑ with weight 1/3, the Clebsch–Gordan numbers again. Full explicit form in Thomson eq. (9.40).
+:::
+
+## The magnetic moment operator
+
+:::: {.slide-body}
+
+Each quark is a Dirac particle (Lecture 14): $\;\mu_q=\dfrac{e_q}{2m_q}$, with $e_u=+\tfrac23e$, $e_d=-\tfrac13e$.
+
+::: {.eq-box .long}
+$$\hat\mu_z=\sum_{i=1}^3\mu_{q_i}\,\sigma_z^{(i)}\qquad\Rightarrow\qquad \mu_p=\langle p\text{↑}\rvert\hat\mu_z\lvert p\text{↑}\rangle=\tfrac23(2\mu_u-\mu_d)+\tfrac13\mu_d=\tfrac13(4\mu_u-\mu_d)$$
+:::
+
+::: {.compare-table .tight}
+| | quark model | measured |
+|---|---|---|
+| $\mu_p$ | $\tfrac13(4\mu_u-\mu_d)$ | $+2.793\,\mu_N$ |
+| $\mu_n$ | $\tfrac13(4\mu_d-\mu_u)$ | $-1.913\,\mu_N$ |
+| $\mu_p/\mu_n$ | $-\tfrac32$ (for $m_u=m_d$) | $-1.460$ |
+:::
+
+::::
+
+::: {.notes}
+5 minutes, at the board. The neutron follows from the proton by u ↔ d (isospin!). With m_u = m_d: μ_u = −2μ_d, so μ_p = (4μ_u − μ_d)/3 = (−8μ_d − μ_d)/3 = −3μ_d, μ_n = (4μ_d + 2μ_d)/3 = 2μ_d: ratio −3/2, within 3% of experiment, with no free parameter. Fit μ_p = 2.79 μ_N: μ_u = (2/3)(m_p/m_q) μ_N → m_q ≈ 336 MeV, the constituent quark mass: much larger than the 2–5 MeV in the Lagrangian. The proton's "anomalous" moment (Lecture 14, κ_p = 1.79) is explained by its quark content.
+:::
+
+## Quick check {.quiz-slide}
+
+:::: {.slide-body}
+
+::: {.prompt}
+The Δ⁺⁺ with $J_z=+\tfrac32$ is $u\text{↑} u\text{↑} u\text{↑}$. What is $\mu_{\Delta^{++}}$ in units of $\mu_p$?
+:::
+
+::: {.check}
+Use $m_u=m_d$ and $\mu_p=\tfrac13(4\mu_u-\mu_d)$.
+:::
+
+::::
+
+::: {.notes}
+2 minutes, pairs. μ(Δ⁺⁺) = 3μ_u. With μ_d = −μ_u/2: μ_p = (4μ_u + μ_u/2)/3 = (3/2)μ_u. So μ(Δ⁺⁺) = 2μ_p ≈ 5.6 μ_N. Measured (radiative π⁺p scattering, large uncertainty): 3.7–7.5 μ_N (PDG range), consistent. Optional second question: μ_Λ = μ_s (the ud pair has spin 0); measured −0.613 μ_N gives m_s ≈ 510 MeV.
+:::
+
+## Take-home messages
+
+:::: {.slide-body}
+
+- A group is its multiplication table; matrices that multiply the same way are a representation, and a change of basis gives an equivalent one.
+- Rotations: SO(3), covered twice by SU(2); generators become operators, irreps become multiplets $\lvert j,m\rangle$, the matrices are $D^j$.
+- Adding systems: the tensor product splits into irreps by a change of basis; the coefficients are Clebsch–Gordan.
+- Isospin is the same algebra in flavour space: the number of light quarks fixes $I$, the projection fixes the charge.
+- SU(3) puts hadrons on the $(I_3,Y)$ plane: nonet, octet, decuplet; the Ω⁻ was predicted.
+- Spin × flavour × colour: the proton wavefunction gives $\mu_p/\mu_n=-3/2$.
+
+::::
+
+::: {.notes}
+Next lecture: colour made local, QCD.
+:::
