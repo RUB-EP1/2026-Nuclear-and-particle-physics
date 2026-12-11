@@ -218,12 +218,12 @@ sessions:
     status: draft  # built from AEPSHEP 2026 Lecture 1; opens with the part of Lecture 17 not covered
     topics:
       - "Recap and the proton (from Lecture 17): walking the decuplet from u↑u↑u↑, flavour with I₋, mixed symmetry, the proton wavefunction, walking the octet from p↑ (baryon-ladders widget, Σ⁰/Λ shares), magnetic moments μ_p/μ_n = −3/2"
-      - "Charm baryons and all hadron classes (from Lecture 17): baryon 20′ and 20, heavier quarks, hadron-classes widget"
+      - "Hadron families (from Lecture 17): flavour content + isospin name a family and its ground state; SU(3), SU(4) broken by the quark masses; charm baryon 20′ and 20; hadron-families widget"
       - "Colour: same group, different symmetry (flavour (u, d, s) vs colour (r, g, b)), local rotations need a gauge field (non-abelian), exact SU(3), hadrons as colour singlets, eight gluons as the colour octet"
       - "QCD Lagrangian: local SU(3) rotations, covariant derivative, G^a_μν with the f^abc term, quark–gluon, 3g and 4g vertices, QED vs QCD table"
       - "Running coupling: screening vs antiscreening, one-loop α_s(Q²) with β₀ = 11 − 2n_f/3, asymptotic freedom"
       - "Confinement: lattice QCD vacuum, flux tubes and the Cornell potential, string breaking and jets"
-      - "Effective degrees of freedom: current vs constituent masses, light vs heavy quarks, quarkonium n²ˢ⁺¹L_J and J^PC (charmonium levels from the AEPSHEP 2026 plot), hyperfine splitting widget, meson-families widget, charmonium and bottomonium spectra"
+      - "Effective degrees of freedom: QCD (current quarks + gluons) to the quark model (constituent quarks in a potential, no gluons), light vs heavy quarks, radial and orbital multiplets, hyperfine splitting (each level new hadrons), one tower per family (π, cc̄, bb̄), quarkonium n²ˢ⁺¹L_J and J^PC (charmonium levels from the AEPSHEP 2026 plot), meson-families widget, charmonium and bottomonium spectra"
       - "Backup: R ratio as evidence for quarks (diagrams, jets, counting table, PDG data), three spins with ladder operators, centre vortices"
 
   - date: 2026-12-18

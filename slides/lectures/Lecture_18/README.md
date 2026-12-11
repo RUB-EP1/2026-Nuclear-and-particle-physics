@@ -12,12 +12,12 @@ Render: `quarto render Lecture_18.qmd`. Figures: `python3 scripts/make_figures.p
 | Section | Slides | Minutes |
 |---|---|---|
 | 1 · Recap and the proton (from L17): recap, walking the decuplet, flavour with I₋, proton wavefunction, walking the octet, magnetic moments | 1–7 | ~20 |
-| 2 · Charm baryons and all hadron classes (from L17): two baryon 20-plets, heavier quarks, hadron-classes widget (the 10 + 24 class slides were dropped) | 8–14 | ~12 |
+| 2 · Hadron families (from L17): family = flavour content + isospin with its ground state; SU(3)/SU(4) broken by the masses; two baryon 20-plets; hadron-families widget | 8–14 | ~12 |
 | 3 · Colour: same group, different symmetry (flavour vs colour); local rotations need a gauge field; exact SU(3), singlets, gluon octet | | 19 |
 | 4 · QCD Lagrangian: local SU(3), vertices, QED vs QCD | | 15 |
 | 5 · Running coupling | | 15 |
 | 6 · Confinement: vacuum, flux tubes, string breaking | | 20 |
-| 7 · Effective dof: constituent quarks, quarkonium, hyperfine, families | | 23 |
+| 7 · Effective dof: QCD → quark model table, light/heavy quarks, radial and orbital multiplets (GIModel orbital GIFs in `media/`, layout from AEPSHEP 2026), hyperfine splitting, one tower per family, quarkonium, families widget, spectra | | 23 |
 | Take-home | 25 | |
 
 If short of time: drop the meson-families widget and the QED/QCD table.
@@ -32,7 +32,7 @@ If short of time: drop the meson-families widget and the QED/QCD table.
 - `jets.svg`: qq̄ pair flies apart, the colour tube stretches and breaks into mesons: two jets.
 - `alpha-s.svg`: one-loop α_s(Q) from α_s(M_Z) = 0.118 with flavour thresholds (illustrative, not the PDG fit).
 
-`charmonium-levels.png`: charmonium half of `quarkonia-comparison.png` with its legend (cropped with ImageMagick), on the quarkonium slide; the orbital GIFs in `media/` are no longer on a slide.
+`charmonium-levels.png`: charmonium half of `quarkonia-comparison.png` with its legend (cropped with ImageMagick), on the quarkonium slide; the orbital GIFs in `media/` are on the radial and orbital multiplets slide.
 
 Copied from AEPSHEP 2026 Lecture 1: `vertices.svg` (TikZ), `confinement-potential.svg`
 (illustrative α_s = 0.30, σ = 0.90 GeV/fm), `quarkonia-comparison.png` (lecturer's figure),

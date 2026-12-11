@@ -280,3 +280,19 @@
 .reveal .orbitals{display:flex;gap:24px;align-items:center;justify-content:center}
 .reveal .orbitals img{height:300px!important;width:auto}
 .reveal .charm-levels{height:790px!important;width:auto!important;max-width:100%!important}
+
+/* Radial and orbital multiplets (adapted from AEPSHEP 2026, Lecture 1) */
+.reveal .radial-layout{display:grid;grid-template-columns:900px 1fr;gap:70px;align-items:center}
+.reveal .radial-level-plot{position:relative;height:640px;width:900px}
+.reveal .radial-level-plot .level-axis{position:absolute;left:10px;top:220px;writing-mode:vertical-rl;transform:rotate(180deg);color:var(--muted);font-size:26px}
+.reveal .radial-level-plot .level-column-label{position:absolute;top:0;width:150px;text-align:center;font-size:28px;color:var(--muted)}
+.reveal .radial-level{position:absolute;width:150px;height:0}
+.reveal .radial-level img{position:absolute;bottom:12px;left:6px;height:110px!important;width:137px!important;max-height:none!important;object-fit:contain;margin:0;border-radius:9px;box-shadow:0 3px 12px rgba(0,0,0,.08)}
+.reveal .radial-level .level-bar{width:150px;height:0;border-bottom:5px solid var(--ref);position:relative}
+.reveal .radial-level .level-bar span{position:absolute;left:164px;top:-22px;font-weight:700;font-size:34px;color:var(--ref);white-space:nowrap}
+.reveal .radial-caption{font-size:var(--fs-ref);color:var(--muted);text-align:center;margin-top:10px}
+.reveal .radial-explanation .rule-head{display:block;font-size:46px;font-weight:700;margin:16px 0 6px;color:#007dc5}
+.reveal .radial-level .print-only{display:none}
+html.export-pdf .reveal .radial-level .wave-live,html.print-pdf .reveal .radial-level .wave-live{display:none!important}
+html.export-pdf .reveal .radial-level .print-only,html.print-pdf .reveal .radial-level .print-only{display:block!important}
+.reveal .compare-table.auto table{table-layout:auto;width:100%}.reveal .compare-table.auto td,.reveal .compare-table.auto th{white-space:nowrap}
