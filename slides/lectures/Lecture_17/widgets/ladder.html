@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ladder lab: three spins (or three u, d quarks)</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#fff;color:#12202d;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+  body{display:flex;flex-direction:column;padding:10px 18px}
+  .bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:24px;margin-bottom:6px}
+  .bar .lab{color:#627383;font-weight:700;margin-right:2px}
+  button{font:inherit;font-size:25px;padding:7px 15px;background:#fff;border:1.5px solid #bed2e1;border-radius:7px;cursor:pointer;color:#12202d}
+  button.on{background:#007dc5;color:#fff;border-color:#007dc5}
+  button.op{background:#c86418;color:#fff;border-color:#c86418;font-weight:700;min-width:70px}
+  .sep{width:1px;height:38px;background:#d7e3eb;margin:0 6px}
+  #main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 560px;gap:24px;margin-top:6px}
+  #kets{display:flex;flex-direction:column;justify-content:center;gap:4px}
+  .grp{border-top:1px solid #e3eaf0;padding:4px 0}
+  .grp .m{font-size:24px;color:#627383;font-weight:700}
+  .row{display:grid;grid-template-columns:170px 1fr 150px;align-items:center;gap:14px;height:62px}
+  .ket{font-size:44px;font-weight:700;letter-spacing:2px;text-align:right}
+  .track{position:relative;height:40px;background:#f4f7fa;border-radius:6px}
+  .track .mid{position:absolute;left:50%;top:-4px;bottom:-4px;width:2px;background:#b5c1cc}
+  .track .fill{position:absolute;top:0;bottom:0;border-radius:6px;transition:all .35s}
+  .val{font-size:32px;font-weight:700;color:#12202d}
+  #side{display:flex;flex-direction:column;gap:14px;font-size:26px;line-height:1.35;padding-top:6px}
+  #state{font-size:44px;font-weight:700;line-height:1.3;min-height:100px;word-break:break-word}
+  #msg{font-size:27px;color:#c86418;font-weight:700;min-height:40px}
+  table{border-collapse:collapse;font-size:30px}
+  td{padding:5px 12px;border-bottom:1px solid #e3eaf0}
+  td:first-child{color:#627383;font-weight:700}
+  #hint{font-size:21px;color:#627383;border-top:1px solid #d7e3eb;padding-top:10px}
+  body.static .bar{display:none}
+</style>
+</head>
+<body>
+<div class="bar">
+  <button id="md-spin">spin ↑↓</button><button id="md-flav">flavour u d</button>
+  <span class="sep"></span>
+  <span class="lab">start</span>
+  <button data-p="top">↑↑↑</button><button data-p="ms">χ<sub>MS</sub></button><button data-p="ma">χ<sub>MA</sub></button><button data-p="prod">↑↑↓</button>
+  <span class="sep"></span>
+  <span class="lab">apply</span>
+  <button class="op" data-o="lower">S₋</button><button class="op" data-o="raise">S₊</button>
+  <button class="op" data-o="p12">P₁₂</button><button class="op" data-o="p23">P₂₃</button><button class="op" data-o="p13">P₁₃</button>
+</div>
+<div id="main">
+  <div id="kets"></div>
+  <div id="side">
+    <div id="state"></div>
+    <div id="msg"></div>
+    <table id="tab"></table>
+    <div id="hint">S₋ = s₋⁽¹⁾ + s₋⁽²⁾ + s₋⁽³⁾ flips one ↑ to ↓, in every position. After each step the state is normalised; the factor is shown. P₁₂ swaps quarks 1 and 2. In flavour mode the same algebra with I₋: u → d.</div>
+  </div>
+</div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const q=new URLSearchParams(location.search);
+let mode=q.get("mode")==="flavour"?"flav":"spin";
+// basis index i = b1 b2 b3 (bit = 1 for up); b1 is the leftmost quark
+const bit=(i,k)=>(i>>(2-k))&1, setb=(i,k,v)=>v?(i|(1<<(2-k))):(i&~(1<<(2-k)));
+const nUp=i=>bit(i,0)+bit(i,1)+bit(i,2);
+const ORDER=[7,6,5,3,4,2,1,0];   // by M: ↑↑↑ | ↑↑↓ ↑↓↑ ↓↑↑ | ↑↓↓ ↓↑↓ ↓↓↑ | ↓↓↓
+const sym=()=>mode==="spin"?["↓","↑"]:["d","u"];
+const ketStr=i=>[0,1,2].map(k=>sym()[bit(i,k)]).join("");
+const PRE={top:{7:1},prod:{6:1},ms:{6:2/Math.sqrt(6),5:-1/Math.sqrt(6),3:-1/Math.sqrt(6)},ma:{5:1/Math.sqrt(2),3:-1/Math.sqrt(2)}};
+let v=new Array(8).fill(0), msg="";
+function load(p){v=new Array(8).fill(0);for(const k in PRE[p])v[+k]=PRE[p][k];msg=""}
+function lower(x){const y=new Array(8).fill(0);for(let i=0;i<8;i++)if(x[i])for(let k=0;k<3;k++)if(bit(i,k))y[setb(i,k,0)]+=x[i];return y}
+function raise(x){const y=new Array(8).fill(0);for(let i=0;i<8;i++)if(x[i])for(let k=0;k<3;k++)if(!bit(i,k))y[setb(i,k,1)]+=x[i];return y}
+function swap(x,a,b){const y=new Array(8).fill(0);for(let i=0;i<8;i++){let j=setb(setb(i,a,bit(i,b)),b,bit(i,a));y[j]+=x[i]}return y}
+const norm=x=>Math.sqrt(x.reduce((s,a)=>s+a*a,0));
+const dot=(x,y)=>x.reduce((s,a,i)=>s+a*y[i],0);
+function sz(x){return x.map((a,i)=>a*(nUp(i)-1.5))}
+function S2(x){const a=lower(raise(x)),b=sz(sz(x)),c=sz(x);return x.map((_,i)=>a[i]+b[i]+c[i])}
+function surd(f){ // f > 0, express as integer, √n, a/√n, etc. (f^2 rational with small denominator)
+  const f2=f*f;for(let d=1;d<=12;d++){const n=f2*d;if(Math.abs(n-Math.round(n))<1e-7){const N=Math.round(n);
+    const r=Math.round(Math.sqrt(N)),rd=Math.round(Math.sqrt(d));
+    const num=r*r===N?""+r:"√"+N, den=rd*rd===d?(rd===1?"":"/"+rd):"/√"+d;return num+den}}return f.toFixed(3)}
+function stateStr(x){
+  const nz=ORDER.filter(i=>Math.abs(x[i])>1e-9);if(!nz.length)return "0";
+  const m=Math.min(...nz.map(i=>Math.abs(x[i])));let k=nz.map(i=>x[i]/m);
+  for(const mult of [1,2,3,4,5,6]){if(k.every(a=>Math.abs(a*mult-Math.round(a*mult))<1e-6)){k=k.map(a=>Math.round(a*mult));break}}
+  const n2=k.reduce((s,a)=>s+a*a,0);
+  let s="";nz.forEach((i,j)=>{const a=k[j];s+=(j?(a<0?" − ":" + "):(a<0?"−":""))+(Math.abs(a)!==1?Math.abs(a):"")+ketStr(i)});
+  const r=Math.round(Math.sqrt(n2));if(nz.length===1)return (k[0]<0?"−":"")+ketStr(nz[0]);
+  return "("+s+")"+(r*r===n2?"/"+r:"/√"+n2);
+}
+function symOf(x){const r=[];for(const [a,b,lab] of [[0,1,"1↔2"],[1,2,"2↔3"],[0,2,"1↔3"]]){const y=swap(x,a,b),d=dot(x,y)/dot(x,x);
+  r.push([lab,Math.abs(d-1)<1e-9?"+1 (symmetric)":Math.abs(d+1)<1e-9?"−1 (antisymmetric)":"mixes"])}return r}
+function apply(o){
+  let y;if(o==="lower")y=lower(v);else if(o==="raise")y=raise(v);else if(o==="p12")y=swap(v,0,1);else if(o==="p23")y=swap(v,1,2);else y=swap(v,0,2);
+  const n=norm(y), op={lower:"S₋",raise:"S₊",p12:"P₁₂",p23:"P₂₃",p13:"P₁₃"}[o];
+  if(n<1e-9){msg=`${op} gives 0: ${o==="lower"?"the bottom":"the top"} of its multiplet`;return}
+  const sgn=(o.startsWith("p")&&dot(v,y)<-1e-9)?"−":"";
+  msg=o.startsWith("p")?(Math.abs(Math.abs(dot(v,y))-1)<1e-9?`${op} gives ${sgn||"+"}1 × the same state`:`${op} gives a different state`):`${op} gives ${surd(n)} × the new state`;
+  v=y.map(a=>a/n);
+}
+function render(){
+  const K=$("kets");K.innerHTML="";
+  const groups=[[7],[6,5,3],[4,2,1],[0]],Ms=["+3/2","+½","−½","−3/2"];
+  groups.forEach((g,gi)=>{const G=document.createElement("div");G.className="grp";
+    G.innerHTML=`<div class="m">M = ${Ms[gi]}</div>`;
+    for(const i of g){const a=v[i],w=Math.abs(a)*50;
+      G.insertAdjacentHTML("beforeend",`<div class="row"><div class="ket">${ketStr(i)}</div><div class="track"><div class="mid"></div>
+      <div class="fill" style="left:${a>=0?50:50-w}%;width:${w}%;background:${a>=0?"#007dc5":"#c86418"}"></div></div>
+      <div class="val">${Math.abs(a)<1e-9?"":(a<0?"−":"+")+surd(Math.abs(a))}</div></div>`)}
+    K.appendChild(G)});
+  $("state").textContent=stateStr(v);$("msg").textContent=msg;
+  const s2=dot(v,S2(v)),S=(-1+Math.sqrt(1+4*s2))/2,isE=Math.abs(norm(S2(v))-Math.abs(s2))<1e-9;
+  const mz=dot(v,sz(v)),isM=Math.abs(norm(sz(v))-Math.abs(mz))<1e-9;
+  const L=mode==="spin"?["S","M"]:["I","I₃"];
+  const fr=x=>Math.abs(x-Math.round(x))<1e-9?""+Math.round(x):Math.abs(x*2-Math.round(x*2))<1e-9?(x<0?"−":"")+Math.round(Math.abs(x)*2)+"/2":x.toFixed(2);
+  $("tab").innerHTML=`<tr><td>${L[0]}(${L[0]}+1)</td><td>${s2.toFixed(2)}${isE?` → ${L[0]} = ${fr(S)}`:" (no definite "+L[0]+")"}</td></tr>`+
+    `<tr><td>${L[1]}</td><td>${isM?fr(mz):"mixed"}</td></tr>`+
+    symOf(v).map(([l,r])=>`<tr><td>swap ${l}</td><td>${r}</td></tr>`).join("");
+  $("md-spin").classList.toggle("on",mode==="spin");$("md-flav").classList.toggle("on",mode==="flav");
+  document.querySelectorAll("[data-o]").forEach(b=>{const t={lower:"₋",raise:"₊"}[b.dataset.o];if(t)b.textContent=(mode==="spin"?"S":"I")+t});
+  document.querySelectorAll("[data-p]").forEach(b=>{const p=b.dataset.p;b.innerHTML=p==="top"?ketStr(7):p==="prod"?ketStr(6):(mode==="spin"?"χ":"φ")+`<sub>${p.toUpperCase()}</sub>`});
+}
+document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{load(b.dataset.p);render()});
+document.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{apply(b.dataset.o);render()});
+$("md-spin").onclick=()=>{mode="spin";render()};$("md-flav").onclick=()=>{mode="flav";render()};
+load(PRE[q.get("start")]?q.get("start"):"top");
+for(const o of (q.get("ops")||"").split(",").filter(Boolean))apply(o);
+if(q.has("static"))document.body.classList.add("static");
+render();
+// URL: ?mode=spin|flavour &start=top|ms|ma|prod &ops=lower,lower,p12 (applied in order) &static
+</script>
+</body>
+</html>

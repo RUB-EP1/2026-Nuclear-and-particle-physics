@@ -1,5 +1,5 @@
 ---
-pagetitle: "KT1 · Lecture 17 · Baryons from quarks"
+pagetitle: "KT1 · Lecture 17 · SU(3) multiplets and the hadron zoo"
 format:
   revealjs:
     theme: simple
@@ -26,57 +26,790 @@ format:
 :::: {.slide-body}
 
 ::: {.subtitle}
-Baryons from quarks
+SU(3) multiplets and the hadron zoo
 :::
 
-Mikhail Mikhasenko · KT1 · Winter semester 2026/27 · Thomson, Chapters 9–10
+Mikhail Mikhasenko · KT1 · Winter semester 2026/27 · Thomson, Chapter 9
 
 ::: {.title-figure}
-![](figures/title-baryons.svg){fig-alt="Three baryons drawn as soft bags with three coloured quark balls inside, joined by curly gluon lines: the proton (u u d), the Delta plus plus (u u u) and the Omega minus (s s s)."}
+![](figures/title-zoo.svg){fig-alt="Five hadrons drawn as soft bags with coloured quark balls inside, joined by curly gluon lines: the pion plus (u and anti-d), the kaon plus (u and anti-s), the proton (u u d), the Delta plus plus (u u u) and, glowing, the Omega minus (s s s)."}
 :::
 
 ::::
 
 ::: {.notes}
-Draft, first part: carried over from Lecture 16 (the SU(3) section stopped after the meson nonet). (1) SU(3) baryons: from 3 ⊗ 3 ⊗ 3, the decuplet and the Ω⁻, the octet, 0–10. (2) Spin × flavour: the full baryon wavefunction, mixed symmetry, the proton wavefunction, magnetic moments, quick check, 10–30. QCD follows.
+Given on 11 Dec 2026 (90 minutes): sections 1–4 and the SU(4) explanation with its widget. The ladder walks, the proton, magnetic moments, charm baryons and the hadron classes open Lecture 18. (1) Repetition: representations, spin widget, sticks, adding two spins, product basis, block-diagonal irreps, ½ ⊗ ½, singlet and triplet, Clebsch–Gordan table at the board, about 28 min. (2) Isospin with quark pictures: flavour vectors, diquarks, baryons, antiquarks, mesons, then the strong force cannot see I₃ (Σc) and a check-up, about 21 min. (3) SU(3): new rotations, the Gell-Mann matrices, hypercharge, patterns, every line an SU(2) multiplet, products, the widget, 3 ⊗ 3 ⊗ 3, about 27 min. (4) How the multiplets were found: beams and bubble chambers, strange particles, Δ(1232) and 3 : 1, nonets, octet, decuplet, Δ⁺⁺ and colour, the Ω⁻, about 50 min (decuplet 1962 with the prediction as a student task, thresholds, production, event; then the Δ⁺⁺ puzzle, lithium, colour). (5) SU(4) in 3D: the tetrahedron and the meson 15 ⊕ 1, the 3D widget, about 8 min. Take-home and exit questions. QCD moves to Lecture 18. Drawing convention as in Lecture 16: a hadron is a bag, quarks red, green, blue, antiquarks in the anticolours with a bar; grey balls for a superposition. The colours are a reminder that every hadron is a colour singlet, not a fixed assignment.
 :::
 
-## 1 · SU(3) flavour: baryons {.section-title}
+## 1 · Repetition: multiplets {.section-title}
 
 :::: {.slide-body}
 
-Three quarks: 3 ⊗ 3 ⊗ 3
+Sticks of states, and how to multiply them
 
 ::: {.subtle}
-Continued from Lecture 16 · the decuplet and the Ω⁻, the octet · Thomson 9.6–9.7
+SU(2), Clebsch–Gordan · Lecture 16 · Thomson 9.1–9.3
 :::
 
 ::::
 
 ::: {.notes}
-Recap in one minute with the Lecture 16 slides on the screen if needed: the quark triangle in the (I₃, Y) plane, the ladders I±, U±, V±, and the meson nonet 3 ⊗ 3̄ = 8 ⊕ 1.
+Fifteen minutes of repetition, mostly at the board. Goal: the SU(2) picture so firmly in place that SU(3) is "the same, with one more direction".
 :::
 
-## Baryons: the decuplet
+## A representation: a closed set of states
 
-::::: {.picture-layout .multiplet-layout}
-::: {.picture-copy}
-$\mathbf3\otimes\mathbf3\otimes\mathbf3=\mathbf{10}\oplus\mathbf8\oplus\mathbf8\oplus\mathbf1$
+:::: {.slide-body}
 
-The **10**: fully symmetric, $J^P=\tfrac32^+$. Equal steps of about 150 MeV per s quark.
+Pick states that **stay among themselves** under every transformation $g$ of the group:
+
+::: {.eq-box .long}
+$$U(g)\,\lvert i\rangle=\sum_{k=1}^{n}D_{ki}(g)\,\lvert k\rangle,\qquad D(g_1)\,D(g_2)=D(g_1g_2)$$
+:::
+
+::::: {.two-col .big-rules}
+::: {.rule}
+[A multiplet]{.rule-head}
+
+The $n$ states that the transformations **mix**. Nothing leaks out, nothing comes in.
+:::
+
+::: {.rule}
+[Irreducible]{.rule-head}
+
+No smaller closed subset: every state of the multiplet can be reached from every other.
+:::
+:::::
 
 ::: {.check}
-1962: one corner empty. Gell-Mann predicts sss at 1680 MeV. Brookhaven, 1964: Ω⁻ at 1672.
+Rotations of a spin-1 particle: which states do they mix?
+:::
+
+::::
+
+::: {.notes}
+3 minutes. The word "representation" in practice: a set of n basis states and, for every group element, an n × n matrix D(g) that tells how the states mix; the matrices multiply like the group elements (Lecture 16: the table defines the group). A multiplet is such a closed set; physicists say "multiplet", mathematicians "irreducible representation". Answer to the check: the three projections m = +1, 0, −1 mix among themselves; a rotation never produces spin 0 or spin 2. Next: see it happen.
+:::
+
+## Rotations mix projections, never the spin {.demo-slide}
+
+:::: {.slide-body}
+
+::: {.widget .spin-box data-src="widgets/spin-rotation.html" data-poster="widgets/spin-rotation-poster.png" data-alt="Interactive spin rotation from Lecture 1: choose j, rotate the state |j, j⟩ about y by θ, and see the amplitudes and probabilities of each m."}
+:::
+
+::::
+
+::: {.notes}
+3 minutes. The spin widget from Lecture 1 (and Lecture 16). (1) j = ½, rotate: the weight moves from m = +½ to m = −½; at 90° half and half. (2) j = 1: three bars, 1/4, 1/2, 1/4 at 90°. (3) j = 3: seven bars. Whatever the angle, the bars stay within the same j: Σ|c_m|² = 1 over the 2j + 1 projections, never a component with another j. That is what "rotations act within a multiplet" means. The bars are |d^j_{m j}(θ)|², one column of the Wigner matrix D^j(R): the representation matrix of the previous slide.
+:::
+
+## SU(2): a multiplet of every size 2j + 1
+
+::::: {.picture-layout .ud-layout}
+::: {.picture-copy}
+States $\lvert j,m\rangle$: $J^2$ fixes $j$, $J_z$ fixes $m$.
+
+$J_\pm$ step along the line, $m\to m\pm1$, and stop at the ends.
+
+**One diagonal operator: one axis.** An irrep is a stick of $2j+1$ dots.
+
+For ordinary rotations there is an irrep of **every** size: $j=0,\tfrac12,1,\tfrac32,\dots$ gives $1,2,3,4,\dots$ states.
+
+::: {.check}
+A rotation never leaves the stick: that is what irreducible means.
 :::
 :::
 
 ::: {.picture-visual}
-![](figures/decuplet.svg){fig-alt="The baryon decuplet as a triangle in the I3–Y plane, each baryon a bag with three coloured quarks. Top row: Delta minus (ddd), Delta zero (udd), Delta plus (uud), Delta plus plus (uuu) at 1232 MeV. Next: Sigma star minus, zero, plus at 1385 MeV. Next: Xi star minus and zero at 1533 MeV. Bottom corner, glowing: Omega minus (sss) at 1672 MeV, predicted 1962, found 1964. On the right the mass ladder with steps of +153, +148 and +139 MeV."}
+![](figures/su2-sticks.svg){fig-alt="Five rows of blue dots on an m axis from −2 to +2, each row joined by a light line: j = 0 one dot, j = 1/2 two dots, j = 1 three dots, j = 3/2 four dots, j = 2 five dots. On the right the dimensions 1, 2, 3, 4, 5 in orange, labelled 2j+1."}
 :::
 :::::
 
 ::: {.notes}
-4 minutes. The famous prediction: at the 1962 CERN conference Gell-Mann pointed out the equal spacing (Δ, Σ*, Ξ*) and predicted the missing member, its strangeness −3, charge −1 and mass. Barnes et al. found it in a bubble-chamber photograph in 1964 (K⁻p → Ω⁻K⁺K⁰). The Ω⁻ cannot decay strongly (no lighter state with S = −3), so it lives long enough to leave a track: weak decay, τ ≈ 0.8 × 10⁻¹⁰ s. Equal spacing follows from m_s − m_ud being the only source of breaking (to first order).
+3 minutes. Recall from Lecture 16: generators become operators, J_z is the only one we can diagonalise together with J² (the generators do not commute). So each state gets one label m besides j: the diagram is one-dimensional. J_± = J_x ± iJ_y are the ladders. The same pictures were spin (Lecture 1, 10), isospin (u, d; the pions; Σc and Λc in Lecture 16). Ask: what is the stick of the pions? (j = 1: π⁻, π⁰, π⁺.) Of the Δ? (3/2: four charges.)
+:::
+
+## Adding two spins
+
+::::: {.picture-layout .spinadd-layout}
+::: {.picture-copy}
+$\mathbf J=\mathbf j_1+\mathbf j_2$: vector addition, with a **quantized** total.
+
+**1 · Allowed totals:** $\;j_1\otimes j_2=|j_1-j_2|\oplus\cdots\oplus(j_1+j_2)$, in steps of one.
+
+**2 · Projections:** each $J$ has $2J+1$ states, $M=m_1+m_2$.
+
+**3 · Count:** $\;(2j_1+1)(2j_2+1)=\sum_J(2J+1)$.
+:::
+
+::: {.picture-visual}
+```{=html}
+<svg class="spin-vector-sum" viewBox="0 0 650 340" role="img" aria-label="Head-to-tail vector addition: blue j1 followed by orange j2 gives purple total J"><defs><marker id="spin-vector-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker></defs><path d="M90 280L350 215" stroke="#007dc5" stroke-width="7" fill="none" marker-end="url(#spin-vector-head)"/><path d="M350 215L475 55" stroke="#c86418" stroke-width="7" fill="none" marker-end="url(#spin-vector-head)"/><path d="M90 280L475 55" stroke="#7a4fb0" stroke-width="7" fill="none" marker-end="url(#spin-vector-head)"/><text x="240" y="300" fill="#007dc5" font-size="44" font-weight="700">j₁</text><text x="448" y="160" fill="#c86418" font-size="44" font-weight="700">j₂</text><text x="245" y="140" fill="#7a4fb0" font-size="44" font-weight="700">J</text></svg>
+```
+:::
+:::::
+
+::: {.notes}
+3 minutes. From the AEPSHEP 2026 lecture (Lecture 1, "Adding two spins"). The arrows are a head-to-tail picture of the operator identity J = j₁ + j₂, not definite classical vectors. Order of thinking: first which J are allowed, then the M values of each. Coupled states are combinations of product states with m₁ + m₂ = M; the coefficients are the Clebsch–Gordan coefficients, |J M⟩ = Σ C(j₁m₁ j₂m₂|JM) |j₁m₁⟩|j₂m₂⟩. Examples: ½ ⊗ ½ = 0 ⊕ 1 (4 = 1 + 3); 1 ⊗ ½ = ½ ⊕ 3/2 (6 = 2 + 4). Next: the same in pictures.
+:::
+
+## The product basis: 3 × 2 = 6 states
+
+::::: {.picture-layout .ud-layout}
+::: {.picture-copy}
+$j_1=1$, $j_2=\tfrac12$: every pair of projections is a state.
+
+$e_1=\lvert1,1\rangle\otimes\lvert\tfrac12,\tfrac12\rangle$
+
+$e_2=\lvert1,0\rangle\otimes\lvert\tfrac12,\tfrac12\rangle$
+
+$e_3=\lvert1,-1\rangle\otimes\lvert\tfrac12,\tfrac12\rangle$
+
+$e_4=\lvert1,1\rangle\otimes\lvert\tfrac12,-\tfrac12\rangle$
+
+$e_5=\lvert1,0\rangle\otimes\lvert\tfrac12,-\tfrac12\rangle$
+
+$e_6=\lvert1,-1\rangle\otimes\lvert\tfrac12,-\tfrac12\rangle$
+:::
+
+::: {.picture-copy}
+A rotation acts on both factors:
+
+$$U(R)\begin{pmatrix}e_1\\\vdots\\e_6\end{pmatrix}=\big[D^{1}(R)\otimes D^{1/2}(R)\big]\begin{pmatrix}e_1\\\vdots\\e_6\end{pmatrix}$$
+
+A $6\times6$ matrix: the six states are closed, a representation.
+
+::: {.check}
+Closed, but **reducible**: another basis makes the matrix block diagonal.
+:::
+:::
+:::::
+
+::: {.notes}
+3 minutes. Before coupling, the natural basis of two particles is the product of the two bases: 3 × 2 = 6 vectors, ordered here with the second index slowest. A rotation rotates both spins, so its matrix is the Kronecker product D¹ ⊗ D^½: a full 6 × 6 matrix in this basis, every entry generally nonzero. The six states form a representation (closed under rotations), but not an irreducible one: there is a 4-state subspace (J = 3/2) and a 2-state subspace (J = ½) that never mix. Finding them is the next slide. Board: write the 6 × 6 matrix as a grid of crosses.
+:::
+
+## Block diagonal irreps {.landmark}
+
+:::: {.slide-body}
+
+::: {.wide-figure style="--fig-h:760px"}
+![](figures/stick-product.svg){fig-alt="Top: a stick of three blue dots (j1 = 1) times a stick of two orange dots (j2 = 1/2) gives columns of 1, 2, 2, 1 states over m = −3/2 to +3/2; the bottom row of four dots is green (j = 3/2), the two dots on top are purple (j = 1/2); this equals a green stick of four plus a purple stick of two. Caption: 3 × 2 = 6 = 4 + 2, j runs from |j1 − j2| to j1 + j2. Bottom: a 6 by 6 grid, all cells filled, labelled product basis; an arrow labelled change of basis, Clebsch–Gordan; the same grid with a green 4 by 4 block and a purple 2 by 2 block on the diagonal, zeros elsewhere, labelled coupled basis, two blocks."}
+:::
+
+::::
+
+::: {.notes}
+4 minutes, at the board as well. The recipe: (1) place the j₂ stick on every dot of the j₁ stick and count the states with each m: the column heights 1, 2, 2, 1. (2) Peel: the highest m (3/2) must be the top of a stick j = 3/2, which takes one state from every column; what is left (heights 1, 1) is a stick j = ½. (3) In matrix language: a rotation acting on the six product states is a full 6 × 6 matrix; in the coupled basis it is block diagonal, D^{3/2} ⊕ D^{1/2}. General rule: j₁ ⊗ j₂ = |j₁ − j₂| ⊕ … ⊕ (j₁ + j₂), and the dimensions add up: (2j₁+1)(2j₂+1) = Σ(2j+1). Lecture 16 did 2 ⊗ 2 = 3 ⊕ 1 the same way.
+:::
+
+## Two spins ½: ½ ⊗ ½ = 1 ⊕ 0
+
+:::: {.slide-body}
+
+::: {.wide-figure style="--fig-h:800px"}
+![](figures/half-half.svg){fig-alt="Top: a stick of two blue dots (j1 = 1/2) times a stick of two orange dots (j2 = 1/2) gives columns of 1, 2, 1 states over M = −1, 0, +1; the bottom row of three dots is green (S = 1, triplet), the extra dot at M = 0 is purple (S = 0, singlet); this equals a green stick of three plus a purple dot. Caption 2 × 2 = 4 = 3 + 1. Bottom: a 4 by 4 grid of filled cells for the product basis up up, up down, down up, down down; an arrow labelled change of basis, Clebsch–Gordan; the same grid with a green 3 by 3 block D1 and a purple 1 by 1 block D0 on the diagonal."}
+:::
+
+::::
+
+::: {.notes}
+2 minutes. The same recipe as the previous slide with the smallest sticks. Columns 1, 2, 1: the top state ↑↑ (M = 1) starts a stick of three (S = 1); one state is left at M = 0: a singlet. In matrix language: the 4 × 4 rotation matrix on ↑↑, ↑↓, ↓↑, ↓↓ becomes D¹ ⊕ D⁰. The singlet does not rotate at all (D⁰ = 1). Next slide: which combinations these are.
+:::
+
+## Example: singlet and triplet
+
+::::: {.picture-layout .ud-layout}
+::: {.picture-copy}
+**Triplet $S=1$:** symmetric under exchange, $M=1,0,-1$.
+
+**Singlet $S=0$:** antisymmetric, $M=0$ only.
+
+::: {.check}
+$M=0$ appears twice: ↑↓ ± ↓↑. Why is the $+$ combination in the triplet?
+:::
+
+::: {.spin-cartoons}
+![](figures/rho-spin.svg){fig-alt="Rho meson: quark and antiquark spins parallel."}
+![](figures/pion-spin.svg){fig-alt="Pion: quark and antiquark spins antiparallel."}
+:::
+:::
+
+::: {.picture-visual}
+![](figures/spin-singlet-triplet.svg){fig-alt="The four product states of two spins one-half (up up, up down, down up, down down) transformed into the triplet (up up; (up down + down up)/root 2; down down) and the singlet ((up down − down up)/root 2)."}
+:::
+:::::
+
+::: {.notes}
+3 minutes. From the AEPSHEP 2026 lecture. Condon–Shortley convention: singlet (↑↓ − ↓↑)/√2; the opposite overall sign is equivalent. Answer to the check: apply S₋ = s₋⁽¹⁾ + s₋⁽²⁾ to ↑↑ (the top of S = 1): S₋↑↑ = ↓↑ + ↑↓ = √2 × the M = 0 triplet state. S₋ treats both spins alike, so it keeps symmetry: the whole triplet is symmetric. The singlet is the orthogonal combination. Cartoons: the ρ (spins parallel, S = 1) and the π (antiparallel, S = 0) have the same quarks. Lecture 16 called this 2 ⊗ 2 = 3 ⊕ 1. We use exactly this ladder for three quarks in section 5.
+:::
+
+## Clebsch–Gordan: the change of basis {.landmark}
+
+:::: {.slide-body}
+
+::: {.wide-figure style="--fig-h:850px"}
+![](figures/cg-table.svg){fig-alt="Clebsch–Gordan coefficients in the PDG layout. Left, 1/2 × 1/2: M = +1: (+1/2, +1/2) → J = 1 coefficient 1. M = 0: (+1/2, −1/2) → J = 1: 1/2, J = 0: 1/2; (−1/2, +1/2) → J = 1: 1/2, J = 0: −1/2. M = −1: (−1/2, −1/2) → 1. Right, 1 × 1/2: M = +3/2: (+1, +1/2) → 1. M = +1/2: (+1, −1/2) → J = 3/2: 1/3, J = 1/2: 2/3; (0, +1/2) → 2/3, −1/3. M = −1/2: (0, −1/2) → 2/3, 1/3; (−1, +1/2) → 1/3, −2/3. M = −3/2: (−1, −1/2) → 1. A square root is understood over every coefficient."}
+:::
+
+::::
+
+::: {.notes}
+5 minutes, at the board. How to read the table: each block has fixed M = m₁ + m₂. A column (fixed J) gives a coupled state in terms of products: |3/2, ½⟩ = √(1/3)|1,1⟩|½,−½⟩ + √(2/3)|1,0⟩|½,½⟩. A row (fixed m₁, m₂) gives a product in terms of coupled states: the matrix is orthogonal, so read it backwards. Derive one column at the board with the ladder: |3/2, 3/2⟩ = |1,1⟩|½,½⟩; apply J₋ = j₋⁽¹⁾ + j₋⁽²⁾: √3 |3/2, ½⟩ = √2 |1,0⟩|½,½⟩ + |1,1⟩|½,−½⟩, which gives 2/3 and 1/3 under the square root. The J = ½ column is the orthogonal combination (sign fixed by the Condon–Shortley convention). ½ × ½ reproduces the triplet and singlet of the previous slide. Physics, for later: π⁺ = |1,1⟩, π⁻ = |1,−1⟩; p = |½,½⟩, n = |½,−½⟩. π⁺p = |3/2, 3/2⟩ (pure I = 3/2); π⁻p is the row (−1, +½): √(1/3)|3/2,−½⟩ − √(2/3)|½,−½⟩. Keep π⁻p in mind: it comes back with the first resonance (section 4). Full tables: PDG, "Clebsch–Gordan coefficients, spherical harmonics, and d functions"; the figure is redrawn in that layout.
+:::
+
+## Quick check {.quiz-slide}
+
+:::: {.slide-body}
+
+::: {.prompt}
+Three spins ½: $\;\tfrac12\otimes\tfrac12\otimes\tfrac12=\;?$
+:::
+
+::: {.check}
+Do it in two steps: first $\tfrac12\otimes\tfrac12$, then add the third. Check the dimensions.
+:::
+
+::::
+
+::: {.notes}
+2 minutes, pairs. ½ ⊗ ½ = 1 ⊕ 0; (1 ⊕ 0) ⊗ ½ = (3/2 ⊕ ½) ⊕ ½. Dimensions 8 = 4 + 2 + 2. Two different spin-½ pieces: one symmetric in the first two spins, one antisymmetric (section 5, the proton wavefunction). This is the spin of three quarks: J = 3/2 (decuplet) and J = ½ (octet). The same counting with three flavours gives 3 ⊗ 3 ⊗ 3 = 10 ⊕ 8 ⊕ 8 ⊕ 1: next section.
+:::
+
+## 2 · Isospin: rotating quarks {.section-title}
+
+:::: {.slide-body}
+
+SU(2) in flavour space, with pictures
+
+::: {.subtle}
+quarks, diquarks, baryons, antiquarks, mesons · Lecture 16 · Thomson 9.1–9.3
+:::
+
+::::
+
+::: {.notes}
+Twelve minutes. The same SU(2) as spin, now acting on the flavour of light quarks. Lecture 16 introduced it; here we repeat with pictures, because the SU(3) section builds on exactly these steps.
+:::
+
+## Rotations in flavour space
+
+::::: {.picture-layout .iso-layout}
+::: {.picture-copy}
+A light quark is a vector: $u=(1,0)$, $d=(0,1)$.
+
+A rotation makes **a bit of u, a bit of d**:
+
+$\frac1{\sqrt2}(1,i)=\frac1{\sqrt2}\,u+\frac{i}{\sqrt2}\,d$
+
+$q\to U\,q$, $\;U$ a $2\times2$ unitary matrix, $\det U=1$: SU(2).
+
+::: {.check}
+The strong force sees no difference: $m_u\approx m_d$, same colour charge. Rotating u into d changes nothing.
+:::
+:::
+
+::: {.picture-visual}
+![](figures/flavour-vector.svg){fig-alt="Flavour space of one light quark: the u quark as the unit vector along the horizontal axis, the d quark along the vertical axis, and a rotated vector at angle theta/2, cos(theta/2) u + sin(theta/2) d, drawn as a grey quark ball."}
+:::
+:::::
+
+::: {.notes}
+3 minutes. Write vectors, not words. A general light-quark flavour state α u + β d with |α|² + |β|² = 1; the drawing shows real amplitudes, the slide example has a complex one: probability ½ to find u, ½ to find d. Rotations: the 2 × 2 matrices U = exp(−i θ·τ/2), the same matrices as for spin ½ (Pauli matrices τ). A rotation by θ about the 2-axis gives cos(θ/2) u + sin(θ/2) d: the vector turns by only θ/2. So θ = π takes u to d (orthogonal states, 90° in the drawing), and θ = 2π gives −u: a full turn flips the sign, as for spin ½. Heisenberg 1932 for (p, n), Wigner 1937 "isotopic spin"; today at the quark level. Isospin is broken only slightly: m_d − m_u ≈ 2.5 MeV and electromagnetism.
+:::
+
+## Isospin: the length of the flavour vector
+
+::::: {.picture-layout .iso-layout}
+::: {.picture-copy}
+Same algebra as spin: $\mathbf I^2=I(I+1)$ is the **length**, $I_3$ the projection.
+
+One light quark: $I=\tfrac12$, with $I_3(u)=+\tfrac12$, $I_3(d)=-\tfrac12$.
+
+A multiplet: hadrons that rotate into each other, $2I+1$ charge partners.
+
+::: {.check}
+How many charge states has a particle with $I=\tfrac32$?
+:::
+:::
+
+::: {.picture-visual}
+![](figures/isospin-multiplets.svg){fig-alt="Isospin multiplets on the I3 axis: the quark doublet d, u (I = 1/2), the nucleon doublet n, p (I = 1/2), and the pion triplet pi minus, pi zero, pi plus (I = 1), drawn as bags with coloured quarks."}
+:::
+:::::
+
+::: {.notes}
+2 minutes. Rotations change I₃ (the mixture of u and d) but never I, exactly as rotations never change j in the spin widget. So particles in one multiplet have (nearly) the same mass: n 939.6 and p 938.3 MeV; π± 139.6 and π⁰ 135.0 MeV. Answer: four (Δ⁻, Δ⁰, Δ⁺, Δ⁺⁺).
+:::
+
+## Two light quarks: good and bad diquarks
+
+:::: {.slide-body}
+
+::: {.wide-figure style="--fig-h:640px"}
+![](figures/diquarks.svg){fig-alt="Two-quark bags. Left, green, I = 1, symmetric, three states: dd, (ud + du)/root 2, uu at I3 = −1, 0, +1; labelled bad diquark (with spin 1), as in Sigma c. Right, purple, glowing, I = 0, antisymmetric: (ud − du)/root 2 at I3 = 0; labelled good diquark (with spin 0), as in Lambda c. Caption: 2 × 2 = 3 + 1, exactly like two spins."}
+:::
+
+::: {.check}
+Colour of a qq pair is antisymmetric, so flavour × spin is symmetric: $I=0$ goes with $S=0$, $I=1$ with $S=1$.
+:::
+
+::::
+
+::: {.notes}
+3 minutes. ½ ⊗ ½ = 1 ⊕ 0 for flavour: the same Clebsch–Gordan numbers as for two spins. The isospin-0 pair (ud − du)/√2 with spin 0 is the "good" diquark: attractive, light; it sits in the Λ and Λ_c (udc: the light pair with I = 0). The isospin-1 pair with spin 1 is the "bad" diquark: Σ_c (uuc, udc, ddc) is about 170 MeV heavier than Λ_c. Lecture 16 did Σ_c and Λ_c the same way. Diquarks are not free particles: a qq pair is a colour 3̄, not a singlet.
+:::
+
+## Three light quarks: baryons
+
+:::: {.slide-body}
+
+$\tfrac12\otimes\tfrac12\otimes\tfrac12=\big(1\oplus0\big)\otimes\tfrac12=\tfrac32\oplus\tfrac12\oplus\tfrac12$
+
+::: {.wide-figure style="--fig-h:660px"}
+![](figures/iso-baryons.svg){fig-alt="Three-quark bags on the I3 axis. Top, green, I = 3/2, symmetric: Delta minus (ddd), Delta zero (udd), Delta plus (uud), Delta plus plus (uuu): the Delta(1232). Bottom, purple, I = 1/2, mixed symmetry, appears twice: n (udd) and p (uud): N(939)."}
+:::
+
+::::
+
+::: {.notes}
+2 minutes. Add the third quark to the diquarks: the bad diquark (1) gives 3/2 ⊕ ½, the good diquark (0) gives ½. The quartet is the Δ (all four charges seen in πN scattering, section 4); the doublet is the nucleon. The two doublets differ by the symmetry in quarks 1, 2: they combine with spin into the proton wavefunction (section 5). 8 = 4 + 2 + 2, as for three spins in the quick check.
+:::
+
+## Antiquarks: (−d̄, ū)
+
+::::: {.picture-layout .iso-layout}
+::: {.picture-copy}
+Antiquarks rotate with the complex conjugate matrix $U^*$.
+
+Rename: $(1,0)=-\bar d$, $\;(0,1)=\bar u$. Then they rotate **exactly like quarks**.
+
+$I_3(-\bar d)=+\tfrac12$, $\;I_3(\bar u)=-\tfrac12$.
+
+::: {.check}
+SU(2) only: $\bar{\mathbf2}\cong\mathbf2$. For SU(3), $\bar{\mathbf3}\neq\mathbf3$ (next section).
+:::
+:::
+
+::: {.picture-visual}
+![](figures/iso-antiquarks.svg){fig-alt="Quark doublet d = (0, 1), u = (1, 0) and below it the antiquark doublet anti-u = (0, 1), minus anti-d = (1, 0), on the I3 axis at −1/2 and +1/2."}
+:::
+:::::
+
+::: {.notes}
+2 minutes. For any SU(2) matrix U, U* = τ₂ U τ₂: the conjugate representation is equivalent to the original after the swap and one minus sign. That is the origin of the −d̄ (Thomson 9.3; Lecture 16). Charges check: −d̄ has Q = +1/3 and I₃ = +½, ū has Q = −2/3 and I₃ = −½: antiquarks have Y = −1/3 (next section).
+:::
+
+## Mesons: triplet and singlet again
+
+:::: {.slide-body}
+
+::: {.wide-figure style="--fig-h:640px"}
+![](figures/iso-mesons.svg){fig-alt="Quark–antiquark bags. Left, green, I = 1 triplet: pi minus = d anti-u, pi zero = (u anti-u − d anti-d)/root 2, pi plus = − u anti-d at I3 = −1, 0, +1. Right, purple, I = 0 singlet: (u anti-u + d anti-d)/root 2, as in eta and omega (mixed with s anti-s). Caption: 2 × 2 = 3 + 1 again, the same Clebsch–Gordan numbers as two spins."}
+:::
+
+::::
+
+::: {.notes}
+2 minutes. Read off with the table: |1,1⟩ = u ⊗ (−d̄) = −ud̄; |1,0⟩ = (u ū + d (−d̄))/√2 = (uū − dd̄)/√2; |1,−1⟩ = dū; singlet (uū + dd̄)/√2. The overall signs are conventions (Thomson writes π⁺ = −ud̄). The π⁰ and the I = 0 state have the same quarks but different isospin; the I = 0 light mesons (η, ω) also mix with ss̄: SU(3), next.
+:::
+
+## The strong force cannot see I₃ {.landmark}
+
+:::: {.slide-body}
+
+If the strong Hamiltonian commutes with the rotations, $[H,\mathbf I]=0$, then
+$\;H\,\big(I_-\lvert\psi\rangle\big)=I_-H\lvert\psi\rangle=E\,\big(I_-\lvert\psi\rangle\big)$: **moving along a multiplet keeps the mass.**
+
+::: {.wide-figure style="--fig-h:760px"}
+![](figures/sigmac-multiplet.svg){fig-alt="Top: the Sigma c triplet as three bags, Sigma c zero (ddc, 2453.8 MeV), Sigma c plus (udc, 2452.7 MeV) and Sigma c plus plus (uuc, 2454.0 MeV), joined by a green band, with arrows I plus and I minus between neighbours; beside them, glowing, the Lambda c plus (udc, 2286.5 MeV) with I = 0. Bottom: Sigma c plus = 1/root 2 times the bag u d c plus 1/root 2 times the bag d u c, the middle dot written in the old product states; Lambda c plus = the same two bags with a minus sign: same quarks, the other combination, another multiplet, another mass."}
+:::
+
+::::
+
+::: {.notes}
+4 minutes. The logic in three steps. (1) The strong force treats u and d alike, so H commutes with every isospin rotation, in particular with I₋ and I₊. (2) Take an eigenstate |ψ⟩ with energy (mass) E. The commutator says I₋|ψ⟩ has the same E. So all members of a multiplet have the same mass, spin, parity and the same strong decays. (3) A dot in the diagram is not always one product state: Σc⁺ = I₋ Σc⁺⁺/√2 = (udc + duc)/√2, a combination in the tensor-product basis of the repetition. The orthogonal combination (udc − duc)/√2 has I = 0: the Λc⁺, a different multiplet and 170 MeV lighter (good diquark). Data: Σc 2453.97, 2452.65, 2453.75 MeV (spread about 1 MeV); Λc⁺ 2286.46 MeV. The small splittings come from m_d − m_u ≈ 2.5 MeV and electromagnetism, not from the strong force. Learning goal: a symmetry of H means degenerate multiplets; the dots are basis vectors of an irrep.
+:::
+
+## Check-up: what does the strong force see? {.quiz-slide}
+
+:::: {.slide-body}
+
+::: {.prompt}
+1. $m(\Sigma_c^{++})=2454.0$ MeV. Predict $m(\Sigma_c^{0})$.
+2. $\Lambda_c^+$ and $\Sigma_c^+$ are both $udc$. Must they have the same mass?
+3. $m(\pi^\pm)=139.6$ MeV, $m(\pi^0)=135.0$ MeV. Which force makes the difference?
+4. $\Delta^{++}$ exists at 1232 MeV. Which other states must exist at the same mass?
+:::
+
+::: {.check}
+Pairs, 3 minutes: answer in one line each.
+:::
+
+::::
+
+::: {.notes}
+3 minutes, pairs, then ask a few pairs. (1) About 2454 MeV: same multiplet, I₋ twice (2453.75 measured). (2) No: same quarks, but the combination differs (symmetric vs antisymmetric in u, d), so they are in different multiplets; I = 0 and I = 1 need not be degenerate (2286 vs 2453 MeV). (3) Electromagnetism (and m_u ≠ m_d): the photon sees the charge, i.e. I₃; the strong force does not. (4) Δ⁺, Δ⁰, Δ⁻: the I = 3/2 quartet, all at 1232 MeV. Bridge: SU(3) does the same with u, d, s, but m_s is 90 MeV larger, so its multiplets split by about 150 MeV per s quark. Watch for that in the decuplet.
+:::
+
+## 3 · SU(3) multiplets {.section-title}
+
+:::: {.slide-body}
+
+New rotations, new pictures
+
+::: {.subtle}
+weight diagrams 1, 3, 3̄, 6, 8, 10 · Thomson 9.6
+:::
+
+::::
+
+::: {.notes}
+Twenty minutes. Message: SU(3) is a group of rotations that we cannot picture in space, but its multiplets can be drawn, and every line in the drawing is an SU(2) stick we already know.
+:::
+
+## SU(3): rotations of three flavours
+
+::::: {.picture-layout .su3-layout}
+::: {.picture-copy}
+$(u,d,s)\to U(u,d,s)$, with $U=e^{-i\theta_a\lambda_a/2}$: **8 angles**, not 3.
+
+Not rotations of space: a rotation **in flavour space**.
+
+Two generators are diagonal, $I_3$ and $Y$: **two axes**, so the diagrams are flat.
+
+Inside: three SU(2), the ladders $I_\pm$ ($u\leftrightarrow d$), $U_\pm$ ($d\leftrightarrow s$), $V_\pm$ ($u\leftrightarrow s$).
+:::
+
+::: {.picture-visual}
+![](figures/su3-triplets.svg){fig-alt="Left: the quark triplet in the I3–Y plane, a triangle with u at (1/2, 1/3), d at (−1/2, 1/3) and s at (0, −2/3); the ladder operators I± between d and u, U± between d and s, V± between u and s. Right: the antiquark triplet, the inverted triangle with anti-u at (−1/2, −1/3), anti-d at (1/2, −1/3), anti-s at (0, 2/3)."}
+:::
+:::::
+
+::: {.notes}
+4 minutes. SU(N) has N² − 1 generators: 3 for SU(2), 8 for SU(3). The Gell-Mann matrices λ₁…λ₈ play the role of the Pauli matrices; λ₁, λ₂, λ₃ are the Pauli matrices in the (u, d) corner. At most two of them commute (the rank is 2): λ₃ and λ₈. So a state has two labels, I₃ = λ₃/2 and Y = λ₈/√3, and is a point in a plane, not on a line. These are "crazy" rotations: they turn a u quark into an s quark, which no rotation of space does. The symmetry holds as long as m_s ≈ m_u, m_d is a fair approximation: about 150 MeV per s quark compared with hadron masses of 1 GeV. The antiquark triangle points the other way: 3̄ is not equivalent to 3 (for SU(2), 2̄ ≅ 2).
+:::
+
+## The eight generators: Gell-Mann matrices
+
+:::: {.slide-body}
+
+::::: {.gm-grid}
+::: {.gm}
+$\lambda_1=\begin{pmatrix}0&1&0\\1&0&0\\0&0&0\end{pmatrix}$
+
+[u ↔ d]{.gm-tag}
+:::
+
+::: {.gm}
+$\lambda_2=\begin{pmatrix}0&-i&0\\i&0&0\\0&0&0\end{pmatrix}$
+
+[u ↔ d]{.gm-tag}
+:::
+
+::: {.gm .diag}
+$\lambda_3=\begin{pmatrix}1&0&0\\0&-1&0\\0&0&0\end{pmatrix}$
+
+[diagonal]{.gm-tag}
+:::
+
+::: {.gm}
+$\lambda_4=\begin{pmatrix}0&0&1\\0&0&0\\1&0&0\end{pmatrix}$
+
+[u ↔ s]{.gm-tag}
+:::
+
+::: {.gm}
+$\lambda_5=\begin{pmatrix}0&0&-i\\0&0&0\\i&0&0\end{pmatrix}$
+
+[u ↔ s]{.gm-tag}
+:::
+
+::: {.gm}
+$\lambda_6=\begin{pmatrix}0&0&0\\0&0&1\\0&1&0\end{pmatrix}$
+
+[d ↔ s]{.gm-tag}
+:::
+
+::: {.gm}
+$\lambda_7=\begin{pmatrix}0&0&0\\0&0&-i\\0&i&0\end{pmatrix}$
+
+[d ↔ s]{.gm-tag}
+:::
+
+::: {.gm .diag}
+$\lambda_8=\tfrac{1}{\sqrt3}\begin{pmatrix}1&0&0\\0&1&0\\0&0&-2\end{pmatrix}$
+
+[diagonal]{.gm-tag}
+:::
+:::::
+
+::: {.eq-box .gm-box}
+Only **two are diagonal**, on $(u,d,s)$: $\quad I_3=\tfrac12\lambda_3=\mathrm{diag}(\tfrac12,-\tfrac12,0)\qquad Y=\tfrac1{\sqrt3}\lambda_8=\mathrm{diag}(\tfrac13,\tfrac13,-\tfrac23)$
+:::
+
+::::
+
+::: {.notes}
+3 minutes. The SU(3) analogue of the Pauli matrices: Hermitian, traceless, 3 × 3, normalised Tr(λ_a λ_b) = 2δ_ab. Read them in pairs. λ₁, λ₂ are σ₁, σ₂ in the (u, d) corner: together with λ₃ they form the isospin SU(2), with ladder I± = (λ₁ ± iλ₂)/2. λ₄, λ₅ do the same for (u, s): the V-spin ladder V±. λ₆, λ₇ for (d, s): the U-spin ladder U±. That leaves two diagonal matrices, λ₃ and λ₈ (orange). Diagonal matrices commute, so a state can carry both eigenvalues at once: I₃ and Y. That is why every SU(3) multiplet is drawn in a plane. Read off the quark coordinates: u = (½, ⅓), d = (−½, ⅓), s = (0, −⅔), the triangle of the previous slide. λ₈ is traceless only with the −2 in the corner; the 1/√3 fixes the normalisation. Charge is a combination of the two: Q = I₃ + Y/2 = diag(⅔, −⅓, −⅓). Ask: why can there be no third diagonal one? (A traceless diagonal 3 × 3 matrix has two free entries: the rank of SU(3) is 2.)
+:::
+
+## Hypercharge: the second axis {.landmark}
+
+:::: {.slide-body}
+
+::: {.wide-figure style="--fig-h:520px"}
+![](figures/hypercharge.svg){fig-alt="Left: the quark triangle u, d, s; the isospin doublet (d, u) has mean charge 1/6, so Y = 1/3; s has charge −1/3, so Y = −2/3. Right: the baryon octet with rows n p (mean charge +1/2, Y = +1), Sigma minus, Sigma zero and Lambda, Sigma plus (mean charge 0, Y = 0), Xi minus, Xi zero (mean charge −1/2, Y = −1). Caption: Y = 2 × the mean charge of the isospin multiplet."}
+:::
+
+::: {.eq-box .long}
+$$Y=B+S,\qquad Q=I_3+\frac Y2\qquad(\text{Gell-Mann–Nishijima})$$
+:::
+
+::: {.check}
+$Y=\lambda_8/\sqrt3=\mathrm{diag}(\tfrac13,\tfrac13,-\tfrac23)$: equal for u and d, so a whole isospin multiplet has **one** $Y$.
+:::
+
+::::
+
+::: {.notes}
+4 minutes, very important: Y is the vertical axis of every SU(3) diagram. Three ways to say what it is. (1) Counting: Y = B + S, baryon number plus strangeness, with S = −(number of s quarks) + (number of s̄); the history of strangeness comes in section 4; quarks: u, d have B = 1/3, S = 0, Y = 1/3; s has B = 1/3, S = −1, Y = −2/3; antiquarks the opposite. (2) Charge: Q = I₃ + Y/2, so Y/2 is the charge of the centre of an isospin multiplet: (n, p) centre at Q = ½, Y = 1; (Σ⁻, Σ⁰, Σ⁺) at 0, Y = 0; (K⁺, K⁰) at ½, Y = 1. Isospin explains the charge differences inside a multiplet; hypercharge says where the multiplet sits. (3) Group: Y is the second diagonal generator, λ₈/√3; it commutes with I₁, I₂, I₃ (it is the identity on the u, d block), so all members of an isospin multiplet share Y, and I₃ and Y can be measured together: two axes. Heavy flavours: the generalised formula (PDG) Q = I₃ + (B + S + C + B̃ + T)/2, with C = +1 for c, B̃ = −1 for b. Check on the decuplet: Ω⁻ has I₃ = 0, Y = 1 − 3 = −2: Q = −1. Back to Lecture 16: we used Q = I₃ + Y/2 there without the history.
+:::
+
+## SU(2): a line · SU(3): a pattern
+
+:::: {.slide-body}
+
+::: {.fig-pair .right-wide style="--fig-h:780px"}
+![](figures/su2-sticks.svg){fig-alt="SU(2) irreps as sticks of 1 to 5 dots on the m axis."}
+
+![](figures/su3-gallery.svg){fig-alt="SU(3) irreps as patterns in the I3–Y plane: 1, a single dot (singlet); 3, a downward triangle of three dots (quarks u, d, s); 3-bar, an upward triangle (antiquarks); 6, a downward triangle of six dots, three corners and three edge midpoints (qq symmetric); 8, a hexagon of six dots with a double ring at the centre (mesons, baryons with spin 1/2); 10, a large downward triangle of ten dots, four on the top row (baryons with spin 3/2)."}
+:::
+
+::::
+
+::: {.notes}
+4 minutes. Left: one label m, the multiplets are lines with 2j + 1 dots. Right: two labels (I₃, Y), the multiplets are triangles and hexagons. Each SU(3) irrep is fixed by two integers (p, q): p quark-like and q antiquark-like indices; dimension (p+1)(q+1)(p+q+2)/2. 1 = (0,0), 3 = (1,0), 3̄ = (0,1), 6 = (2,0), 8 = (1,1), 10 = (3,0). A ring around a dot means two states at the same point: the centre of the octet holds two (Σ⁰ and Λ, or π⁰ and η₈). Rule of thumb: the outer boundary has one state per point; the multiplicity grows by one per layer inwards until the layer is a triangle. Point at the 10: four rows of 4, 3, 2, 1 dots.
+:::
+
+## Every line is an SU(2) multiplet {.landmark}
+
+:::: {.slide-body}
+
+::: {.wide-figure style="--fig-h:660px"}
+![](figures/su3-lines.svg){fig-alt="The octet drawn three times. Left, blue, I-spin: horizontal lines through the dots, a doublet on top, a triplet through the centre plus a singlet, a doublet at the bottom. Middle, orange, U-spin: the same dots grouped along lines at 120 degrees. Right, green, V-spin: lines at 60 degrees. Under each: 2 + 3 + 1 + 2."}
+:::
+
+::: {.check}
+How many isospin multiplets are in the decuplet, and which $I$?
+:::
+
+::::
+
+::: {.notes}
+4 minutes. This is the key to reading the diagrams: an SU(3) multiplet is a set of dots such that every line in any of the three directions is an SU(2) stick. Horizontal lines: isospin multiplets, the charge partners (n, p), (Σ⁻, Σ⁰, Σ⁺), Λ, (Ξ⁻, Ξ⁰). The other two directions are the same statement with d ↔ s (U-spin) or u ↔ s (V-spin); U-spin multiplets have equal charge, so U-spin relates magnetic moments and electromagnetic mass shifts. Answer to the check: four rows, I = 3/2 (Δ), 1 (Σ*), ½ (Ξ*), 0 (Ω⁻). The centre of the octet: one state belongs to the horizontal triplet, the other is a singlet; in the U and V directions the two central states are split differently (another basis: Σ⁰ and Λ mix in U-spin).
+:::
+
+## Multiplying patterns
+
+:::: {.slide-body}
+
+::: {.wide-figure style="--fig-h:800px"}
+![](figures/product-3x3.svg){fig-alt="Top row: three blue quarks u, d, s in a triangle times three red quarks in a triangle equals nine states (place one triangle on every corner of the other: six points, three of them with a double ring), which equals a large downward triangle of six (symmetric in the two quarks) plus an orange upward triangle of three, 3-bar (antisymmetric). Bottom row: quarks times yellow antiquarks (an upward triangle) equals nine states, a hexagon with three states at the centre, which equals the octet (pi, K, eta 8) plus an orange singlet (u anti-u + d anti-d + s anti-s over root 3)."}
+:::
+
+::::
+
+::: {.notes}
+4 minutes, the SU(2) recipe once more. (1) Place a copy of the second triangle on every dot of the first: 9 points with multiplicities. (2) Peel: the state furthest out (uu at the top right corner) starts the largest multiplet; take its whole pattern away; repeat. 3 ⊗ 3: the 6 (symmetric: uu, (ud + du)/√2, …) and the 3̄ (antisymmetric: (ud − du)/√2, …). Remark: the antisymmetric diquark transforms like an antiquark, which is why a qq pair inside a baryon can sit where a q̄ sits in a meson. 3 ⊗ 3̄: the octet and the singlet, the meson nonet of Lecture 16. Counting: 9 = 6 + 3, 9 = 8 + 1. Next: try it yourself.
+:::
+
+## Multiplet multiplier {.demo-slide}
+
+:::: {.slide-body}
+
+::: {.widget data-src="widgets/tensor-product.html?g=su2&a=2&b=1" data-poster="widgets/tensor-product-poster.png" data-alt="Interactive tensor products: choose SU(2) or SU(3) and two multiplets; the product appears as a weight diagram with the number of states at each point; peel one multiplet at a time to decompose the product."}
+:::
+
+::::
+
+::: {.notes}
+4 minutes. (1) Starts in SU(2) with 1 ⊗ ½: columns 1, 2, 2, 1; press "peel one" twice: j = 3/2 then j = ½. (2) Try 1 ⊗ 1: 3/2 is not possible, you get 2 ⊕ 1 ⊕ 0 (5 + 3 + 1 = 9). (3) Switch to SU(3), 3 ⊗ 3: peel, 6 then 3̄. (4) 3 ⊗ 3̄: 8 ⊕ 1. (5) 6 ⊗ 3: 10 ⊕ 8. Together with 3̄ ⊗ 3 = 8 ⊕ 1 this is 3 ⊗ 3 ⊗ 3. (6) For fun: 8 ⊗ 8 = 27 ⊕ 10 ⊕ 10̄ ⊕ 8 ⊕ 8 ⊕ 1 (64 states; 8 ⊗ 8 is how two octets combine, e.g. in meson–baryon scattering). The peel rule: take the remaining state that is maximal for a functional positive on both simple roots (here 5p + 4q in Dynkin labels; "furthest up and to the right"). URL parameters: g=su2|su3, a, b (2j for SU(2); 1, 3, 3bar, 6, 6bar, 8, 10 for SU(3)), peel=all|N, static.
+:::
+
+## Three quarks: 3 ⊗ 3 ⊗ 3 = 10 ⊕ 8 ⊕ 8 ⊕ 1
+
+:::: {.slide-body}
+
+::: {.wide-figure style="--fig-h:560px"}
+![](figures/chain-333.svg){fig-alt="Three times three times three equals the 6 (blue, first two quarks symmetric) times 3 plus the 3-bar (orange, antisymmetric) times 3, which equals the decuplet (a triangle of ten dots), an octet (blue), an octet (orange) and a singlet (orange dot). Caption: 27 = 10 + 8 + 8 + 1."}
+:::
+
+::: {.statement-box}
+Mesons sit in **8 ⊕ 1**; baryons in **10** and **8**. No 3, no 6: no free quarks, no diquarks.
+:::
+
+::::
+
+::: {.notes}
+3 minutes. 6 ⊗ 3 = 10 ⊕ 8, 3̄ ⊗ 3 = 8 ⊕ 1. The 10 is totally symmetric in the three flavours, the singlet totally antisymmetric (uds − usd + …), the two octets have mixed symmetry. Which of these appear in nature with which spin depends on the full wavefunction (section 4, the Δ⁺⁺, and section 5). The observation that hadrons only come in 1, 8 and 10 (never 3 or 6) is the flavour shadow of confinement: only colour singlets exist (Lecture 18). Bridge: how did anyone find these patterns? With beams, liquid hydrogen and cameras.
+:::
+
+## 4 · How the multiplets were found {.section-title}
+
+:::: {.slide-body}
+
+Beams, bubble chambers and the Ω⁻
+
+::: {.subtle}
+1950–1964 · Thomson 9.6–9.7
+:::
+
+::::
+
+::: {.notes}
+About 50 minutes. The story in four steps: a flood of new particles; how they were seen; the first resonance and isospin; the patterns, the Ω⁻ prediction and the Δ⁺⁺ puzzle. What students should take away: (1) members of a multiplet have the same mass, and SU(3) breaking is regular (+150 MeV per s quark); (2) a pattern with a hole predicts a particle, with charge, strangeness and mass; (3) conservation laws decide which force can act, and the force sets the lifetime (track or no track); (4) the Δ⁺⁺ contradicts Fermi statistics unless quarks carry a hidden three-valued label: colour. Each of these has a question for the students on its slide.
+:::
+
+## The particle zoo
+
+:::: {.slide-body}
+
+![](figures/discoveries-per-year.png){.wide-figure style="--fig-h:560px" fig-alt="Bar chart of hadron discoveries per year from 1920 to September 2026. A few discoveries before 1960, a boom of 10 to 17 per year in the 1960s and 1970s (grey: others, mostly bubble-chamber and fixed-target experiments), a quieter 1990s, and a new rise after 2000, coloured by experiment: LHCb 76, Belle 34, BESIII 33, CLEO 22, BaBar 16."}
+
+::: {.credit}
+LHCb collaboration, LHCb-FIGURE-2026-010 (CC BY 4.0)
+:::
+
+::: {.check}
+In this count: about 20 hadrons by 1960, about 100 by 1970, and no order among them at first.
+:::
+
+::::
+
+::: {.notes}
+3 minutes. Before 1950: the pion (1947, cosmic rays in emulsion) and the "V particles" (K and Λ, cloud chambers). From the 1950s accelerators deliver beams of pions and kaons on demand, and the bubble chamber records every collision in full. Many new states are short-lived resonances, seen as peaks in invariant mass. Questions of the time: why so many? Is there a pattern? The Eightfold Way (Gell-Mann, Ne'eman, 1961) answered the second question; quarks (Gell-Mann, Zweig, 1964) the first. The modern second wave (heavy flavour, exotics) is in the AEPSHEP lectures linked from the course page.
+:::
+
+## From accelerator to photograph
+
+:::: {.slide-body}
+
+::: {.wide-figure style="--fig-h:700px"}
+![](figures/beamline.svg){fig-alt="Schematic of a 1960s fixed-target experiment: a proton synchrotron ring (AGS 33 GeV, PS 28 GeV); extracted protons hit a target; a spray of pions, kaons and protons; a bending magnet selects the momentum; an electric-field separator moves kaons apart from pions; focusing quadrupoles; a 5 GeV/c K-minus beam enters a liquid-hydrogen bubble chamber in a magnet, where the protons of the hydrogen are the target and the tracks curve; three cameras take stereo photographs. Caption: expand, film, scan by eye, measure points, fit the kinematics."}
+:::
+
+::::
+
+::: {.notes}
+4 minutes. (1) The synchrotron accelerates protons (Brookhaven AGS 33 GeV from 1960, CERN PS 28 GeV from 1959; earlier the Berkeley Bevatron, 6 GeV). (2) The protons hit a metal target: secondary hadrons of all kinds. (3) A bending magnet picks one momentum (Lecture 7: p = 0.3 B R); at equal momentum, kaons and pions have different velocities, and crossed electric and magnetic fields (the separator) deflect them differently, so the beam can be enriched in K⁻. (4) The bubble chamber: liquid hydrogen just below its boiling point; a piston expands it, the liquid becomes superheated, and charged tracks leave strings of bubbles within milliseconds; flash, three cameras, recompress. One picture per accelerator pulse. The hydrogen nucleus is a proton: the chamber is target and detector at once. (5) The film goes to scanning tables, where people (often a large team of "scanners") look for topologies, measure points on the tracks, and computer programs reconstruct momenta and fit the kinematics with energy and momentum conservation (Lecture 2). Missing neutral particles are inferred from the fit.
+:::
+
+## Bubble chambers
+
+:::: {.slide-body}
+
+::: {.fig-pair .left-wide style="--fig-h:620px"}
+![](figures/alvarez-72inch.jpg){fig-alt="Black-and-white photograph from 1958: Luis Alvarez leans on the railing of a platform above the 72-inch bubble chamber, among gauges, pipes and hoses."}
+
+![](figures/lambda-event-1959.jpg){fig-alt="Bubble-chamber photograph from about 1959: white bubble tracks on black, with an inset line drawing identifying the production and decay of a neutral lambda and an anti-lambda hyperon, each decaying into a charged pair seen as a V."}
+:::
+
+::: {.cap}
+Left: L. Alvarez at the Berkeley 72-inch hydrogen chamber, 1958. Right: production and decay of Λ and Λ̄, about 1959.
+:::
+
+::: {.credit}
+Lawrence Berkeley National Laboratory, via Wikimedia Commons (public domain)
+:::
+
+::::
+
+::: {.notes}
+3 minutes. The 72-inch chamber (1.8 m, 500 litres of liquid hydrogen, 1959) was the workhorse of the Alvarez group; Alvarez received the 1968 Nobel Prize for the hydrogen bubble chamber and the data analysis that found many resonances. Right: the classic signature of strange particles. A neutral particle leaves no track; it shows up as a V where it decays into two charged particles (Λ → pπ⁻, Λ̄ → p̄π⁺). The neutral track is reconstructed from the momenta of the V: its direction must point back to the production vertex. Ask: why are the tracks curved? (Magnetic field, momentum measurement.) Why do some spiral? (Low-energy electrons knocked out of atoms, δ rays.)
+:::
+
+## Strange particles: made fast, decay slowly
+
+::::: {.picture-layout .ud-layout}
+::: {.picture-copy}
+1950s: K, Λ, Σ are produced **strongly** (millibarns) but live $10^{-10}$ s, not $10^{-23}$ s.
+
+Always **in pairs**: $\pi^-p\to K^0\Lambda$ yes, $\pi^-p\to K^0n$ never.
+
+Gell-Mann, Nishijima 1953: a new number, **strangeness $S$**, kept by strong and electromagnetic forces, broken by the weak force.
+
+::: {.check}
+Allowed? $\pi^-p\to K^+\Sigma^-$ $\;\cdot\;$ $\pi^-p\to K^-\Sigma^+$
+:::
+:::
+
+::: {.picture-visual}
+![](figures/lambda-event-1959.jpg){fig-alt="Bubble-chamber photograph from 1959: curling tracks and a V-shaped pair of tracks from the decay of an unseen neutral particle, a Lambda."}
+
+::: {.credit}
+LBNL, public domain
+:::
+:::
+:::::
+
+::: {.notes}
+3 minutes. The puzzle (Pais 1952, "associated production"): strange particles appear in strong reactions with cross sections of millibarns, but decay with lifetimes of 10⁻¹⁰ s, typical of the weak interaction. Solution: a conserved quantum number S. K⁺, K⁰: S = +1 (contain s̄); Λ, Σ: S = −1; Ξ: −2; Ω⁻: −3. Strong production keeps S (π⁻p → K⁰Λ: 0 → +1 − 1); the decay Λ → pπ⁻ changes S by one unit and can only go weakly: a long lifetime and a visible V in the chamber (the photograph). Answers: K⁺Σ⁻: +1 − 1 = 0, allowed (seen); K⁻Σ⁺: −1 − 1 = −2, forbidden. Sign convention: s quark has S = −1 (historical, fixed before quarks). Section 3 used S as a quark count (S = −number of s quarks); this is where the number came from. It returns at once with the Ω⁻ (S = −3).
+:::
+
+## The first resonance: Δ(1232)
+
+:::: {.slide-body}
+
+::: {.wide-figure style="--fig-h:760px"}
+![](figures/pion-proton.svg){fig-alt="Total cross sections of pi-plus proton (red) and pi-minus proton (blue) versus the centre-of-mass energy from 1.1 to 2.1 GeV. Red rises to a sharp peak of about 200 mb at 1.23 GeV, marked Delta(1232); blue peaks at about 70 mb at the same energy and has further bumps near 1.5 and 1.7 GeV. Open squares mark the first measurements by Anderson, Fermi, Long and Nagle (1952) on the rising edge. Labels: pi-plus p only I = 3/2; pi-minus p I = 3/2 and 1/2; at the peak the ratio is about 3 to 1."}
+:::
+
+::::
+
+::: {.notes}
+4 minutes. A pion beam on a hydrogen target: count the pions that are not scattered (transmission). 1952: Fermi's group at the Chicago synchrocyclotron sees σ(π⁺p) rise steeply up to their maximum pion energy (open squares); the peak itself was mapped in 1953–54 at the Brookhaven Cosmotron. Peak at √s = 1232 MeV, width about 117 MeV, lifetime 6 × 10⁻²⁴ s: a resonance, not a particle with a track. x axis: √s = m(πp), the invariant mass (Lecture 2); p_lab ≈ 0.3 GeV/c at the peak. Question: why is π⁺p three times larger than π⁻p at the peak? Board on the next slide. Data: PDG compilation of π±p total cross sections (rpp2022 files), local copy in data/.
+:::
+
+## Isospin predicts 3 : 1 {.landmark}
+
+:::: {.slide-body}
+
+If only $I=\tfrac32$ resonates, with amplitude $\mathcal M_{3/2}$:
+
+::: {.compare-table .tight}
+| process | amplitude | $\sigma\propto$ |
+|---|---|---|
+| $\pi^+p\to\pi^+p$ | $\mathcal M_{3/2}$ | $1$ |
+| $\pi^-p\to\pi^-p$ | $\tfrac13\,\mathcal M_{3/2}$ | $\tfrac19$ |
+| $\pi^-p\to\pi^0n$ | $\tfrac{\sqrt2}{3}\,\mathcal M_{3/2}$ | $\tfrac29$ |
+:::
+
+::: {.eq-box}
+$$\frac{\sigma(\pi^+p)}{\sigma(\pi^-p)}=\frac{1}{\tfrac19+\tfrac29}=3$$
+:::
+
+::::
+
+::: {.notes}
+5 minutes, at the board. Strong interactions conserve isospin: the amplitude is diagonal in I and does not depend on I₃ (Wigner–Eckart). Expand initial and final states with the Clebsch–Gordan coefficients of the repetition: ⟨π⁻p|T|π⁻p⟩ = (1/3)M₃/₂ + (2/3)M₁/₂; ⟨π⁰n|T|π⁻p⟩ = (√2/3)M₃/₂ − (√2/3)M₁/₂. Set M₁/₂ = 0 near 1232 MeV. The total π⁻p cross section sums both final states: 1/9 + 2/9 = 1/3. Data at the peak: about 200 mb against 70 mb. Conclusion: the resonance has I = 3/2, four charge states Δ⁺⁺, Δ⁺, Δ⁰, Δ⁻, and the Δ⁺⁺ (π⁺p, charge +2) is the clearest of them. Thomson 9.3 works the same example; Sheet 9 has related problems. The bumps in π⁻p at 1.5 and 1.7 GeV are I = ½ nucleon resonances, absent in π⁺p.
+:::
+
+## Mesons: the same pattern twice
+
+:::: {.slide-body}
+
+::: {.fig-pair style="--fig-h:800px"}
+![](figures/nonet.svg){fig-alt="The pseudoscalar meson nonet as a hexagon: kaons K0 and K+ on top, pions at the sides, K− and anti-K0 at the bottom, pi0, eta and eta prime at the centre; masses from 135 to 958 MeV."}
+
+![](figures/vector-nonet.svg){fig-alt="The vector meson nonet as a hexagon: K*0 and K*+ on top (896, 892 MeV), rho minus and rho plus at the sides (775 MeV), K*− and anti-K*0 at the bottom, and at the centre rho0 (775), omega (783) and, glowing, phi (1019) drawn as s anti-s. Caption: vector mesons, J^P = 1^−, the same 3 ⊗ 3-bar = 8 ⊕ 1; phi is almost pure s anti-s."}
+:::
+
+::::
+
+::: {.notes}
+3 minutes. Left, J^P = 0⁻ (Lecture 16): quark spins antiparallel. Right, J^P = 1⁻: quark spins parallel, same flavour pattern. The vector mesons were found in 1961–62 in bubble chambers as peaks in invariant-mass spectra: ρ in π⁻p → π⁻π⁰p (Brookhaven), ω in p̄p → π⁺π⁻π⁰ + 2π (Berkeley 72-inch chamber, Maglić, Alvarez, Rosenfeld, Stevenson), K* in K⁻p → K̄πp, φ in K⁻p → ΛKK̄. Within months the nine vector mesons filled 8 ⊕ 1. Ideal mixing: ω ≈ (uū + dd̄)/√2, φ ≈ ss̄; check: φ decays mostly to KK̄ (83%) although ππ π is energetically easier, because it keeps its s and s̄ quarks (Zweig rule). Drop this slide if short of time.
 :::
 
 ## Baryons: the octet
@@ -88,7 +821,7 @@ The lightest baryons, $J^P=\tfrac12^+$: the proton and neutron in a family of ei
 Centre: $\Sigma^0$ ($I=1$) and $\Lambda$ ($I=0$), both $uds$.
 
 ::: {.check}
-No uuu, ddd, sss in the octet: why? Next section.
+No uuu, ddd, sss in the octet: why? Answered at the end of this section.
 :::
 :::
 
@@ -98,149 +831,283 @@ No uuu, ddd, sss in the octet: why? Next section.
 :::::
 
 ::: {.notes}
-2 minutes. The Σ⁰–Λ pair is the Σc⁺–Λc⁺ pair with c replaced by s: ud in isospin 1 or 0. The question at the bottom is the bridge: uuu with spin ½ would need two identical quarks with antiparallel spins in a symmetric state; the symmetry of the full wavefunction forbids it.
+2 minutes. By 1961 all eight were known: n and p, the Λ (1950s, cosmic rays and the Cosmotron), Σ (1953), Ξ (1952, cosmic rays). Gell-Mann and Ne'eman put them in one octet (the "Eightfold Way"). The Σ⁰–Λ pair is the Σc⁺–Λc⁺ pair of Lecture 16 with c replaced by s: ud in isospin 1 or 0. Gell-Mann–Okubo mass relation for the octet: 2(m_N + m_Ξ) = 3m_Λ + m_Σ, 4514 vs 4540 MeV.
 :::
 
-## 2 · Spin × flavour {.section-title}
+## The decuplet in 1962: one corner empty
 
-:::: {.slide-body}
-
-The proton wavefunction and its magnetic moment
-
-::: {.subtle}
-Thomson 9.4–9.5
-:::
-
-::::
-
-## The full baryon wavefunction
-
-::::: {.picture-layout .delta-layout}
+::::: {.picture-layout .iso-layout}
 ::: {.picture-copy}
-$$\psi=\psi_\text{space}\;\psi_\text{colour}\;\psi_\text{spin}\;\psi_\text{flavour}$$
+$J^P=\tfrac32^+$, nine states known by July 1962.
 
-Three identical fermions: $\psi$ antisymmetric under any swap.
+**Each row: one mass** (isospin).
 
-- colour singlet: **antisymmetric**
-- ground state, $L=0$: symmetric
-- so spin × flavour: **symmetric**
+**Each row down: +150 MeV** (one more s quark).
 
 ::: {.check}
-Δ⁺⁺ = u↑u↑u↑ is symmetric in everything but colour. Without colour it could not exist.
+Predict the empty corner: quarks, charge, strangeness, mass.
 :::
 :::
 
 ::: {.picture-visual}
-![](figures/delta-pp.svg){fig-alt="The Delta plus plus as a bag with three u quarks, red, green and blue, all with spin up: symmetric in flavour and spin."}
+![](figures/decuplet-1962.svg){fig-alt="The baryon decuplet as known in July 1962, as a triangle of bags. Top row Delta minus, zero, plus, plus plus (ddd, udd, uud, uuu) at 1232 MeV, found 1952. Next row Sigma star minus, zero, plus (dds, uds, uus) at 1385 MeV, found 1960. Next row Xi star minus and zero (dss, uss) at 1533 MeV, found 1962. Bottom corner: an empty dashed circle with a question mark at Y = −2, mass unknown. Mass ladder on the right: steps +153, +148, then + ?."}
 :::
 :::::
 
 ::: {.notes}
-3 minutes. The colour singlet ε_ijk r g b is antisymmetric under any swap: that is the only way three colours make a singlet. This was the historical puzzle of the Δ⁺⁺ (Greenberg 1964, Han–Nambu 1965, the debate on Sheet 8). The decuplet (J = 3/2) is then symmetric in spin and symmetric in flavour: 4 spin states × 10 flavour states. The octet must combine the mixed-symmetry spin and flavour states.
+4 minutes. Learning goal: a symmetry pattern predicts a particle. First let the students read two regularities off the picture. (1) Along a row the mass is the same: isospin, as on the Σc slide. (2) Each row down adds one s quark and about 150 MeV: SU(3) is broken by m_s, but in a regular way (Gell-Mann–Okubo: equal spacing in the decuplet). Then ask for the corner, 2 minutes in pairs. Answers: sss; Y = −2, I₃ = 0, so Q = I₃ + Y/2 = −1; S = −3; I = 0 (a single state); mass ≈ 1533 + 150 ≈ 1680 MeV. This is what Gell-Mann said at the CERN conference in July 1962, right after the Ξ*(1530) was announced. Σ*(1385): Berkeley 72-inch chamber 1960 (Alston et al.). Ξ*(1530): Brookhaven and UCLA 1962.
 :::
 
-## Spin ½ from mixed symmetry
+## Too light to decay strongly
 
-:::: {.slide-body}
+::::: {.picture-layout .iso-layout}
+::: {.picture-copy}
+Strong decays keep $S=-3$: the lightest final state is $\Xi\bar K$, 1809 MeV.
 
-For three spins: $\mathbf2\otimes\mathbf2\otimes\mathbf2=\mathbf4_S\oplus\mathbf2_{MS}\oplus\mathbf2_{MA}$. Same for $u,d$ flavour.
+At 1680 MeV that door is **closed**.
 
-::::: {.two-col .big-rules}
-::: {.rule}
-[Symmetric in quarks 1, 2]{.rule-head}
+Only the weak force can change $S$, by one unit: $\Omega^-\to\Lambda K^-$, $\Xi\pi$.
 
-$\chi_S=\frac1{\sqrt6}\big(2\text{↑}\text{↑}\text{↓}-\text{↑}\text{↓}\text{↑}-\text{↓}\text{↑}\text{↑}\big)$
+Weak means slow: $\tau\approx10^{-10}$ s, $c\tau\approx2.5$ cm, **a visible track**.
 
-$\phi_S=\frac1{\sqrt6}\big(2uud-udu-duu\big)$
+::: {.check}
+Compare: $\Delta\to N\pi$ is strong, $\tau\approx6\times10^{-24}$ s. No track at all.
+:::
 :::
 
-::: {.rule}
-[Antisymmetric in quarks 1, 2]{.rule-head}
-
-$\chi_A=\frac1{\sqrt2}\big(\text{↑}\text{↓}\text{↑}-\text{↓}\text{↑}\text{↑}\big)$
-
-$\phi_A=\frac1{\sqrt2}\big(udu-duu\big)$
+::: {.picture-visual}
+![](figures/omega-thresholds.svg){fig-alt="Mass scale from 1400 to 2200 MeV. Orange line: Omega minus, about 1680 predicted, 1672 today. Above it in red, strong decay channels with strangeness −3: Xi anti-K at 1809 MeV and Lambda anti-K anti-K at 2103 MeV, marked too heavy, closed. Below it in green, weak channels that change strangeness by one: Lambda K minus at 1609 and Xi0 pi minus at 1455 MeV, marked open, with arrows from the Omega line."}
 :::
 :::::
 
-::: {.eq-box}
-$$p\text{↑}\;=\frac1{\sqrt2}\big(\phi_S\,\chi_S+\phi_A\,\chi_A\big)$$
+::: {.notes}
+3 minutes. Learning goal: lifetimes tell which force acts; conservation laws close doors. Ask first: "the Ω⁻ is a baryon with S = −3; into what could it decay strongly?" The strong force conserves strangeness, so the final state must contain three s quarks: a Ξ (two s) plus a K̄ (one s), 1809 MeV or more; or Λ K̄ K̄, 2103 MeV. Both are heavier than the Ω⁻: no strong decay, no electromagnetic decay either (it also conserves S). The weak force changes s → u, one unit at a time: ΛK⁻ (68% today), Ξ⁰π⁻ (24%), Ξ⁻π⁰ (9%). This was Gell-Mann's decisive argument: the new particle would leave a track a few centimetres long in a bubble chamber, followed by a cascade of further weak decays. The other decuplet members all decay strongly (Δ → Nπ, Σ* → Λπ, Ξ* → Ξπ) and have no tracks.
 :::
 
-::::
+## How to make it, how to see it
+
+::::: {.picture-layout .ud-layout}
+::: {.picture-copy .pred-list}
+Make: $K^-p\to\Omega^-K^+K^0$, strangeness $-1\to-3+1+1$.
+
+Then a chain of weak decays, each with $\Delta S=1$, ending in protons, pions and photons.
+
+Brookhaven built a separated 5 GeV/c $K^-$ beam for its new 80-inch hydrogen chamber.
+
+::: {.check}
+Why two kaons in the production? Count the strangeness.
+:::
+:::
+
+::: {.picture-visual}
+![](figures/omega-chain.svg){fig-alt="The production and decay chain: K− p → Ω− K+ K0 (strong, strangeness −1 → −3 +1 +1); Ω− → Ξ0 π− (weak, ΔS = 1); Ξ0 → Λ π0 (weak); Λ → p π− (weak); π0 → γ γ → e+e− e+e− (electromagnetic)."}
+:::
+:::::
 
 ::: {.notes}
-4 minutes. Neither combination φ_Sχ_S nor φ_Aχ_A is symmetric under all swaps, but the sum is: under 1 ↔ 2 both terms are symmetric (S·S, A·A); under 1 ↔ 3 they mix into each other and the sum stays. χ_S: first two spins in spin 1, coupled with the third to ½ (Clebsch–Gordan 1 ⊗ ½ from the earlier slide: √(2/3)|1,1⟩↓ − √(1/3)|1,0⟩↑). χ_A: first two in spin 0. Count: decuplet 4 × 10 = 40, octet 2 × 8 = 16, total 56 = the symmetric irrep of SU(6).
+3 minutes. The strong production must conserve strangeness: a K⁻ brings S = −1, the Ω⁻ has S = −3, so two particles with S = +1 must appear: K⁺ and K⁰. That needs a high-energy kaon beam: 5 GeV/c from the AGS, separated from the much more numerous pions by electrostatic separators. Walk down the chain: Ω⁻ → Ξ⁰π⁻ (weak), Ξ⁰ → Λπ⁰ (weak), Λ → pπ⁻ (weak), π⁰ → γγ (electromagnetic). Today the main decay is Ω⁻ → ΛK⁻ (68%), then Ξ⁰π⁻ (24%); the first event happened to be the Ξ⁰π⁻ one.
 :::
 
-## The proton wavefunction {.landmark}
+## The Ω⁻ event, 1964 {.landmark}
+
+::::: {.picture-layout .chain-layout}
+::: {.picture-copy}
+Brookhaven, 80-inch hydrogen chamber, 5 GeV/c $K^-$.
+
+About 100 000 photographs; in one of them, the full chain.
+
+Measured: $m=1686\pm12$ MeV.
+
+::: {.check}
+Every neutral is inferred from the charged tracks: momentum and energy conservation at each vertex.
+:::
+
+::: {.credit}
+Barnes et al., Phys. Rev. Lett. 12 (1964) 204
+:::
+:::
+
+::: {.picture-visual}
+![](figures/omega-event.svg){fig-alt="Schematic of the Omega-minus event. A K-minus beam track comes from below and stops at a vertex. From it: a long K-plus track upwards, a dashed K0 to the left, and a short thick orange Omega-minus track. The Omega-minus decays into a pi-minus curving to the right and a dashed Xi0 (blue), which decays into a dashed Lambda (blue) and a pi0; the pi0 gives two dashed photons (green), each converting into an electron–positron pair. The Lambda decays into a proton and a pi-minus. Legend: solid charged and seen, dashed neutral and inferred."}
+:::
+:::::
+
+::: {.notes}
+5 minutes. Barnes et al., "Observation of a hyperon with strangeness minus three", PRL 12, 204 (24 February 1964). Walk through the drawing from the bottom: the K⁻ hits a proton of the hydrogen at the first vertex; the Ω⁻ flies a few centimetres and decays to Ξ⁰π⁻; the Ξ⁰ is neutral, its existence and momentum follow from the Λ and the photons; the Λ decays to pπ⁻; and, by luck, both photons of the π⁰ converted into e⁺e⁻ pairs in the liquid hydrogen (radiation length 9 m: rare), so even the π⁰ is reconstructed. Every vertex is fitted. Mass 1686 ± 12 MeV against the predicted 1680; today 1672.45 MeV. A second event (Ω⁻ → ΛK⁻) followed weeks later. The famous photograph and its line drawing are in many textbooks; the drawing here is a schematic redrawn for this course, not to scale. After the Ω⁻ the Eightfold Way was accepted, and in the same year Gell-Mann and Zweig proposed quarks as the reason for the pattern. Bridge: the decuplet is complete, and its three corners now cause trouble.
+:::
+
+## Δ⁺⁺ = u↑u↑u↑: what is wrong?
+
+::::: {.picture-layout .multiplet-layout}
+::: {.picture-copy}
+1964: the decuplet is complete. Look at its corners: **uuu, ddd, sss**.
+
+What we know about the Δ⁺⁺:
+
+- charge $+2$: three u quarks
+- $J=\tfrac32$: all three spins up
+- the lightest state: $L=0$
+
+::: {.check}
+Think in pairs for 2 minutes: is u↑u↑u↑ allowed?
+:::
+:::
+
+::: {.picture-visual}
+![](figures/decuplet.svg){fig-alt="The baryon decuplet as a triangle in the I3–Y plane, each baryon a bag with three coloured quarks. Top row: Delta minus (ddd), Delta zero (udd), Delta plus (uud), Delta plus plus (uuu) at 1232 MeV. Next: Sigma star minus, zero, plus at 1385 MeV. Next: Xi star minus and zero at 1533 MeV. Bottom corner, glowing: Omega minus (sss) at 1672 MeV, predicted 1962, found 1964. On the right the mass ladder with steps of +153, +148 and +139 MeV."}
+:::
+:::::
+
+::: {.notes}
+3 minutes, mostly the students. Learning goal: spot a contradiction between the quark model and Fermi statistics. The facts: Q = +2 is seen directly in π⁺p → Δ⁺⁺ (section 4 start); J = 3/2 from the angular distribution of π⁺p scattering at the peak (1 + 3cos²θ); the Δ is the lightest baryon with these quantum numbers, so no orbital excitation, L = 0. Let them discuss. Typical first answers: "Pauli says no two identical fermions in the same state", "but there are three". Lead them to: three identical spin-½ quarks, all in the same spatial state, all with spin up. Next slide: the comparison with an atom. Same problem for Δ⁻ = d↓d↓d↓ (J_z = −3/2) and Ω⁻ = s↑s↑s↑.
+:::
+
+## Lithium cannot do this
 
 :::: {.slide-body}
 
-$$p\text{↑}=\frac1{\sqrt{18}}\Big(2u\text{↑} u\text{↑} d\text{↓}-u\text{↑} u\text{↓} d\text{↑}-u\text{↓} u\text{↑} d\text{↑}+\text{permutations}\Big)$$
-
-::: {.wide-figure style="--fig-h:520px"}
-![](figures/proton-spin.svg){fig-alt="Two proton bags with quarks u, u, d and spin arrows. Left, probability 2/3: u up, u up, d down, magnetic moment 2 mu u minus mu d. Right, probability 1/3: u up, u down, d up, magnetic moment mu d. Caption: the two u quarks in spin 1, the d quark balances it to J = 1/2."}
-:::
-
-::::
-
-::: {.notes}
-3 minutes. Expand the product: nine terms, three with coefficient 2 (u↑u↑d↓ in each of the three orderings), six with −1, norm (3 × 4 + 6)/18 = 1. Probability of finding the d spin down: 3 × 4/18 = 2/3. The two u quarks are always in spin 1 (symmetric flavour of uu requires symmetric spin): |1, 1⟩↓ with weight 2/3 and |1, 0⟩↑ with weight 1/3, the Clebsch–Gordan numbers again. Full explicit form in Thomson eq. (9.40).
-:::
-
-## The magnetic moment operator
-
-:::: {.slide-body}
-
-Each quark is a Dirac particle (Lecture 14): $\;\mu_q=\dfrac{e_q}{2m_q}$, with $e_u=+\tfrac23e$, $e_d=-\tfrac13e$.
-
-::: {.eq-box .long}
-$$\hat\mu_z=\sum_{i=1}^3\mu_{q_i}\,\sigma_z^{(i)}\qquad\Rightarrow\qquad \mu_p=\langle p\text{↑}\rvert\hat\mu_z\lvert p\text{↑}\rangle=\tfrac23(2\mu_u-\mu_d)+\tfrac13\mu_d=\tfrac13(4\mu_u-\mu_d)$$
+::: {.wide-figure style="--fig-h:470px"}
+![](figures/pauli-puzzle.svg){fig-alt="Left: lithium, three electrons; two sit in the 1s level with spins up and down, the third must go up to 2s. Right: the Delta plus plus, three grey u quarks all with spin up in the lowest level L = 0; a red arrow swaps two of them: the same state, plus one. Caption: all three in the same state?!"}
 :::
 
 ::: {.compare-table .tight}
-| | quark model | measured |
+| part of $\psi$ | Δ⁺⁺, $J_z=+\tfrac32$ | under a swap |
 |---|---|---|
-| $\mu_p$ | $\tfrac13(4\mu_u-\mu_d)$ | $+2.793\,\mu_N$ |
-| $\mu_n$ | $\tfrac13(4\mu_d-\mu_u)$ | $-1.913\,\mu_N$ |
-| $\mu_p/\mu_n$ | $-\tfrac32$ (for $m_u=m_d$) | $-1.460$ |
+| space, $L=0$ | all in the lowest orbital | $+1$ |
+| spin | ↑↑↑ | $+1$ |
+| flavour | uuu | $+1$ |
+| **identical fermions need** | | $\mathbf{-1}$ |
 :::
 
 ::::
 
 ::: {.notes}
-5 minutes, at the board. The neutron follows from the proton by u ↔ d (isospin!). With m_u = m_d: μ_u = −2μ_d, so μ_p = (4μ_u − μ_d)/3 = (−8μ_d − μ_d)/3 = −3μ_d, μ_n = (4μ_d + 2μ_d)/3 = 2μ_d: ratio −3/2, within 3% of experiment, with no free parameter. Fit μ_p = 2.79 μ_N: μ_u = (2/3)(m_p/m_q) μ_N → m_q ≈ 336 MeV, the constituent quark mass: much larger than the 2–5 MeV in the Lagrangian. The proton's "anomalous" moment (Lecture 14, κ_p = 1.79) is explained by its quark content.
+3 minutes. Learning goal: the Pauli principle as a symmetry statement: the total wavefunction of identical fermions changes sign under any swap. Lithium: two electrons fill 1s (one up, one down: the spin singlet is antisymmetric); the third must go to 2s. That is why chemistry has shells. In the Δ⁺⁺ all three quarks sit in the lowest level with the same spin: swapping any two changes nothing, the product of the three factors is +1. Either the quark model is wrong, or the quarks are not identical: they must carry another label that we have not seen.
 :::
 
-## Quick check {.quiz-slide}
+## The way out: a hidden label, colour {.landmark}
+
+::::: {.picture-layout .iso-layout}
+::: {.picture-copy}
+Give every quark one of **three colours** and make the colour part antisymmetric:
+
+$$\psi_\text{colour}=\tfrac1{\sqrt6}\,\varepsilon_{ijk}\,q_iq_jq_k$$
+
+Then $(+1)(+1)(+1)(-1)=-1$ ✓.
+
+::: {.check}
+Why at least three colours? And why do we never see a coloured hadron?
+:::
+:::
+
+::: {.picture-visual}
+![](figures/colour-label.svg){fig-alt="The Delta plus plus with the three u quarks coloured red, green and blue, all spin up, in the lowest level; an orange arrow swaps two of them: minus one from colour. Caption: the quarks are no longer identical."}
+:::
+:::::
+
+::: {.notes}
+4 minutes. Greenberg 1964 (parastatistics, triggered by exactly this puzzle), Han and Nambu 1965 (three triplets; Sheet 8 debate). ε_ijk q_i q_j q_k = rgb − rbg + gbr − grb + brg − bgr: antisymmetric under any swap. Answers: with two colours you cannot antisymmetrise three objects (ε needs three indices); every hadron is a colour singlet, so colour is hidden. Consequence for all ground-state baryons: spin × flavour must be symmetric. Decuplet: spin 3/2 symmetric × flavour 10 symmetric. Octet: spin ½ and flavour 8 both of mixed symmetry, combined symmetrically: section 5 builds exactly this proton wavefunction. That also answers the octet question: uuu is symmetric in flavour, needs symmetric spin, J = 3/2: no uuu in the octet. Evidence that colour is real and has three values: R = σ(e⁺e⁻ → hadrons)/σ(e⁺e⁻ → μ⁺μ⁻) and π⁰ → γγ (Lecture 18, where colour becomes the charge of QCD).
+:::
+
+## 5 · Add charm: SU(4) in 3D {.section-title}
 
 :::: {.slide-body}
 
-::: {.prompt}
-The Δ⁺⁺ with $J_z=+\tfrac32$ is $u\text{↑} u\text{↑} u\text{↑}$. What is $\mu_{\Delta^{++}}$ in units of $\mu_p$?
-:::
+Four flavours, three axes
 
-::: {.check}
-Use $m_u=m_d$ and $\mu_p=\tfrac13(4\mu_u-\mu_d)$.
+::: {.subtle}
+the quark tetrahedron, 4 ⊗ 4̄ = 15 ⊕ 1, a rotatable widget · PDG quark-model review
 :::
 
 ::::
 
 ::: {.notes}
-2 minutes, pairs. μ(Δ⁺⁺) = 3μ_u. With μ_d = −μ_u/2: μ_p = (4μ_u + μ_u/2)/3 = (3/2)μ_u. So μ(Δ⁺⁺) = 2μ_p ≈ 5.6 μ_N. Measured (radiative π⁺p scattering, large uncertainty): 3.7–7.5 μ_N (PDG range), consistent. Optional second question: μ_Λ = μ_s (the ud pair has spin 0); measured −0.613 μ_N gives m_s ≈ 510 MeV.
+Eight minutes. Add c (1974): four flavours, SU(4), a third diagonal generator, so the diagrams become three-dimensional. Badly broken (m_c ≈ 1.3 GeV), but the counting works. Lecture 18 continues with the proton, the charm baryons and all hadron classes.
+:::
+
+## Add charm: SU(4) in three dimensions {.landmark}
+
+:::: {.slide-body}
+
+::: {.wide-figure style="--fig-h:760px"}
+![](figures/su4-gallery.svg){fig-alt="Left: the four quarks u, d, s (blue, a triangle in the I3–Y plane) and c (orange, above it) at the corners of a regular tetrahedron. Right: the 16 pseudoscalar mesons, 4 ⊗ 4-bar = 15 ⊕ 1, drawn as a cuboctahedron: a top triangle of D0, D+, Ds+ (charm +1, orange), the middle hexagon of pions and kaons with pi0, eta, eta prime, eta c at the centre (four rings), and a bottom triangle of anti-D0, D−, Ds− (charm −1, green). Axes I3, Y and charm C."}
+:::
+
+::::
+
+::: {.notes}
+4 minutes. SU(4): 15 generators, three of them diagonal (I₃, Y, and one for charm): the diagrams are three-dimensional. The quarks sit at the corners of a regular tetrahedron: u, d, s form the SU(3) triangle, c sits above it. 4 ⊗ 4̄ = 15 ⊕ 1: twelve mesons on the corners of a cuboctahedron (all twelve are the differences of two quark corners), four neutral states at the centre (π⁰, η, η′, η_c). Slice it horizontally by charm: C = +1 is a 3̄ (D⁰, D⁺, D_s⁺: cū, cd̄, cs̄), C = 0 is the SU(3) nonet of Lecture 16, C = −1 a 3. Every horizontal slice is an SU(3) multiplet, just as every line in an SU(3) pattern is an SU(2) multiplet. Caveat: the masses run from 0.14 to 3 GeV: SU(4) is a counting device, not a symmetry (the widget shows this with height = mass).
+:::
+
+## SU(4) in 3D {.demo-slide}
+
+:::: {.slide-body}
+
+::: {.widget data-src="widgets/su4-3d.html?m=P" data-poster="widgets/su4-3d-poster.png" data-alt="Rotatable 3D weight diagrams of SU(4) flavour multiplets (4, 4-bar, mesons 0− and 1−, baryons 1/2+ and 3/2+), coloured by charm; drag to rotate, click a point for its quark content and mass; switch the height from charm to mass."}
+:::
+
+::::
+
+::: {.notes}
+3 minutes. (1) Mesons 0⁻: drag to rotate; find the SU(3) nonet in the middle slice and the D mesons above and below. (2) Switch to 20 (3/2⁺): the tetrahedron; click the apex: Ω_ccc, not yet seen. (3) Switch height to mass: the layers fly apart by about 1.3 GeV per charm quark; inside a layer the SU(3) splittings (≈ 150 MeV per s quark) are still visible. The geometry counts states; the masses show the symmetry is broken. (4) 1⁻ mesons: ρ, ω, K*, φ, D*, J/ψ. URL: m=4|4bar|P|V|B12|B32, z=c|mass, phi, tilt, sel, static.
 :::
 
 ## Take-home messages
 
 :::: {.slide-body}
 
-- Three light quarks: $\mathbf3\otimes\mathbf3\otimes\mathbf3=\mathbf{10}\oplus\mathbf8\oplus\mathbf8\oplus\mathbf1$; the decuplet and the octet, the Ω⁻ was predicted.
-- Spin × flavour × colour: colour antisymmetric, so spin × flavour symmetric in the ground state.
-- The proton wavefunction gives $\mu_p/\mu_n=-3/2$, and a constituent quark mass of about 340 MeV.
+- SU(2) multiplets are lines, SU(3) multiplets flat patterns made of SU(2) lines; products split by peeling: $\mathbf3\otimes\mathbf3\otimes\mathbf3=\mathbf{10}\oplus\mathbf8\oplus\mathbf8\oplus\mathbf1$.
+- A symmetry of the strong force means equal masses along a multiplet: $[H,\mathbf I]=0$.
+- Hypercharge $Y=B+S$ is the second axis: $Q=I_3+Y/2$, and $Y/2$ is the mean charge of an isospin multiplet.
+- Experiment found the patterns first: bubble chambers, the Δ(1232) and 3 : 1, the nonets, the octet, the decuplet.
+- The Ω⁻ was predicted from an empty corner and found in 1964; the Δ⁺⁺ requires colour.
+- Charm adds a third axis: SU(4) diagrams are 3D, every horizontal slice an SU(3) multiplet; the symmetry is badly broken.
 
 ::::
 
 ::: {.notes}
-QCD to be added.
+2 minutes. Next lecture (18): ladder operators through the decuplet and the octet, the proton wavefunction and magnetic moments, all hadron classes; then QCD: why only colour singlets, the Lagrangian, confinement and the running coupling.
 :::
+
+## Exit questions
+
+:::: {.slide-body .exit}
+
+1. $\bar{\mathbf3}\otimes\bar{\mathbf3}=\;?$ Draw it.
+2. Which isospin and which charges does the $\Sigma_b$ family have?
+3. Why does the Ω⁻ leave a track, but the Δ⁺⁺ does not?
+4. Predict $\sigma(\pi^-p\to\pi^0n)/\sigma(\pi^-p\to\pi^-p)$ at 1232 MeV.
+
+::::
+
+::: {.notes}
+Answers. (1) 6̄ ⊕ 3: the mirror image of 3 ⊗ 3. (2) Σ_b = nnb with I = 1: Σ_b⁺ (uub), Σ_b⁰ (udb), Σ_b⁻ (ddb); the b quark has charge −1/3. (3) The Ω⁻ is the lightest state with S = −3 and can decay only weakly (τ ≈ 10⁻¹⁰ s, cτ = 2.5 cm); the Δ⁺⁺ decays strongly to pπ⁺ (τ ≈ 6 × 10⁻²⁴ s, cτ ≈ 2 fm). (4) 2 : 1, from (√2/3)² : (1/3)².
+:::
+
+## Backup · Ladder lab {.demo-slide visibility="uncounted"}
+
+:::: {.slide-body}
+
+::: {.widget data-src="widgets/ladder.html" data-poster="widgets/ladder-poster.png" data-alt="Three spins one-half (or u and d quarks): amplitudes of the eight product states as bars; buttons apply S minus, S plus and the swaps P12, P23, P13; readouts give S, M and the symmetry under each swap."}
+:::
+
+::::
+
+::: {.notes}
+4 minutes. (1) Start ↑↑↑, press S₋ three times: the symmetric quartet, with factors √3, 2, √3; one more S₋ gives 0 (the bottom). (2) Start χ_MS: S(S+1) = 0.75, S = ½; S₊ gives 0, so it is the top of a doublet; swap 1↔2: +1; swap 1↔3: "mixes". (3) Start χ_MA: antisymmetric in 1↔2, mixes under 1↔3. (4) Start ↑↑↓ (a single product state): no definite S; it is a combination of the S = 3/2 and the S = ½ state. (5) Switch to flavour: the same algebra with u, d and I₋: uuu = Δ⁺⁺, then Δ⁺, Δ⁰, Δ⁻. URL: mode=spin|flavour, start=top|ms|ma|prod, ops=lower,p12,…, static.
+:::
+
+## Backup · Sources {.references visibility="uncounted"}
+
+:::: {.slide-body}
+
+- M. Thomson, *Modern Particle Physics*, Chapter 9.
+- H. L. Anderson, E. Fermi, E. A. Long, D. E. Nagle, Phys. Rev. 85 (1952) 936 (π⁺p total cross section).
+- V. E. Barnes et al., Phys. Rev. Lett. 12 (1964) 204 (observation of the Ω⁻).
+- M. Gell-Mann, Caltech report CTSL-20 (1961); Y. Ne'eman, Nucl. Phys. 26 (1961) 222 (the Eightfold Way).
+- O. W. Greenberg, Phys. Rev. Lett. 13 (1964) 598; M. Y. Han, Y. Nambu, Phys. Rev. 139 (1965) B1006 (colour).
+- Particle Data Group, π±p total cross sections (rpp2022 data files); Review of Particle Physics, quark-model review.
+- LHCb collaboration, LHCb-FIGURE-2026-010 (hadron discoveries per year).
+- Photographs: Lawrence Berkeley National Laboratory, public domain, via Wikimedia Commons.
+
+::::

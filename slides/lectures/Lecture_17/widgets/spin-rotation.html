@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spin: rotation and projection</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:16px;font:26px/1.3 'Helvetica Neue',Arial,sans-serif;color:#182d40;background:white}button,select,input{font:inherit}button,select{padding:8px 15px;border:1px solid #b5c8d8;border-radius:6px;background:#f5f8fb;color:inherit}button{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #007dc5;outline-offset:3px}#rotate{background:#164d75;color:white;min-width:160px}.controls{display:flex;gap:16px;align-items:center}#angle{flex:1;min-width:120px}#degrees{min-width:65px}.main{display:grid;grid-template-columns:440px 1fr;gap:30px;margin-top:12px}svg{width:100%;height:410px}svg text{font:22px 'Helvetica Neue',Arial,sans-serif}.lengths{font-size:23px;line-height:1.55}.blue{color:#007dc5}.orange{color:#b86900}.explain{font-size:23px;margin:8px 0}.state{font-size:54px;margin:18px 0 30px}.rows{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:9px}.component{text-align:center;background:#f4f8fb;border:1px solid #d7e3ed;border-radius:8px;padding:12px 3px}.ket{font-size:27px;white-space:nowrap}.amplitude{font-size:31px;color:#007dc5;font-variant-numeric:tabular-nums;margin:8px 0}.down{color:#637a8d;font-size:22px}.probability{font-size:30px;color:#8c5200;font-variant-numeric:tabular-nums;margin:8px 0}.barbox{height:115px;background:#e7edf2;display:flex;align-items:flex-end;margin:8px 10px 0;border-radius:3px}.bar{background:#e8b15d;width:100%;height:0;border-radius:3px}.summary{font-size:25px;margin:15px 0 0}.footer{border-top:1px solid #dce5ec;margin-top:15px;padding-top:10px;font-size:21px;color:#526473}.label{font-size:22px;color:#526473;margin:8px 0}sub,sup{font-size:.7em} @media(max-width:1000px){body{font-size:18px}.main{grid-template-columns:300px 1fr;gap:15px}svg{height:330px}.ket,.summary{font-size:19px}.amplitude,.probability{font-size:23px}.explain,.label,.lengths,.footer{font-size:17px}.state{font-size:38px}.controls{gap:8px}.barbox{height:90px;margin:6px 3px}}
+</style></head><body>
+<div class="controls"><label for="spin">Spin j</label><select id="spin"><option value="0">0</option><option value="0.5" selected>½</option><option value="1">1</option><option value="1.5">3/2</option><option value="2">2</option><option value="2.5">5/2</option><option value="3">3</option></select><button id="rotate">Rotate ▶</button><button id="reset">Reset |j,j⟩</button><label for="angle">θ</label><input id="angle" type="range" min="0" max="180" step="1" value="0" aria-label="Rotation angle in degrees"><output id="degrees" for="angle">0°</output></div>
+<div class="main"><div>
+<svg viewBox="0 0 440 420" role="img" aria-labelledby="plot-title plot-description"><title id="plot-title">Mean spin and its z projection</title><desc id="plot-description">A mean-spin arrow rotates from positive z toward positive x. Its horizontal projection is an average, not a definite measurement outcome.</desc><defs><marker id="head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#007dc5"/></marker></defs>
+<circle id="magnitude" cx="210" cy="207" r="170" fill="none" stroke="#b7c4cf" stroke-width="2" stroke-dasharray="6 6"/>
+<path d="M30 207H410 M210 395V16" stroke="#8a9aaa" stroke-width="2"/><text x="410" y="235">z</text><text x="223" y="24">x</text>
+<g aria-label="y axis points out of the screen"><circle cx="50" cy="45" r="12" fill="white" stroke="#637a8d" stroke-width="2"/><circle cx="50" cy="45" r="3.5" fill="#637a8d"/><text x="72" y="52">y</text></g><g id="ticks"></g>
+<path id="drop" stroke="#c47b17" stroke-width="2" stroke-dasharray="5 5" fill="none"/>
+<line id="projection" x1="210" y1="207" x2="210" y2="207" stroke="#c47b17" stroke-width="7"/>
+<line id="arrow" x1="210" y1="207" x2="210" y2="80" stroke="#007dc5" stroke-width="6" marker-end="url(#head)"/><circle cx="210" cy="207" r="4" fill="#182d40"/>
+</svg>
+<div class="lengths"><span class="blue">Arrow: |⟨J⟩| = jℏ = <b id="meanlength"></b>ℏ</span><br>Dashed radius: √[j(j+1)]ℏ = <b id="quantumlength"></b>ℏ<br><span class="orange">z projection: ⟨J<sub>z</sub>⟩ = <b id="projectionvalue"></b>ℏ</span></div>
+</div><div>
+<p class="state">|ψ(θ)⟩ = Σ<sub>m</sub> c<sub>m</sub> |j,m⟩</p>
+
+
+<div class="rows" id="components"></div>
+<p class="summary" id="summary"></p>
+
+</div></div>
+
+<script>
+const el=id=>document.getElementById(id);let j=.5,theta=0,running=false,last=0,frame=0;
+const fmt=n=>Math.abs(n)<1e-10?'0':Number(n.toFixed(3)).toString();
+const fraction=n=>Number.isInteger(n)?String(n):`${2*n}/2`;
+function binomial(n,k){let v=1;for(let a=1;a<=k;a++)v*= (n-a+1)/a;return v;}
+// Active rotation exp(-i θ Jy/ℏ)|j,j⟩, conventional Jz basis.
+function amplitudes(j,degrees){const n=2*j,t=degrees*Math.PI/360;return Array.from({length:n+1},(_,k)=>Math.sqrt(binomial(n,k))*Math.cos(t)**(n-k)*Math.sin(t)**k);}
+function build(){el('components').style.setProperty('--n',2*j+1);el('components').innerHTML=Array.from({length:2*j+1},(_,k)=>`<div class="component"><div class="ket">|${fraction(j)},${fraction(j-k)}⟩</div><div class="amplitude"></div><div class="down">↓ |c|²</div><div class="probability"></div><div class="barbox"><div class="bar"></div></div><div class="label">m = ${fraction(j-k)}</div></div>`).join('');}
+function render(){const cs=amplitudes(j,theta),r=j?170*Math.sqrt(j/(j+1)):0,t=theta*Math.PI/180,x=210+r*Math.cos(t),y=207-r*Math.sin(t);el('angle').value=theta;el('degrees').textContent=`${Math.round(theta)}°`;el('arrow').setAttribute('x2',x);el('arrow').setAttribute('y2',y);el('arrow').style.visibility=j?'visible':'hidden';el('magnitude').style.visibility=j?'visible':'hidden';el('drop').setAttribute('d',`M${x} ${y}V207`);el('projection').setAttribute('x2',x);el('meanlength').textContent=fraction(j);el('quantumlength').textContent=fmt(Math.sqrt(j*(j+1)));el('projectionvalue').textContent=fmt(j*Math.cos(t));el('ticks').innerHTML=cs.map((_,k)=>{const m=j-k,xx=j?210+r*m/j:210;return `<path d="M${xx} 199v16" stroke="#8a9aaa"/><text x="${xx}" y="238" text-anchor="middle" fill="#637a8d" style="font-size:18px">${fraction(m)}</text>`}).join('');document.querySelectorAll('.component').forEach((cell,k)=>{const prob=cs[k]**2;cell.querySelector('.amplitude').textContent=cs[k].toFixed(3);cell.querySelector('.probability').textContent=(100*prob).toFixed(1)+'%';cell.querySelector('.bar').style.height=(100*prob)+'%';cell.setAttribute('aria-label',`m ${fraction(j-k)}, amplitude ${cs[k].toFixed(3)}, probability ${(100*prob).toFixed(1)} percent`);});el('summary').textContent=`Σ |cₘ|² = ${cs.reduce((a,c)=>a+c*c,0).toFixed(3)} · ${2*j+1} possible ${j===0?'value':'values'} of m`;}
+function stop(){running=false;cancelAnimationFrame(frame);el('rotate').textContent='Rotate ▶';}
+function tick(time){if(!running)return;if(last)theta=Math.min(180,theta+(time-last)*.015);last=time;render();if(theta>=180)stop();else frame=requestAnimationFrame(tick);}
+el('rotate').onclick=()=>{if(running){stop();return;}if(theta>=180)theta=0;running=true;last=0;el('rotate').textContent='Pause ❚❚';frame=requestAnimationFrame(tick);};
+el('reset').onclick=()=>{stop();theta=0;render();};el('spin').onchange=()=>{stop();j=Number(el('spin').value);theta=0;build();render();};el('angle').oninput=()=>{stop();theta=Number(el('angle').value);render();};document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});build();render();
+</script></body></html>

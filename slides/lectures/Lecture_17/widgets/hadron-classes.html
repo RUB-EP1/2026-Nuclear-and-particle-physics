@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hadron classes: 10 meson and 24 baryon families</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#fff;color:#12202d;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+  body{display:flex;flex-direction:column;padding:10px 18px}
+  nav{display:flex;gap:12px;align-items:center;font-size:26px}
+  button{font:inherit;font-size:26px;padding:8px 18px;background:#fff;border:1.5px solid #bed2e1;border-radius:7px;cursor:pointer;color:#12202d}
+  button.on{background:#007dc5;color:#fff;border-color:#007dc5}
+  #rule{margin-left:auto;color:#627383;font-size:24px}
+  #main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 600px;gap:24px;margin-top:10px}
+  #grid{display:flex;flex-direction:column;gap:4px;overflow:hidden}
+  .row-title{font-size:26px;font-weight:700;color:#007dc5;margin:4px 0 0}
+  .row{display:flex;flex-wrap:wrap;gap:6px}
+  .cell{width:150px;text-align:center;cursor:pointer;border-radius:10px;padding:2px 0 4px;border:2px solid transparent}
+  .cell:hover{background:#f4f7fa}
+  .cell.sel{border-color:#c86418;background:#fdf6ef}
+  .cell svg{width:124px;height:124px;display:block;margin:0 auto}
+  .cell .nm{font-size:30px;font-weight:700;line-height:1.05}
+  .cell.pred .nm{color:#8a949e}
+  .mesons .cell{width:240px}.mesons .cell svg{width:210px;height:210px}.mesons .cell .nm{font-size:34px}.mesons .row{gap:18px 8px}
+  #info{border-left:4px solid #e3e9ef;padding-left:24px;display:flex;flex-direction:column;gap:8px}
+  #big svg{width:340px;height:340px;display:block}
+  #iname{font-size:60px;font-weight:700;color:#007dc5}
+  #iq{font-size:34px;color:#627383}
+  #imem{font-size:34px;line-height:1.35}
+  #iex{font-size:32px;line-height:1.35;color:#12202d}
+  #ist{font-size:32px;font-weight:700}
+  .obs{color:#23734e}.no{color:#8a949e}
+  sub,sup{font-size:65%}
+  body.static nav button{display:none}
+</style>
+</head>
+<body>
+<nav><button id="tm">Mesons · q q̄ · 10</button><button id="tb">Baryons · q q q · 24</button><span id="rule"></span></nav>
+<div id="main"><div id="grid"></div><div id="info"><div id="big"></div><div id="iname"></div><div id="iq"></div><div id="imem"></div><div id="iex"></div><div id="ist"></div></div></div>
+<script>
+"use strict";
+// ---------------- the bag drawing of Lecture 16, in JavaScript
+const QCOL={r:["#ff8f87","#b8281f"],g:["#7fd6a0","#1d7a44"],b:["#86bdf3","#1f5aa3"],c:["#8fe3e8","#168790"],m:["#eaa0e3","#93308a"],y:["#ffe38a","#b88600"],k:["#d5dde4","#6d7d8b"]};
+const ANTI={r:"c",g:"m",b:"y"};
+let uid=0;
+function defs(id){let g="";for(const k in QCOL){const [lt,dk]=QCOL[k];
+  g+=`<radialGradient id="${id}q${k}" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".28" stop-color="${lt}"/><stop offset="1" stop-color="${dk}"/></radialGradient>`}
+  g+=`<radialGradient id="${id}bag" cx="40%" cy="34%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset=".62" stop-color="#edf2f7"/><stop offset="1" stop-color="#c9d6e2"/></radialGradient>`;
+  return `<defs>${g}</defs>`}
+function coil(x1,y1,x2,y2,amp,w){const L=Math.hypot(x2-x1,y2-y1),n=Math.max(3,Math.round(L/13)),ux=(x2-x1)/L,uy=(y2-y1)/L;let d="";
+  for(let i=0;i<=n*24;i++){const t=i/(n*24),a=L*t-amp*1.2*Math.sin(2*Math.PI*n*t),p=amp*(1-Math.cos(2*Math.PI*n*t));
+    d+=(i?" L":"M")+(x1+ux*a-uy*p).toFixed(1)+","+(y1+uy*a+ux*p).toFixed(1)}
+  return `<path d="${d}" fill="none" stroke="#c4ab7c" stroke-width="${w}" stroke-linecap="round"/>`}
+function quark(id,x,y,r,f,col,anti){const dk=QCOL[col][1];
+  let s=`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#${id}q${col})" stroke="${dk}" stroke-width="${Math.max(1.5,r/14)}"/>`;
+  s+=`<text x="${x}" y="${y+0.38*r}" font-family="Helvetica Neue,Arial,sans-serif" font-size="${1.15*r}" font-weight="700" fill="#fff" text-anchor="middle" style="paint-order:stroke;stroke:${dk};stroke-width:${r/7}px;stroke-linejoin:round">${f}</text>`;
+  if(anti)s+=`<line x1="${x-0.32*r}" y1="${y-0.58*r}" x2="${x+0.32*r}" y2="${y-0.58*r}" stroke="#fff" stroke-width="${r/7}" stroke-linecap="round"/><line x1="${x-0.32*r}" y1="${y-0.58*r}" x2="${x+0.32*r}" y2="${y-0.58*r}" stroke="${dk}" stroke-width="${r/16}" stroke-linecap="round"/>`;
+  return s}
+function bag(quarks,{dashed=false}={}){
+  const id="h"+(uid++),R=100,cx=110,cy=110,n=quarks.length;
+  const pos=n===3?[0,1,2].map(k=>[0.46*R*Math.cos((-90+120*k)*Math.PI/180),0.46*R*Math.sin((-90+120*k)*Math.PI/180)+0.04*R]):[[-0.4*R,0],[0.4*R,0]];
+  const rq=n===3?0.27*R:0.29*R;
+  let s=`<svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">${defs(id)}`;
+  s+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="url(#${id}bag)" stroke="#9fb1c1" stroke-width="3"${dashed?' stroke-dasharray="10 8"':""}/>`;
+  s+=`<ellipse cx="${cx-0.34*R}" cy="${cy-0.52*R}" rx="${0.3*R}" ry="${0.13*R}" fill="#fff" opacity=".8" transform="rotate(-28 ${cx-0.34*R} ${cy-0.52*R})"/>`;
+  const P=pos.map(([dx,dy])=>[cx+dx,cy+dy]);
+  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const [x1,y1]=P[i],[x2,y2]=P[j],L=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/L,uy=(y2-y1)/L;
+    s+=coil(x1+ux*rq*.9,y1+uy*rq*.9,x2-ux*rq*.9,y2-uy*rq*.9,Math.max(3,R/22),Math.max(1.8,R/40))}
+  quarks.forEach(([f,col,anti],k)=>{s+=quark(id,P[k][0],P[k][1],rq,f,col,anti)});
+  return s+"</svg>"}
+const Bq=fl=>[...fl].map((f,i)=>[f,"rgb"[i],false]);
+const Mq=(q,qb,col)=>[[q,col,false],[qb,ANTI[col],true]];
+
+// ---------------- the classes
+// mesons: name, q, qbar, colour, members, examples (masses in MeV, PDG), status
+const MES=[
+ ["light, I = 1","u","d","r","π⁺ ud̄, π⁰, π⁻ dū","π 140 · ρ 775 · a₁ 1230 · …","π: 1947, cosmic rays"],
+ ["light, I = 0","q","q","k","(uū + dd̄)/√2 and ss̄ mix","η 548 · ω 783 · η′ 958 · φ 1019 · …","η, ω, φ: 1961–62, bubble chambers"],
+ ["K","u","s","g","K⁺ us̄, K⁰ ds̄ and the antiparticles","K 494 · K* 892 · …","1947, cosmic rays (V particles)"],
+ ["D","c","u","b","D⁰ cū, D⁺ cd̄","D 1865 · D* 2007 · …","1976, SLAC"],
+ ["D<sub>s</sub>","c","s","r","D<sub>s</sub>⁺ cs̄","D<sub>s</sub> 1968 · D<sub>s</sub>* 2112 · …","1983, CLEO"],
+ ["B","u","b","g","B⁺ ub̄, B⁰ db̄","B 5279 · B* 5325 · …","1983, CLEO"],
+ ["B<sub>s</sub>","s","b","b","B<sub>s</sub>⁰ sb̄","B<sub>s</sub> 5367 · …","early 1990s, LEP"],
+ ["B<sub>c</sub>","c","b","r","B<sub>c</sub>⁺ cb̄","B<sub>c</sub> 6274 · …","1998, CDF"],
+ ["charmonium cc̄","c","c","g","one neutral state per level","η<sub>c</sub> 2984 · J/ψ 3097 · χ<sub>c</sub> · …","J/ψ: 1974, BNL and SLAC"],
+ ["bottomonium bb̄","b","b","b","one neutral state per level","η<sub>b</sub> 9399 · Υ 9460 · χ<sub>b</sub> · …","Υ: 1977, Fermilab"],
+];
+// baryons: base, sub, flavours, isospin, members, example (mass MeV), observed
+const BAR=[
+ ["light: u, d, s",[
+  ["N","","uud","½","p uud, n udd","p 938 · n 940",true],
+  ["Δ","","uuu","3/2","Δ⁺⁺ uuu, Δ⁺, Δ⁰, Δ⁻ ddd","Δ(1232)",true],
+  ["Λ","","uds","0","Λ⁰: ud in isospin 0","Λ 1116",true],
+  ["Σ","","uus","1","Σ⁺ uus, Σ⁰ uds, Σ⁻ dds","Σ 1189–1197",true],
+  ["Ξ","","uss","½","Ξ⁰ uss, Ξ⁻ dss","Ξ 1315–1322",true],
+  ["Ω","","sss","0","Ω⁻ sss","Ω 1672 · 1964",true]]],
+ ["one heavy quark",[
+  ["Λ","c","udc","0","Λ<sub>c</sub>⁺ udc","Λ<sub>c</sub> 2286",true],
+  ["Σ","c","uuc","1","Σ<sub>c</sub>⁺⁺, Σ<sub>c</sub>⁺, Σ<sub>c</sub>⁰","Σ<sub>c</sub> 2454",true],
+  ["Ξ","c","usc","½","Ξ<sub>c</sub>⁺ usc, Ξ<sub>c</sub>⁰ dsc (and Ξ′<sub>c</sub>)","Ξ<sub>c</sub> 2468",true],
+  ["Ω","c","ssc","0","Ω<sub>c</sub>⁰ ssc","Ω<sub>c</sub> 2695",true],
+  ["Λ","b","udb","0","Λ<sub>b</sub>⁰ udb","Λ<sub>b</sub> 5620",true],
+  ["Σ","b","uub","1","Σ<sub>b</sub>⁺, Σ<sub>b</sub>⁰, Σ<sub>b</sub>⁻","Σ<sub>b</sub> 5811",true],
+  ["Ξ","b","usb","½","Ξ<sub>b</sub>⁰ usb, Ξ<sub>b</sub>⁻ dsb (and Ξ′<sub>b</sub>)","Ξ<sub>b</sub> 5797",true],
+  ["Ω","b","ssb","0","Ω<sub>b</sub>⁻ ssb","Ω<sub>b</sub> 6046",true]]],
+ ["two heavy quarks",[
+  ["Ξ","cc","ucc","½","Ξ<sub>cc</sub>⁺⁺ ucc, Ξ<sub>cc</sub>⁺ dcc","Ξ<sub>cc</sub>⁺⁺ 3622 · LHCb 2017",true],
+  ["Ω","cc","scc","0","Ω<sub>cc</sub>⁺ scc","LHCb 2026",true],
+  ["Ξ","bc","ubc","½","Ξ<sub>bc</sub>⁺, Ξ<sub>bc</sub>⁰","predicted",false],
+  ["Ω","bc","sbc","0","Ω<sub>bc</sub>⁰","predicted",false],
+  ["Ξ","bb","ubb","½","Ξ<sub>bb</sub>⁰, Ξ<sub>bb</sub>⁻","predicted",false],
+  ["Ω","bb","sbb","0","Ω<sub>bb</sub>⁻","predicted",false]]],
+ ["three heavy quarks",[
+  ["Ω","ccc","ccc","0","Ω<sub>ccc</sub>⁺⁺","predicted",false],
+  ["Ω","ccb","ccb","0","Ω<sub>ccb</sub>⁺","predicted",false],
+  ["Ω","cbb","cbb","0","Ω<sub>cbb</sub>⁰","predicted",false],
+  ["Ω","bbb","bbb","0","Ω<sub>bbb</sub>⁻","predicted",false]]],
+];
+const $=id=>document.getElementById(id);
+const q=new URLSearchParams(location.search);
+let mode=q.get("tab")==="baryons"?"baryons":"mesons",sel=+(q.get("sel")||0);
+
+function show(i){sel=i;document.querySelectorAll(".cell").forEach((c,k)=>c.classList.toggle("sel",k===i));
+  if(mode==="mesons"){const [nm,qq,qb,col,mem,ex,st]=MES[i];
+    $("big").innerHTML=bag(qq==="q"?[["q","k",false],["q","k",true]]:Mq(qq,qb,col));
+    $("iname").innerHTML=nm;$("iq").innerHTML=qq==="q"?"q q̄ with q = u, d, s":`${qq} ${qb}̄ and partners`;
+    $("imem").innerHTML=mem;$("iex").innerHTML=ex;$("ist").innerHTML=`<span class="obs">first seen: ${st}</span>`;
+  }else{const flat=BAR.flatMap(g=>g[1]);const [b,s,fl,iso,mem,ex,obs]=flat[i];
+    $("big").innerHTML=bag(Bq(fl),{dashed:!obs});
+    $("iname").innerHTML=`${b}<sub>${s}</sub>`;$("iq").innerHTML=`${[...fl].join(" ")} · isospin ${iso}`.replace(/u (?=[uds])/,"u ");
+    $("imem").innerHTML=mem;$("iex").innerHTML=ex;$("ist").innerHTML=obs?'<span class="obs">observed</span>':'<span class="no">not yet observed</span>';}
+}
+function draw(){
+  $("tm").classList.toggle("on",mode==="mesons");$("tb").classList.toggle("on",mode==="baryons");
+  const g=$("grid");g.className=mode;let html="",k=0;
+  if(mode==="mesons"){
+    $("rule").textContent="q q̄ with q ∈ {u/d, s, c, b}: 10 classes";
+    html+='<div class="row">'+MES.map((m,i)=>`<div class="cell" data-i="${i}">${bag(m[1]==="q"?[["q","k",false],["q","k",true]]:Mq(m[1],m[2],m[3]))}<div class="nm">${m[0].replace(/ (cc̄|bb̄)$/,"")}</div></div>`).join("")+"</div>";
+  }else{
+    $("rule").textContent="name: number of u, d quarks and isospin · subscript: heavy quarks";
+    for(const [title,list] of BAR){html+=`<div class="row-title">${title}</div><div class="row">`;
+      for(const [b,s,fl,,,,obs] of list){html+=`<div class="cell${obs?"":" pred"}" data-i="${k++}">${bag(Bq(fl),{dashed:!obs})}<div class="nm">${b}<sub>${s}</sub></div></div>`}
+      html+="</div>"}
+  }
+  g.innerHTML=html;g.querySelectorAll(".cell").forEach(c=>c.onclick=()=>show(+c.dataset.i));
+  show(Math.min(sel,mode==="mesons"?9:23));
+}
+$("tm").onclick=()=>{mode="mesons";sel=0;draw()};$("tb").onclick=()=>{mode="baryons";sel=0;draw()};
+if(q.has("static"))document.body.classList.add("static");
+draw();
+</script>
+</body>
+</html>

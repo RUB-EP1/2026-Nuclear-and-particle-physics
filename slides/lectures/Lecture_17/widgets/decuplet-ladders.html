@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Walking the baryon multiplets with ladder operators</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#fff;color:#12202d;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+  body{display:flex;flex-direction:column;padding:10px 18px}
+  .bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:24px}
+  .grp{display:flex;gap:4px;padding:4px 8px;border-radius:9px}
+  button{font:inherit;font-size:28px;font-weight:700;padding:6px 16px;background:#fff;border:2px solid currentColor;border-radius:8px;cursor:pointer;min-width:74px}
+  button:hover{filter:brightness(.92)}
+  .I{color:#007dc5}.U{color:#c86418}.V{color:#23734e}.S{color:#7a4fb0}
+  #reset{color:#627383;font-weight:400;font-size:24px}
+  #main{flex:1;min-height:0;display:grid;grid-template-columns:1000px 1fr;gap:24px;margin-top:8px}
+  svg{width:100%;height:100%}
+  #side{display:flex;flex-direction:column;gap:14px;padding-top:10px;min-width:0}
+  #name{font-size:72px;font-weight:700;line-height:1}
+  #name small{font-size:30px;color:#627383;font-weight:700;margin-left:12px}
+  .lab{font-size:22px;color:#627383;font-weight:700;margin-bottom:2px}
+  .ket{font-size:40px;font-weight:700;line-height:1.3;word-break:break-word}
+  .ket .t{white-space:nowrap;letter-spacing:1px}
+  .ket .x{color:#627383;font-weight:400;white-space:nowrap}
+  #msg{font-size:28px;font-weight:700;color:#c86418;min-height:38px}
+  #hist{font-size:24px;color:#627383;min-height:30px}
+  #hint{font-size:21px;color:#627383;border-top:1px solid #d7e3eb;padding-top:10px;margin-top:auto}
+  body.static .bar{display:none}
+</style>
+</head>
+<body>
+<div class="bar">
+  <span class="grp"><button class="I" data-o="I+">I₊</button><button class="I" data-o="I-">I₋</button></span>
+  <span class="grp"><button class="U" data-o="U+">U₊</button><button class="U" data-o="U-">U₋</button></span>
+  <span class="grp"><button class="V" data-o="V+">V₊</button><button class="V" data-o="V-">V₋</button></span>
+  <span class="grp"><button class="S" data-o="S+">S₊</button><button class="S" data-o="S-">S₋</button></span>
+  <button id="reset">reset</button>
+</div>
+<div id="main">
+  <svg id="plot" viewBox="0 0 1000 800" role="img" aria-label="The baryon decuplet or octet in the I3–Y plane with the current state highlighted, the six flavour ladder directions, and the spin ladder"></svg>
+  <div id="side">
+    <div id="name"></div>
+    <div><div class="lab">state: flavour and spin of each quark</div><div class="ket" id="flav"></div></div>
+    <div id="msg"></div>
+    <div id="hist"></div>
+    <div id="hint">Every operator acts on each quark in turn and adds the results: I₋ = i₋⁽¹⁾ + i₋⁽²⁾ + i₋⁽³⁾ turns one u into d, in every position. I: u ↔ d, U: d ↔ s, V: u ↔ s, S: ↑ ↔ ↓. Each term lists the three quarks with their flavour and spin; the state is normalised after each step.</div>
+  </div>
+</div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), NS="http://www.w3.org/2000/svg";
+const COL={I:"#007dc5",U:"#c86418",V:"#23734e",S:"#7a4fb0"};
+// one-quark raising/lowering: [from, to]
+const FOP={"I+":["d","u"],"I-":["u","d"],"U+":["s","d"],"U-":["d","s"],"V+":["s","u"],"V-":["u","s"]};
+const SOP={"S+":["↓","↑"],"S-":["↑","↓"]};
+const Q=new URLSearchParams(location.search), OCT=Q.get("rep")==="8";
+// p↑ = (φ_MS χ_MS + φ_MA χ_MA)/√2, written quark by quark
+const PUP=[["u↑u↑d↓",2],["u↑d↓u↑",2],["d↓u↑u↑",2],["u↑u↓d↑",-1],["u↓u↑d↑",-1],["u↑d↑u↓",-1],["u↓d↑u↑",-1],["d↑u↑u↓",-1],["d↑u↓u↑",-1]];
+let W, msg="", hist=[];
+function reset(){W=OCT?new Map(PUP.map(([k,c])=>[k,c/Math.sqrt(18)])):new Map([["u↑u↑u↑",1]]);msg="";hist=[]}
+function act(state,[a,b],off){const out=new Map();   // off = 0: flavour slot, 1: spin slot of each quark
+  for(const [k,c] of state)for(let i=0;i<3;i++){const j=2*i+off;if(k[j]===a){const n=k.slice(0,j)+b+k.slice(j+1);out.set(n,(out.get(n)||0)+c)}}
+  for(const [k,c] of out)if(Math.abs(c)<1e-12)out.delete(k);return out}
+const norm=s=>Math.sqrt([...s.values()].reduce((a,c)=>a+c*c,0));
+function surd(f){const f2=f*f;for(let d=1;d<=12;d++){const n=f2*d;if(Math.abs(n-Math.round(n))<1e-7){const N=Math.round(n),r=Math.round(Math.sqrt(N)),rd=Math.round(Math.sqrt(d));
+  return (r*r===N?""+r:"√"+N)+(rd*rd===d?(rd===1?"":"/"+rd):"/√"+d)}}return f.toFixed(3)}
+function show(state){
+  const R="uds↑↓",rank=k=>[...k].map(c=>R.indexOf(c));
+  const ks=[...state.keys()].sort((a,b)=>{const x=rank(a),y=rank(b);for(let i=0;i<6;i++)if(x[i]!==y[i])return x[i]-y[i];return 0});
+  const m=Math.min(...ks.map(k=>Math.abs(state.get(k))));let co=ks.map(k=>state.get(k)/m);
+  for(const mult of [1,2,3,4,6])if(co.every(a=>Math.abs(a*mult-Math.round(a*mult))<1e-6)){co=co.map(a=>Math.round(a*mult));break}
+  const n2=co.reduce((a,c)=>a+c*c,0);
+  let s="";ks.forEach((k,j)=>{const a=co[j];s+=(j?(a<0?" − ":" + "):(a<0?"−":""))+(Math.abs(a)!==1?Math.abs(a):"")+`<span class="t">${k}</span>`});
+  if(ks.length===1)return s;const r=Math.round(Math.sqrt(n2));
+  return `(${s})<span class="x">${r*r===n2?" / "+r:" / √"+n2}</span>`}
+function weight(){const k=[...W.keys()][0];let i3=0,y=0;for(const q of [k[0],k[2],k[4]]){i3+=q==="u"?.5:q==="d"?-.5:0;y+=q==="s"?-2/3:1/3}return [i3,y]}
+function mval(){const k=[...W.keys()][0];return [k[1],k[3],k[5]].reduce((a,c)=>a+(c==="↑"?.5:-.5),0)}
+const NAMES=OCT?{"0.5,1":"p","-0.5,1":"n","1,0":"Σ⁺","0,0":"Σ⁰ Λ","-1,0":"Σ⁻","0.5,-1":"Ξ⁰","-0.5,-1":"Ξ⁻"}
+  :{"1.5,1":"Δ⁺⁺","0.5,1":"Δ⁺","-0.5,1":"Δ⁰","-1.5,1":"Δ⁻","1,0":"Σ*⁺","0,0":"Σ*⁰","-1,0":"Σ*⁻","0.5,-1":"Ξ*⁰","-0.5,-1":"Ξ*⁻","0,-2":"Ω⁻"};
+const J=OCT?.5:1.5, MS=OCT?[.5,-.5]:[1.5,.5,-.5,-1.5];
+// at the octet centre: the share of I = 1 (Σ⁰) from <I²> = |I₊ψ|² (I₃ = 0)
+function sigmaShare(){const o=act(W,FOP["I+"],0),n=norm(o);return n*n/2}
+const key=(i3,y)=>`${Math.round(i3*2)/2},${Math.round(y)}`;
+const fr=x=>{const t=Math.round(x*2);return (t>0?"+":t<0?"−":"")+(t%2?Math.abs(t)+"/2":Math.abs(t/2))};
+function apply(o){
+  const isS=o[0]==="S", out=act(W,isS?SOP[o]:FOP[o],isS?1:0), n=norm(out), op=o[0]+(o[1]==="+"?"₊":"₋");
+  if(n<1e-12){msg=`${op} gives 0: the edge of the multiplet`;return}
+  for(const [k,c] of out)out.set(k,c/n);
+  W=out;msg=`${op} gives ${surd(n)} × the new state`;hist.push(op);
+}
+function el(tag,at,p){const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);p.appendChild(e);return e}
+function txt(p,x,y,s,size,fill,anchor="middle",w=700){const t=el("text",{x,y,"font-size":size,fill,"text-anchor":anchor,"font-weight":w,"paint-order":"stroke",stroke:"#fff","stroke-width":7},p);t.textContent=s;return t}
+function arrowhead(p,x1,y1,x2,y2,col){const a=Math.atan2(y2-y1,x2-x1),h=16;
+  el("path",{d:`M${x2},${y2} L${x2-h*Math.cos(a-.4)},${y2-h*Math.sin(a-.4)} L${x2-h*Math.cos(a+.4)},${y2-h*Math.sin(a+.4)} Z`,fill:col},p)}
+function draw(){
+  const svg=$("plot");svg.innerHTML="";
+  const cx=OCT?400:370,cy=OCT?390:250,s=OCT?240:195,P=(i3,y)=>[cx+s*i3,cy-s*y*Math.sqrt(3)/2];
+  // multiplet outline
+  const corners=OCT?[P(-.5,1),P(.5,1),P(1,0),P(.5,-1),P(-.5,-1),P(-1,0)]:[P(-1.5,1),P(1.5,1),P(0,-2)];
+  el("polygon",{points:corners.map(c=>c.join(",")).join(" "),fill:"#f4f7fa",stroke:"#bed2e1","stroke-width":3},svg);
+  const [wi,wy]=weight(), cur=key(wi,wy);
+  for(const k in NAMES){const [i3,y]=k.split(",").map(Number),[X,Y]=P(i3,y),on=k===cur;
+    if(on)el("circle",{cx:X,cy:Y,r:38,fill:"#fde7d4",stroke:"#c86418","stroke-width":4},svg);
+    if(OCT&&k==="0,0")el("circle",{cx:X,cy:Y,r:on?28:22,fill:"none",stroke:on?"#c86418":"#9aa8b6","stroke-width":4},svg);
+    el("circle",{cx:X,cy:Y,r:on?20:14,fill:on?"#c86418":"#9aa8b6"},svg);
+    txt(svg,X,Y-(on?48:28),NAMES[k],on?36:28,on?"#12202d":"#627383")}
+  // compass of the six ladders around the current state
+  const [X0,Y0]=P(wi,wy);
+  for(const [o,di,dy] of [["I+",1,0],["I-",-1,0],["U+",-.5,1],["U-",.5,-1],["V+",.5,1],["V-",-.5,-1]]){
+    const [X1,Y1]=P(wi+di*.55,wy+dy*.55), c=COL[o[0]];
+    el("line",{x1:X0+(X1-X0)*.42,y1:Y0+(Y1-Y0)*.42,x2:X1,y2:Y1,stroke:c,"stroke-width":5,"stroke-opacity":.8},svg);arrowhead(svg,X0,Y0,X1,Y1,c);
+    txt(svg,X0+(X1-X0)*1.22,Y0+(Y1-Y0)*1.22+9,o[0]+(o[1]==="+"?"₊":"₋"),24,c)}
+  txt(svg,14,cy-s*Math.sqrt(3)/2+8,"Y = 1",22,"#627383","start");txt(svg,14,cy+8,"Y = 0",22,"#627383","start");
+  txt(svg,14,cy+s*Math.sqrt(3)/2+8,"Y = −1",22,"#627383","start");if(!OCT)txt(svg,14,cy+s*Math.sqrt(3)+8,"Y = −2",22,"#627383","start");
+  // spin ladder
+  const m=mval(),xs=950;
+  txt(svg,xs,90,"spin M",24,COL.S);
+  MS.forEach((M,i)=>{const y=(OCT?270:150)+i*120,on=Math.abs(M-m)<1e-9;
+    if(i<MS.length-1)el("line",{x1:xs,y1:y+20,x2:xs,y2:y+100,stroke:"#d9cce8","stroke-width":5},svg);
+    el("circle",{cx:xs,cy:y,r:on?22:13,fill:on?COL.S:"#c9b9dc"},svg);
+    txt(svg,xs-34,y+9,fr(M),26,on?"#12202d":"#8795a3","end")});
+  txt(svg,440,770,OCT?"8 × 2 = 16 states: all reachable from p↑, none outside":"10 × 4 = 40 states: all reachable from u↑u↑u↑, none outside",26,"#12202d");
+}
+function render(){
+  const [i3,y]=weight(),m=mval();
+  let nm=NAMES[key(i3,y)];
+  if(OCT&&key(i3,y)==="0,0"){const f=sigmaShare();nm=f>1-1e-9?"Σ⁰":f<1e-9?"Λ":`<span style="font-size:48px">${Math.round(100*f)}% Σ⁰ + ${Math.round(100*(1-f))}% Λ</span>`}
+  $("name").innerHTML=`${nm}<small>J = ${OCT?"1/2":"3/2"}, M = ${fr(m)}</small>`;
+  $("flav").innerHTML=show(W);const nt=W.size;$("flav").style.fontSize=(nt<=3?44:nt<=6?36:nt<=9?30:26)+"px";
+  $("msg").textContent=msg;$("hist").textContent=hist.length?"applied: "+hist.join(" "):(OCT?"start: p↑, M = +1/2 (the proton of Lecture 17)":"start: u↑u↑u↑ = Δ⁺⁺, M = +3/2");
+  draw();
+}
+document.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{apply(b.dataset.o);render()});
+$("reset").onclick=()=>{reset();render()};
+reset();for(const o of (Q.get("ops")||"").split(",").filter(Boolean))apply(o.replace("p","+").replace("m","-"));
+if(Q.has("static"))document.body.classList.add("static");
+render();
+// URL: ?rep=8 (octet, start p↑; default decuplet, start u↑u↑u↑) &ops=Im,Um,Sm (p = +, m = −, applied in order) &static
+</script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Multiplying multiplets: SU(2) and SU(3)</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#fff;color:#12202d;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+  body{display:flex;flex-direction:column;padding:10px 18px}
+  .bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:24px}
+  .bar .lab{color:#627383;font-weight:700;margin-right:2px}
+  button{font:inherit;font-size:24px;padding:7px 15px;background:#fff;border:1.5px solid #bed2e1;border-radius:7px;cursor:pointer;color:#12202d;min-width:52px}
+  button.on{background:#007dc5;color:#fff;border-color:#007dc5}
+  button.act{background:#c86418;color:#fff;border-color:#c86418;font-weight:700}
+  button:disabled{opacity:.4;cursor:default}
+  .sep{width:1px;height:38px;background:#d7e3eb;margin:0 8px}
+  #main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 470px;gap:10px;margin-top:8px}
+  svg{width:100%;height:100%}
+  #side{display:flex;flex-direction:column;gap:10px;font-size:26px;line-height:1.3;padding-top:8px}
+  #eq{font-size:44px;font-weight:700;line-height:1.25;min-height:120px}
+  #count{font-size:28px;color:#627383}
+  #hint{font-size:23px;color:#627383;border-top:1px solid #d7e3eb;padding-top:10px}
+  .tag{display:inline-block;padding:0 6px;border-radius:5px;color:#fff}
+  body.static .bar{display:none}
+</style>
+</head>
+<body>
+<div class="bar">
+  <span class="lab">group</span>
+  <button id="g-su2">SU(2)</button><button id="g-su3">SU(3)</button>
+  <span class="sep"></span>
+  <span id="selA"></span><span style="font-size:34px;font-weight:700">⊗</span><span id="selB"></span>
+  <span class="sep"></span>
+  <button id="peel" class="act">peel one</button><button id="all">peel all</button><button id="reset">reset</button>
+</div>
+<div id="main">
+  <svg id="plot" viewBox="0 0 1300 720" role="img" aria-label="Weight diagram of the product of two multiplets"></svg>
+  <div id="side">
+    <div id="eq"></div>
+    <div id="count"></div>
+    <div id="hint"></div>
+  </div>
+</div>
+<script>
+"use strict";
+const COLS=["#007dc5","#c86418","#23734e","#7a4fb0","#bd3249","#0f8b8d","#8a6d1d","#5c6d7c"];
+const $=id=>document.getElementById(id);
+const NS="http://www.w3.org/2000/svg";
+const q=new URLSearchParams(location.search);
+let G=q.get("g")==="su2"?"su2":"su3";
+const SU2=[["0",0],["½",1],["1",2],["3/2",3],["2",4]];            // label, 2j
+const SU3=[["1",[0,0]],["3",[1,0]],["3̄",[0,1]],["6",[2,0]],["6̄",[0,2]],["8",[1,1]],["10",[3,0]]];
+let A=null,Bsel=null,state=null;
+
+// ---------- SU(3) weights (Dynkin labels; w1 = u, w2 = s-bar)
+const xy=(a,b)=>[a/2,(a/3+2*b/3)*Math.sqrt(3)/2];
+function orbit(p,qq){const s=new Map([[p+","+qq,[p,qq]]]),todo=[[p,qq]];
+  while(todo.length){const [a,b]=todo.pop();for(const w of [[-a,a+b],[a+b,-b]]){const k=w+"";if(!s.has(k)){s.set(k,w);todo.push(w)}}}
+  return [...s.values()]}
+function hull(p,qq){return orbit(p,qq).map(w=>xy(...w)).sort((u,v)=>Math.atan2(u[1],u[0])-Math.atan2(v[1],v[0]))}
+function inside(pt,p,qq){const h=hull(p,qq);if(h.length===1)return Math.hypot(pt[0]-h[0][0],pt[1]-h[0][1])<1e-6;
+  for(let i=0;i<h.length;i++){const [x1,y1]=h[i],[x2,y2]=h[(i+1)%h.length];if((x2-x1)*(pt[1]-y1)-(y2-y1)*(pt[0]-x1)<-1e-9)return false}return true}
+function weights3(p,qq){const out=new Map(),N=2*(p+qq)+2;
+  for(let n1=0;n1<=N;n1++)for(let n2=0;n2<=N;n2++){const w=[p-2*n1+n2,qq+n1-2*n2],P=xy(...w);if(!inside(P,p,qq))continue;
+    let m=0;for(let k=0;k<=Math.min(p,qq);k++)if(inside(P,p-k,qq-k))m++;out.set(w+"",m)}
+  return out}
+const dim3=(p,qq)=>(p+1)*(qq+1)*(p+qq+2)/2;
+function name3(p,qq){const d=dim3(p,qq);if(p===qq)return ""+d;
+  // conjugate (bar) when q > p, except where a primed name is customary we keep the plain number
+  return d+(qq>p?"̄":"")}
+
+// ---------- SU(2)
+const name2=t=>t%2?`${t}/2`:`${t/2}`;
+function weights2(t){const m=new Map();for(let k=t;k>=-t;k-=2)m.set(""+k,1);return m}
+
+// ---------- product and peeling
+function product(){
+  const wa=G==="su2"?weights2(A):weights3(...A), wb=G==="su2"?weights2(Bsel):weights3(...Bsel);
+  const out=new Map();
+  for(const [ka,ma] of wa)for(const [kb,mb] of wb){
+    const a=ka.split(",").map(Number),b=kb.split(",").map(Number);
+    const k=a.map((v,i)=>v+b[i])+"";out.set(k,(out.get(k)||0)+ma*mb)}
+  return out}
+function reset(){state={rem:product(),pieces:[],owners:new Map()};draw()}
+function peelOne(){
+  const rem=state.rem;let best=null,bf=-1e9;
+  for(const [k,m] of rem){if(m<=0)continue;const w=k.split(",").map(Number);const f=G==="su2"?w[0]:5*w[0]+4*w[1];if(f>bf){bf=f;best=w}}
+  if(!best)return false;
+  const ws=G==="su2"?weights2(best[0]):weights3(...best);
+  const idx=state.pieces.length;
+  for(const [k,m] of ws){rem.set(k,(rem.get(k)||0)-m);const o=state.owners.get(k)||[];for(let i=0;i<m;i++)o.push(idx);state.owners.set(k,o)}
+  state.pieces.push(best);return true}
+
+// ---------- drawing
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);(parent||$("plot")).appendChild(e);return e}
+function txt(x,y,s,size,fill,anchor="middle",weight=700,parent){const t=el("text",{x,y,"font-size":size,fill,"text-anchor":anchor,"font-weight":weight},parent);t.textContent=s;return t}
+function pieceName(w){return G==="su2"?"j = "+name2(w[0]):name3(...w)}
+function pieceDim(w){return G==="su2"?w[0]+1:dim3(...w)}
+function factorName(x){return G==="su2"?"j = "+name2(x):SU3.find(s=>s[1]+""===x+"")[0]}
+function factorDim(x){return G==="su2"?x+1:dim3(...x)}
+
+function draw(){
+  const svg=$("plot");svg.innerHTML="";
+  const all=product();
+  const total=[...all.values()].reduce((s,v)=>s+v,0);
+  if(G==="su2"){
+    const u=120,base=520,cx=650;
+    const keys=[...all.keys()].map(Number);const tmax=Math.max(...keys);
+    el("line",{x1:cx-(tmax/2)*u-60,y1:base+40,x2:cx+(tmax/2)*u+60,y2:base+40,stroke:"#b5c1cc","stroke-width":3});
+    for(let t=-tmax;t<=tmax;t+=2)txt(cx+t/2*u,base+85,(t>0?"+":t<0?"−":"")+name2(Math.abs(t)),30,"#627383");
+    txt(cx-(tmax/2)*u-80,base+85,"m =",30,"#627383","end");
+    for(const [k,m] of all){const t=+k,own=state.owners.get(k)||[];
+      for(let i=0;i<m;i++){const c=i<own.length?COLS[own[i]%COLS.length]:"#c9d3dc";
+        el("circle",{cx:cx+t/2*u,cy:base-i*78,r:28,fill:c})}}
+    state.pieces.forEach((w,i)=>{const t=w[0],y=base-i*78;if(t>0)el("line",{x1:cx-t/2*u,y1:y,x2:cx+t/2*u,y2:y,stroke:COLS[i%COLS.length],"stroke-width":8,opacity:.55})});
+    txt(40,50,"states with each m: one column per m",28,"#627383","start");
+  }else{
+    const s=150,cx=650,cy=380;
+    // axes
+    el("line",{x1:cx-560,y1:cy,x2:cx+560,y2:cy,stroke:"#e3e9ef","stroke-width":3});
+    el("line",{x1:cx,y1:cy+330,x2:cx,y2:cy-330,stroke:"#e3e9ef","stroke-width":3});
+    txt(cx+575,cy+10,"I₃",30,"#9aa8b5","start");txt(cx+14,cy-320,"Y",30,"#9aa8b5","start");
+    state.pieces.forEach((w,i)=>{if(w[0]+w[1]===0)return;const h=hull(...w);
+      el("polygon",{points:h.map(([x,y])=>`${cx+s*x},${cy-s*y}`).join(" "),fill:"none",stroke:COLS[i%COLS.length],"stroke-width":5,"stroke-linejoin":"round",opacity:.8})});
+    const maxm=Math.max(...all.values()),step=maxm>1?Math.max(4,Math.min(11,(0.47*s-15)/(maxm-1))):11,sw=Math.min(5,0.6*step);
+    for(const [k,m] of all){const w=k.split(",").map(Number),[x,y]=xy(...w),X=cx+s*x,Y=cy-s*y,own=state.owners.get(k)||[];
+      for(let i=m-1;i>=0;i--){const c=i<own.length?COLS[own[i]%COLS.length]:"#c9d3dc";
+        if(i===0)el("circle",{cx:X,cy:Y,r:15,fill:c});else el("circle",{cx:X,cy:Y,r:15+step*i,fill:"none",stroke:c,"stroke-width":sw})}}
+    txt(40,50,"one dot = one state · rings = several states at one point",28,"#627383","start");
+  }
+  // side panel
+  const fa=factorName(A),fb=factorName(Bsel);
+  let eq=`${fa} ⊗ ${fb}`;
+  if(state.pieces.length)eq+=" =<br>"+state.pieces.map((w,i)=>`<span style="color:${COLS[i%COLS.length]}">${pieceName(w)}</span>`).join(" ⊕ ");
+  const left=[...state.rem.values()].reduce((a,b)=>a+b,0);
+  if(state.pieces.length&&left)eq+=" ⊕ …";
+  $("eq").innerHTML=eq;
+  const dims=state.pieces.map(pieceDim);
+  $("count").innerHTML=`${factorDim(A)} × ${factorDim(Bsel)} = ${total}`+(dims.length?` = ${dims.join(" + ")}${left?" + "+left+" left":""}`:"");
+  $("hint").innerHTML=G==="su2"
+    ?"Peel: take the highest m left; it starts a stick from +m to −m. Repeat until nothing is left."
+    :"Peel: take the state furthest up and right; it starts a multiplet with that shape. Repeat until nothing is left.";
+  $("peel").disabled=$("all").disabled=!left;
+}
+
+function buildSelectors(){
+  const opts=G==="su2"?SU2:SU3;
+  for(const [id,which] of [["selA","A"],["selB","B"]]){
+    const box=$(id);box.innerHTML="";
+    opts.forEach(([lab,val])=>{const b=document.createElement("button");b.textContent=lab;
+      const cur=which==="A"?A:Bsel;if(cur+""===val+"")b.classList.add("on");
+      b.onclick=()=>{if(which==="A")A=val;else Bsel=val;buildSelectors();reset()};box.appendChild(b)})}
+  $("g-su2").classList.toggle("on",G==="su2");$("g-su3").classList.toggle("on",G==="su3");
+}
+function setGroup(g,a,b){G=g;
+  if(G==="su2"){A=a!=null?a:2;Bsel=b!=null?b:1}else{A=a||[1,0];Bsel=b||[1,0]}
+  buildSelectors();reset()}
+$("g-su2").onclick=()=>setGroup("su2");$("g-su3").onclick=()=>setGroup("su3");
+$("peel").onclick=()=>{peelOne();draw()};
+$("all").onclick=()=>{while(peelOne());draw()};
+$("reset").onclick=reset;
+
+// URL: ?g=su2&a=2&b=1 (2j)  or  ?g=su3&a=3&b=3bar (names 1,3,3bar,6,6bar,8,10)  &peel=all|N  &static
+function parse3(s){const m={"1":[0,0],"3":[1,0],"3bar":[0,1],"6":[2,0],"6bar":[0,2],"8":[1,1],"10":[3,0]};return m[s]}
+if(G==="su2")setGroup("su2",q.has("a")?+q.get("a"):null,q.has("b")?+q.get("b"):null);
+else setGroup("su3",parse3(q.get("a")),parse3(q.get("b")));
+if(q.get("peel")==="all"){while(peelOne());draw()}
+else if(q.has("peel")){for(let i=0;i<+q.get("peel");i++)peelOne();draw()}
+if(q.has("static"))document.body.classList.add("static");
+</script>
+</body>
+</html>

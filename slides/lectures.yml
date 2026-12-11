@@ -201,13 +201,15 @@ sessions:
 
   - date: 2026-12-11
     id: Lecture_17
-    title: Baryons from quarks; QCD, resonances
-    reading: Ch. 9–10
-    status: draft  # first part carried over from Lecture 16; QCD still to be written
+    title: SU(3) multiplets and the hadron zoo
+    reading: Ch. 9
+    status: draft  # given 11 Dec: sections 1–4 and SU(4); ladder walks, proton, charm baryons and hadron classes moved to Lecture 18
     topics:
-      - "From Lecture 16: the decuplet and the Ω⁻, the octet"
-      - "Spin × flavour: colour antisymmetry and Δ⁺⁺, mixed-symmetry spin and flavour states, the proton wavefunction, magnetic moments μ_p/μ_n = −3/2, quick check μ(Δ⁺⁺)"
-      - "To come: QCD, resonances (Thomson Ch. 10)"
+      - "Repetition: an SU(2) multiplet is a line of 2j+1 states, adding two spins and singlet/triplet (from AEPSHEP 2026 Lecture 1), stick ⊗ stick = blocks, Clebsch–Gordan as the change of basis (πN, 1 ⊗ ½)"
+      - "Isospin with quark pictures: flavour vectors, isospin as length, good and bad diquarks, baryons, antiquarks (−d̄, ū), meson triplet and singlet; the strong force cannot see I₃ (Σc masses), check-up"
+      - "SU(3): rotations of three flavours, strangeness and hypercharge (Y = B + S, Q = I₃ + Y/2, Y/2 = mean charge of an isospin multiplet), weight diagrams 1 … 10, every line an SU(2) multiplet, 3 ⊗ 3 = 6 ⊕ 3̄, multiplet-multiplier widget, 3 ⊗ 3 ⊗ 3"
+      - "History: the particle zoo, beam lines and bubble chambers, strange particles, Δ(1232) and 3 : 1, nonets, octet, the decuplet in 1962 and the Ω⁻ prediction (thresholds, production, BNL 1964 event), the Δ⁺⁺ puzzle and colour"
+      - "Charm in 3D: SU(4) tetrahedron, 15 ⊕ 1 mesons, rotatable 3D widget (height = charm or mass)"
 
   - date: 2026-12-15
     id: Lecture_18

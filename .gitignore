@@ -177,3 +177,8 @@
 !slides/lectures/Lecture_17/README.md
 !slides/lectures/Lecture_17/figures/*.svg
 !slides/lectures/Lecture_17/scripts/*.py
+!slides/lectures/Lecture_17/widgets/*.html
+!slides/lectures/Lecture_17/widgets/*-poster.png
+!slides/lectures/Lecture_17/figures/*.png
+!slides/lectures/Lecture_17/figures/*.jpg
+!slides/lectures/Lecture_17/data/*.dat
