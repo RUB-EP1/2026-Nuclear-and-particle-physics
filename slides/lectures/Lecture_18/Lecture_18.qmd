@@ -1,0 +1,942 @@
+---
+pagetitle: "KT1 · Lecture 18 · QCD: colour, gluons, confinement"
+format:
+  revealjs:
+    theme: simple
+    controls: false
+    slide-number: true
+    chalkboard: false
+    preview-links: auto
+    css: [../../styles.css, ../../lecture-styles.css, lecture.css]
+    width: 1920
+    height: 1080
+    margin: 0.05
+    min-scale: 0.2
+    max-scale: 2.0
+    auto-stretch: false
+    html-math-method: mathml
+    include-in-header:
+      - file: layout.html
+      - file: ../../scripts/frames.html
+      - file: ../../scripts/widget.html
+---
+
+## Lecture 18 {.title-card}
+
+:::: {.slide-body}
+
+::: {.subtitle}
+QCD: colour, gluons, confinement
+:::
+
+Mikhail Mikhasenko · KT1 · Winter semester 2026/27 · Thomson, Chapter 10
+
+::: {.title-figure .square}
+![](media/flux-baryon-poster.png){fig-alt="Lattice QCD visualisation: three static quarks joined by a Y-shaped tube of reduced vacuum action density."}
+:::
+
+::::
+
+::: {.notes}
+Draft, built from Lecture 1 of the AEPSHEP 2026 hadron-spectroscopy school (QCD basics, effective degrees of freedom, quark model), adapted to KT1. Now longer than 90 minutes: sections 1–2 are carried over from Lecture 17. (1) Recap and the proton: recap, walking the decuplet, flavour with I₋, the proton wavefunction, walking the octet, magnetic moments, about 20 min. (2) Charm baryons and all hadron classes: the two baryon 20-plets, heavier quarks, 10 meson and 24 baryon classes, about 12 min (the SU(4) introduction and 3D widget were given in Lecture 17). (3) Colour: same group, different symmetry; local rotations need gluons; only singlets, the colour octet of gluons, about 19 min (the R ratio is a backup section: experimental evidence for quarks). (4) The QCD Lagrangian: from QED to QCD, vertices, 15 min. (5) The running coupling, 15 min. (6) Confinement: vacuum, flux tubes, string breaking, 20 min. (7) Effective degrees of freedom: constituent quarks, light and heavy quarks, quarkonium, hyperfine splitting, meson families, 23 min. Take-home. Centre vortices in backup. Whatever does not fit moves on.
+:::
+
+## 1 · Recap: inside the proton {.section-title}
+
+:::: {.slide-body}
+
+Spin × flavour with ladder operators
+
+::: {.subtle}
+walking the decuplet, the proton wavefunction, walking the octet, magnetic moments · Thomson 9.4–9.6
+:::
+
+::::
+
+::: {.notes}
+Fifteen minutes, carried over from Lecture 17. The Δ⁺⁺ taught us: colour is antisymmetric, so space × spin × flavour is symmetric. The decuplet is easy (everything symmetric; walked last time). The proton is the interesting case: spin ½ and flavour 8 are both of mixed symmetry. We build it, walk the octet with the same ladders, and get a parameter-free prediction, μ_p/μ_n = −3/2.
+:::
+
+## Recap: what we found in Lecture 17
+
+:::: {.slide-body}
+
+::::: {.two-col .big-rules}
+::: {.rule}
+[Flavour SU(3)]{.rule-head}
+
+Approximate ($m_s\ne m_{u,d}$). Mesons in $\mathbf8\oplus\mathbf1$, baryons in $\mathbf{10}$ and $\mathbf8$.
+
+Never seen: $\mathbf3$ (free quarks), $\mathbf6$ (diquarks).
+:::
+
+::: {.rule}
+[The Δ⁺⁺ puzzle]{.rule-head}
+
+u↑u↑u↑ is symmetric in space, spin and flavour.
+
+A new label, **colour**, with three values, antisymmetric in every hadron.
+:::
+:::::
+
+::: {.statement-box}
+Today: colour is the **charge** of the strong interaction.
+:::
+
+::::
+
+::: {.notes}
+3 minutes. Ask the room for the two observations and the Δ⁺⁺ argument. Then the claim of the lecture: colour is not only a bookkeeping label; it is the charge of a gauge theory, QCD, built exactly like QED (Lecture 15) with SU(3) instead of U(1).
+:::
+
+## Walking the decuplet {.demo-slide}
+
+:::: {.slide-body}
+
+::: {.widget data-src="widgets/baryon-ladders.html" data-poster="widgets/baryon-ladders-decuplet-poster.png" data-alt="Start at u↑u↑u↑ (Delta plus plus, M = 3/2). Buttons apply the flavour ladders I±, U±, V± and the spin ladders S±; the state is shown symbolically as a sum of three-quark components, each quark with its flavour and spin (u↑u↑d↓ …), and its place is highlighted in the decuplet diagram and on the spin ladder."}
+:::
+
+::::
+
+::: {.notes}
+4 minutes. Start at u↑u↑u↑ = Δ⁺⁺ with M = +3/2, the corner of everything. (1) I₋: one u becomes d, in each position: Δ⁺ = (uud + udu + duu)/√3, factor √3. Again: Δ⁰, then Δ⁻; one more gives 0, the edge. (2) From Δ⁺⁺, U₋ gives 0 (no d to turn into s); V₋ goes straight to Σ*⁺ = (uus + usu + suu)/√3. (3) Walk to the Ω⁻ = sss: e.g. V₋ three times. (4) S₋ flips one spin in each position: from Δ⁺⁺, S₋ gives (u↑u↑u↓ + u↑u↓u↑ + u↓u↑u↑)/√3; after I₋ and S₋ (Δ⁺, M = ½) there are nine components u↑u↑d↓ + u↑u↓d↑ + … over 3. Flavour and spin are written together, quark by quark; the state stays totally symmetric under swapping whole quarks. (5) Different paths to the same point give the same state (try I₋ V₋ and V₋ I₋ to Σ*⁰: all six orderings of uds). The point: all 40 states of the 10 × 4 follow from one state and the ladders; everything stays symmetric, the octet is never reached: the proton needs the orthogonal, mixed-symmetry combinations (next slides; the octet walk follows the proton). The three-spin ladder behind the S₋ factors is in backup. URL: ops=Im,Um,Sm (p = +, m = −), static.
+:::
+
+## Flavour: the same algebra with I₋
+
+:::: {.slide-body}
+
+Replace ↑ → u, ↓ → d, $S_-\to I_-$: $\;I_-\,uuu=\sqrt3\,\Delta^+$, $\;\Delta^+=\tfrac1{\sqrt3}(uud+udu+duu)$.
+
+::::: {.two-col .big-rules}
+::: {.rule}
+[Symmetric in quarks 1, 2]{.rule-head}
+
+$\chi_{MS}=\frac1{\sqrt6}\big(2\,\text{↑↑↓}-\text{↑↓↑}-\text{↓↑↑}\big)$
+
+$\phi_{MS}=\frac1{\sqrt6}\big(2uud-udu-duu\big)$
+:::
+
+::: {.rule}
+[Antisymmetric in quarks 1, 2]{.rule-head}
+
+$\chi_{MA}=\frac1{\sqrt2}\big(\text{↑↓↑}-\text{↓↑↑}\big)$
+
+$\phi_{MA}=\frac1{\sqrt2}\big(udu-duu\big)$
+:::
+:::::
+
+::: {.check}
+Neither $\phi_{MS}$ nor $\phi_{MA}$ alone is symmetric. Is there a symmetric product of a $\phi$ and a $\chi$?
+:::
+
+::::
+
+::: {.notes}
+3 minutes. The same Clebsch–Gordan algebra in isospin: uud with I = 3/2 is Δ⁺; the two orthogonal I = ½ states are φ_MS, φ_MA: the proton's flavour (with s: the full octet). Neither alone can be the proton: the Pauli principle (with colour antisymmetric and L = 0 symmetric) needs spin × flavour totally symmetric. φ_MS χ_MS is symmetric under 1 ↔ 2, but not under 1 ↔ 3; same for φ_MA χ_MA. The sum is symmetric under every swap: next slide. The three-spin ladder that gives χ_MS and χ_MA is in backup.
+:::
+
+## The proton: symmetric spin × flavour
+
+:::: {.slide-body}
+
+::: {.eq-box}
+$$p\text{↑}=\frac1{\sqrt2}\big(\phi_{MS}\,\chi_{MS}+\phi_{MA}\,\chi_{MA}\big)$$
+:::
+
+$$=\frac1{\sqrt{18}}\Big(2\,u\text{↑}u\text{↑}d\text{↓}-u\text{↑}u\text{↓}d\text{↑}-u\text{↓}u\text{↑}d\text{↑}+\text{permutations}\Big)$$
+
+::: {.wide-figure style="--fig-h:440px"}
+![](figures/proton-spin.svg){fig-alt="Two proton bags with quarks u, u, d and spin arrows. Left, probability 2/3: u up, u up, d down, magnetic moment 2 mu u minus mu d. Right, probability 1/3: u up, u down, d up, magnetic moment mu d. Caption: the two u quarks in spin 1, the d quark balances it to J = 1/2."}
+:::
+
+::::
+
+::: {.notes}
+4 minutes. Check the symmetry under 1 ↔ 3 at the board for one term if time allows, or trust the counting: the 56 states 4 × 10 + 2 × 8 are the symmetric combinations. Expand: nine terms, three with coefficient 2 (u↑u↑d↓ in the three orderings), six with −1; norm (3 × 4 + 6)/18 = 1. Read off: with probability 2/3 the two u quarks are both up and the d is down; with probability 1/3 one u is down and the d is up. The two u quarks are always in spin 1 (they are identical in flavour: symmetric flavour and, with colour antisymmetric, symmetric spin). Thomson eq. (9.40).
+:::
+
+## Walking the octet {.demo-slide}
+
+:::: {.slide-body}
+
+::: {.widget data-src="widgets/baryon-ladders.html?rep=8" data-poster="widgets/baryon-ladders-poster.png" data-alt="Start at the proton p↑ written quark by quark (2u↑u↑d↓ − u↑u↓d↑ − … over root 18). Buttons apply the flavour ladders I±, U±, V± and the spin ladders S±; the state is shown as a sum of three-quark components, each quark with its flavour and spin, and its place is highlighted in the octet hexagon and on the spin ladder M = ±1/2. At the centre the widget gives the shares of Sigma zero and Lambda."}
+:::
+
+::::
+
+::: {.notes}
+4 minutes. The same widget as for the decuplet, now starting from the proton we just built. (1) I₊ gives 0: p is the top of an isospin doublet. I₋ gives the neutron, factor 1; once more: 0. (2) U₊ gives 0 too, V₊ gives 0: p is a corner. (3) V₋ (u → s) lands in the centre: 25% Σ⁰ + 75% Λ, a mixture: the centre holds two states, and a ladder from the corner does not pick one. Ask: how to get a pure Σ⁰? (Go to Σ⁺ first, e.g. V₋ then I₊, then I₋: pure Σ⁰, because I₋ keeps I = 1.) (4) I₋ V₋ and V₋ I₋ both reach Σ⁻ = dds. (5) S₋ flips the spin: p↓; again: 0. Two spin states only. The point: 8 × 2 = 16 states, all reachable from p↑, none outside; the decuplet is never reached, because the ladders commute with the symmetry: they cannot change the multiplet. The coefficients 2, −1, −1 are what the magnetic moments use next. URL: rep=8, ops=Vm,Ip (p = +, m = −), static.
+:::
+
+## Magnetic moments: μₚ/μₙ = −3/2 {.landmark}
+
+:::: {.slide-body}
+
+Each quark is a Dirac particle: $\;\mu_q=\dfrac{e_q}{2m_q}$, with $e_u=+\tfrac23e$, $e_d=-\tfrac13e$.
+
+::: {.eq-box .long}
+$$\hat\mu_z=\sum_{i=1}^3\mu_{q_i}\,\sigma_z^{(i)}\qquad\Rightarrow\qquad \mu_p=\tfrac23(2\mu_u-\mu_d)+\tfrac13\mu_d=\tfrac13(4\mu_u-\mu_d)$$
+:::
+
+::: {.compare-table .tight}
+| | quark model | measured |
+|---|---|---|
+| $\mu_p$ | $\tfrac13(4\mu_u-\mu_d)$ | $+2.793\,\mu_N$ |
+| $\mu_n$ | $\tfrac13(4\mu_d-\mu_u)$ | $-1.913\,\mu_N$ |
+| $\mu_p/\mu_n$ | $-\tfrac32$ (for $m_u=m_d$) | $-1.460$ |
+:::
+
+::: {.check}
+Your turn: $\mu(\Delta^{++})$ in units of $\mu_p$?
+:::
+
+::::
+
+::: {.notes}
+3 minutes. The neutron follows by u ↔ d (isospin). With m_u = m_d: μ_u = −2μ_d, so μ_p = −3μ_d, μ_n = 2μ_d: ratio −3/2, within 3% of experiment with no free parameter (Beg, Lee, Pais 1964): one of the first successes of the quark model. Fit μ_p = 2.79 μ_N: m_q ≈ 336 MeV, the constituent quark mass (section 7). Answer: Δ⁺⁺ = u↑u↑u↑, μ = 3μ_u = 2μ_p ≈ 5.6 μ_N (measured 3.7–7.5 μ_N). μ_Λ = μ_s gives m_s ≈ 510 MeV.
+:::
+
+## 2 · Charm baryons and all hadron classes {.section-title}
+
+:::: {.slide-body}
+
+From three flavours to five
+
+::: {.subtle}
+charm baryons in SU(4), 10 meson classes, 24 baryon classes · PDG quark-model review
+:::
+
+::::
+
+::: {.notes}
+Twelve minutes, carried over from Lecture 17, which ended with the SU(4) tetrahedron, the meson 15 ⊕ 1 and the 3D widget (Lecture_17 widgets/su4-3d.html, m=B12 or B32 for the baryons if wanted). Now the charm baryons, then b (1977). SU(4) and SU(5) flavour symmetries are badly broken (m_c ≈ 1.3 GeV, m_b ≈ 4.2 GeV), but the classification by quark content stays.
+:::
+
+## Charm baryons: two 20-plets
+
+:::: {.slide-body}
+
+::: {.wide-figure style="--fig-h:800px"}
+![](figures/su4-baryons.svg){fig-alt="Two 3D baryon multiplets. Left, the 20-prime of spin 1/2: the octet at the bottom (n, p, Sigmas, Lambda, Xis, blue), a layer of nine charmed baryons (Lambda c, Sigma c, Xi c, Xi c prime, Omega c, orange), and three doubly charmed (Xi cc plus plus, Xi cc plus dashed, Omega cc, red). Right, the 20 of spin 3/2: a tetrahedron with the decuplet at the bottom (Delta to Omega minus), six charmed (Sigma c star, Xi c star, Omega c star), three doubly charmed (dashed, not seen) and Omega ccc at the apex (dashed). Legend: charm 0 to 3, dashed not yet seen."}
+:::
+
+::::
+
+::: {.notes}
+3 minutes. 4 ⊗ 4 ⊗ 4 = 20 ⊕ 20′ ⊕ 20′ ⊕ 4̄ (64 = 20 + 20 + 20 + 4). Spin ½ goes with the mixed 20′, spin 3/2 with the symmetric 20, by the same argument as the proton. The 20 is a tetrahedron of side three: slices 10 (decuplet, C = 0), 6 (Σ_c*, Ξ_c*, Ω_c*), 3 (Ξ_cc*, Ω_cc*), 1 (Ω_ccc). The 20′: slices 8, then 3̄ ⊕ 6 (Λ_c, Ξ_c in the 3̄ with a light pair in spin 0; Σ_c, Ξ_c′, Ω_c in the 6, light pair in spin 1), then 3 (Ξ_cc⁺⁺, Ξ_cc⁺, Ω_cc). Dashed: not yet observed. Ξ_cc⁺⁺ found by LHCb in 2017 (3621 MeV); the triply charmed Ω_ccc ≈ 4.8 GeV is a target for future experiments. Ωcc status as quoted in the AEPSHEP 2026 lecture.
+:::
+
+## Heavier quarks: same counting, no symmetry
+
+:::: {.slide-body}
+
+::::: {.two-col .big-rules}
+::: {.rule}
+[Five flavours form hadrons]{.rule-head}
+
+$u,\;d$ (isospin), $s$, $c$ (J/ψ, 1974), $b$ (Υ, 1977).
+
+The top decays in $5\times10^{-25}$ s, before it can form a hadron.
+:::
+
+::: {.rule}
+[Four building blocks]{.rule-head}
+
+$n=u,d$ (an isospin doublet), $s$, $c$, $b$.
+
+Isospin still splits a class: $nnn$ is $N$ or $\Delta$; $nn\,x$ is $\Lambda_x$ or $\Sigma_x$.
+:::
+:::::
+
+::: {.statement-box}
+Count **flavour content**, then **isospin**: $q\bar q'$ gives 10 classes, $qqq$ gives 24.
+:::
+
+::::
+
+::: {.notes}
+3 minutes. Why not SU(5)? The symmetry needs nearly equal masses; c and b are far heavier than the energy scale of the binding (a few hundred MeV), so c and b hadrons do not mix with light ones and their multiplets are not degenerate. What survives: isospin (excellent everywhere) and the counting of quark content. A class is a set of hadrons with the same quark content up to charge partners (isospin) and antiparticles; each class holds a whole tower of states (spin and orbital excitations, radial excitations): the subject of Lecture 18 and of hadron spectroscopy.
+:::
+
+## Hadron classes {.demo-slide}
+
+:::: {.slide-body}
+
+::: {.widget data-src="widgets/hadron-classes.html" data-poster="widgets/hadron-classes-poster.png" data-alt="Interactive overview of hadron classes: ten meson and 24 baryon classes drawn as bags with coloured quarks; click a class to see its quark content, charge partners, example states and observation status."}
+:::
+
+::::
+
+::: {.notes}
+3 minutes. (1) Mesons: click through; for each class ask the room for the charge partners. (2) Baryons: Σ_c and Λ_c (Lecture 16), Ξcc (Lecture 16), then the dashed ones: why are Ξ_bc, Ω_bc so hard? Both heavy quarks must be produced together and bound; production rates fall steeply with every heavy quark. URL parameters: tab=baryons, sel=N (index of the selected class), static. Observation status as of December 2026 (Ωcc: LHCb 2026, as quoted in the AEPSHEP 2026 lecture; check against the PDG update).
+:::
+
+## 3 · Colour {.section-title}
+
+:::: {.slide-body}
+
+The exact SU(3)
+
+::: {.subtle}
+singlets, gluons · Thomson 10.1–10.2 · the R ratio in backup
+:::
+
+::::
+
+::: {.notes}
+About 19 minutes. Bridge from the recap: the same group SU(3), but a different symmetry. Flavour SU(3) rotates (u, d, s), is approximate and global, and explains the patterns. Colour SU(3) rotates (r, g, b), is exact and local: it creates the gluons and explains why only colour singlets exist.
+:::
+
+## Same group, a completely different symmetry {.landmark}
+
+:::: {.slide-body}
+
+::: {.wide-figure style="--fig-h:640px"}
+![](figures/flavour-vs-colour.svg){fig-alt="Left, blue: flavour SU(3) rotates the vector (u, d, s), with u = (1, 0, 0), d = (0, 1, 0), s = (0, 0, 1), drawn as three grey quark balls at the corners of a triangle; approximate because m_s differs from m_u,d; the same rotation everywhere. Right, orange: colour SU(3) rotates (r, g, b), with red = (1, 0, 0), green = (0, 1, 0), blue = (0, 0, 1), drawn as one quark in three colours; exact, no colour is special; a different rotation at every x. Middle: same SU(3), same lambda_a, different space."}
+:::
+
+::: {.check}
+A u quark has both: a flavour vector **and** a colour vector. Which of the two rotations does nature do differently at every point?
+:::
+
+::::
+
+::: {.notes}
+4 minutes. Lecture 17 used SU(3) on flavour: the vector (u, d, s). Now the same group, the same eight Gell-Mann matrices, acting on a different three-dimensional space: the colour of one quark. A red u quark is (1, 0, 0) in colour space; a rotation makes it a superposition of red, green and blue, and it is still a u quark. Two differences make all of QCD. (1) Flavour symmetry is approximate (quark masses differ, m_s ≈ 95 MeV) and nobody turns a u into an s by hand; colour symmetry is exact: there is no experiment that tells red from green. (2) Flavour is a global symmetry: the same rotation everywhere, it gives multiplets and nothing else. Colour is a local symmetry: one may choose a different colour frame at every space-time point, and demanding that physics does not change creates a force (next slide). Answer to the check: colour. Every quark index now carries both labels: q_{f,c}, flavour f = u, d, s, …, colour c = r, g, b.
+:::
+
+## Local colour rotations need a gauge field
+
+:::: {.slide-body}
+
+::: {.wide-figure style="--fig-h:720px"}
+![](figures/global-local.svg){fig-alt="A row of seven colour dials along the x axis; each dial has red, green and blue ticks and an arrow for the colour direction of the quark at that point. Top, global: all arrows point the same way, rotated by the same angle everywhere. Bottom, local: the arrows (orange) point in different directions, alpha depends on x, and wavy green gluon lines connect neighbouring dials. Text: to compare the colour at x and x + dx, a field must connect neighbours: the gluon field A mu a of x, one for each of the 8 generators. Bottom: SU(3) rotations do not commute, [T_a, T_b] = i f_abc T_c: the gluons carry colour themselves (non-abelian)."}
+:::
+
+::::
+
+::: {.notes}
+4 minutes. The logic of Lecture 15 (local phase → photon), one step up. Global: q(x) → U q(x) with the same U everywhere; ∂_μ q transforms like q, nothing new happens. Local: U(x) = exp(iα_a(x)T^a) differs from point to point; then q(x + dx) and q(x) are written in different colour frames, and ∂_μ q picks up a term ∂_μU. To compare colours at neighbouring points we need a connection, a field that tells how the frames are turned against each other: A_μ = A^a_μ T^a, eight fields, the gluons. In QED the phase is a number and two phase changes commute: U(1) is abelian, the photon is neutral. SU(3) matrices do not commute, so the gluon field itself turns under a colour rotation: gluons carry colour (the octet on the next slide), couple to each other, and this gives the three- and four-gluon vertices, the running of α_s and confinement. Section 4 writes this as the Lagrangian.
+:::
+
+## Colour is an exact SU(3)
+
+:::: {.slide-body}
+
+::: {.wide-figure style="--fig-h:800px"}
+![](figures/colour-octet.svg){fig-alt="Left: three quark balls, red, green, blue, at the corners of a triangle: a quark comes in three colours, exact SU(3), no colour is special. Centre: a hexagon of six bags, each holding a colour ball and an anticolour ball (red anti-blue, green anti-blue, red anti-green, green anti-red, blue anti-green, blue anti-red), with two colour-neutral combinations at the centre: the eight gluons. Right: the singlet (r anti-r + g anti-g + b anti-b) over root 3, colourless, not a gluon, but every meson."}
+:::
+
+::::
+
+::: {.notes}
+4 minutes. Same mathematics as flavour SU(3) in Lecture 17, different physics (two slides back): the three colours are exactly degenerate, so the symmetry is exact. 3 ⊗ 3̄ = 8 ⊕ 1 again: the octet is the gluons (eight gauge fields, one per generator), the singlet is not a gluon (it would be a ninth, long-range strong force between colourless hadrons, which does not exist). A gluon carries a colour and an anticolour: it is charged under its own force, unlike the photon. That single difference produces the self-interaction, the running coupling and confinement.
+:::
+
+## Hadrons are colour singlets
+
+:::: {.slide-body}
+
+::::: {.two-col .big-rules}
+::: {.rule}
+[Meson]{.rule-head}
+
+$$\frac1{\sqrt3}\big(r\bar r+g\bar g+b\bar b\big)$$
+
+from $\mathbf3\otimes\bar{\mathbf3}=\mathbf8\oplus\mathbf1$
+:::
+
+::: {.rule}
+[Baryon]{.rule-head}
+
+$$\frac1{\sqrt6}\,\varepsilon_{ijk}\,q_iq_jq_k$$
+
+from $\mathbf3\otimes\mathbf3\otimes\mathbf3=\mathbf{10}\oplus\mathbf8\oplus\mathbf8\oplus\mathbf1$
+:::
+:::::
+
+::: {.check}
+Which of $qq$, $qqqq$, $qq\bar q\bar q$, $qqqq\bar q$ can be colour singlets?
+:::
+
+::::
+
+::: {.notes}
+3 minutes. The widget of Lecture 17 can be used in colour language: 3 ⊗ 3 = 6 ⊕ 3̄ has no singlet (no diquark hadrons); a singlet needs (number of quarks − number of antiquarks) divisible by 3. Answers: qq no; qqqq no; qq q̄q̄ yes (tetraquarks, e.g. T_cc⁺ = ccūd̄, LHCb 2021); qqqq q̄ yes (pentaquarks, P_c, LHCb 2015). These exotic hadrons are allowed by colour; whether nature builds them compactly or as molecules of two hadrons is an open question (AEPSHEP lectures).
+:::
+
+## 4 · The QCD Lagrangian {.section-title}
+
+:::: {.slide-body}
+
+QED with SU(3) instead of U(1)
+
+::: {.subtle}
+covariant derivative, gluon self-interaction · Thomson 10.1, Lecture 15
+:::
+
+::::
+
+::: {.notes}
+Fifteen minutes, partly at the board, following the logic of Lecture 15 (local phase invariance gave the photon).
+:::
+
+## From a local phase to a local rotation
+
+:::: {.slide-body}
+
+::::: {.two-col .big-rules}
+::: {.rule}
+[QED · U(1), Lecture 15]{.rule-head}
+
+$\psi\to e^{i\alpha(x)}\psi$
+
+$D_\mu=\partial_\mu+ieA_\mu$
+
+one photon field
+:::
+
+::: {.rule}
+[QCD · SU(3)]{.rule-head}
+
+$q\to e^{i\alpha_a(x)T^a}q$, $\;T^a=\lambda_a/2$
+
+$D_\mu=\partial_\mu-ig_sT^aA^a_\mu$
+
+eight gluon fields, $a=1\dots8$
+:::
+:::::
+
+::: {.statement-box}
+Same recipe: demand invariance under **local** colour rotations, and the gluons appear.
+:::
+
+::::
+
+::: {.notes}
+4 minutes. Recall the clock-grid widget of Lecture 15: a local phase convention needs a connection, A_μ, to compare phases at neighbouring points. For colour, the "phase" is a 3 × 3 unitary matrix acting on the colour triplet q = (q_r, q_g, q_b); the connection is a matrix A_μ = A^a_μ T^a with one field per generator. The sign convention for D_μ differs between books; Thomson uses D = ∂ + i g_s T^a G^a. The Gell-Mann matrices are the ones of flavour SU(3) in Lecture 17, now acting on colour.
+:::
+
+## The QCD Lagrangian {.landmark}
+
+:::: {.slide-body}
+
+$$\mathcal L_{\mathrm{QCD}}=\sum_f\bar q_f\,(i\gamma^\mu D_\mu-m_f)\,q_f-\frac14G^a_{\mu\nu}G^{a\,\mu\nu}$$
+
+$$G^a_{\mu\nu}=\partial_\mu A^a_\nu-\partial_\nu A^a_\mu+g_s\,f^{abc}A^b_\mu A^c_\nu$$
+
+::: {.wide-figure style="--fig-h:330px"}
+![](figures/vertices.svg){fig-alt="Three Feynman vertices: a quark line emitting a gluon (strength g_s), three gluons meeting at a point (g_s), and four gluons meeting at a point (g_s squared)."}
+:::
+
+::::
+
+::: {.notes}
+5 minutes. Two sectors: quarks (flavour f = u, d, s, c, b, t, each a colour triplet) and gluons. The last term in G^a_μν exists because the generators do not commute, [T^a, T^b] = i f^{abc} T^c (non-Abelian). Squaring G gives terms with three and four gluon fields: the three- and four-gluon vertices. In QED, F_μν has no such term and photons do not interact with photons at tree level. One coupling g_s (α_s = g_s²/4π) for all vertices and all quark flavours: flavour-blind, which is why flavour SU(3) works when masses are similar. The only flavour dependence is m_f. Gauge fixing and ghost terms omitted. Figure: TikZ vertices from the AEPSHEP 2026 lectures.
+:::
+
+## QED and QCD side by side
+
+:::: {.slide-body}
+
+::: {.compare-table}
+| | QED | QCD |
+|---|---|---|
+| group | U(1) | SU(3), exact |
+| charge | electric, one kind | colour, three kinds |
+| field quanta | photon, neutral | 8 gluons, coloured |
+| self-coupling | none | 3g and 4g vertices |
+| coupling | $\alpha\approx1/137$ | $\alpha_s\approx0.1\dots1$ |
+| range | infinite, $1/r$ | confined, about 1 fm |
+:::
+
+::::
+
+::: {.notes}
+3 minutes. Each line of the table follows from the coloured gluon. The last two lines are the subject of the next two sections: the coupling depends on the scale, and at large distances the force does not fall off. Colour factor for the record: one-gluon exchange between q and q̄ in a colour singlet gives V(r) = −(4/3) α_s/r (Thomson 10.4); in the octet it is repulsive, +(1/6) α_s/r.
+:::
+
+## 5 · The running coupling {.section-title}
+
+:::: {.slide-body}
+
+Strong at long distance, weak at short distance
+
+::: {.subtle}
+screening, antiscreening, asymptotic freedom · Thomson 10.5
+:::
+
+::::
+
+::: {.notes}
+Fifteen minutes.
+:::
+
+## Couplings run
+
+:::: {.slide-body}
+
+::::: {.two-col .big-rules}
+::: {.rule}
+[QED: screening]{.rule-head}
+
+Virtual $e^+e^-$ pairs shield the charge.
+
+Closer in, more charge: $\alpha(0)=1/137$, $\alpha(M_Z)\approx1/128$.
+:::
+
+::: {.rule}
+[QCD: antiscreening]{.rule-head}
+
+Quark pairs shield; gluon loops spread the colour out, and win.
+
+Closer in, **less** colour: $\alpha_s$ falls with $Q$.
+:::
+:::::
+
+::: {.eq-box .long}
+$$\alpha_s(Q^2)=\frac{\alpha_s(\mu^2)}{1+\dfrac{\beta_0\,\alpha_s(\mu^2)}{4\pi}\ln\dfrac{Q^2}{\mu^2}},\qquad \beta_0=11-\tfrac23\,n_f$$
+:::
+
+::::
+
+::: {.notes}
+5 minutes. The coupling measured at momentum transfer Q includes the loops of the vacuum around the charge. QED: the loops are fermion pairs, the coefficient has the opposite sign, α grows slowly with Q (from 1/137 to about 1/128 at the Z mass). QCD: quark loops give −(2/3) n_f, gluon loops (the self-interaction) give +11; for n_f ≤ 16 the gluons win and α_s decreases. Gross, Wilczek, Politzer 1973, Nobel Prize 2004. Board: derive nothing, but show that α_s(Q²) blows up at Q = Λ_QCD, a few hundred MeV, the scale of hadron masses. Thomson 10.5 has the same formula.
+:::
+
+## αₛ(Q): from confinement to freedom {.landmark}
+
+::::: {.picture-layout .qd-layout}
+::: {.picture-copy}
+At the Z: $\alpha_s=0.118$. At 1–2 GeV: 0.3–0.4.
+
+**Large $Q$**: quarks almost free, perturbation theory works (Lecture 14: Bjorken scaling).
+
+**Small $Q$**: no expansion in $\alpha_s$; hadrons, confinement.
+
+::: {.check}
+Use the formula: what is $\alpha_s$ at 10 GeV?
+:::
+:::
+
+::: {.picture-visual}
+![](figures/alpha-s.svg){fig-alt="The strong coupling alpha s versus Q from 1 to 1000 GeV on a log scale: a blue curve falling from about 0.33 at 1.2 GeV through 0.118 at the Z mass (orange point) to about 0.09 at 1 TeV. Labels: strong, hadrons, confinement at low Q; weak, quarks almost free, asymptotic freedom at high Q. One loop, beta 0 = 11 − 2 n_f/3."}
+:::
+:::::
+
+::: {.notes}
+3 minutes. The curve is one-loop running from α_s(M_Z) = 0.118 with n_f = 5 above m_b, 4 between m_c and m_b, 3 below (illustrative; the PDG world average uses four loops and fits many measurements, which agree with the shape). Check: n_f = 5, β₀ = 23/3, ln(100/8315) = −4.42: α_s(10 GeV) = 0.118/(1 − 0.118 × 23/3 × 4.42/(4π)) = 0.118/0.682 ≈ 0.17 (PDG ≈ 0.18). Connection to Lecture 14: in deep inelastic scattering at large Q² the struck quark behaves as free (scaling), while the slow logarithmic violations of scaling measure α_s.
+:::
+
+## 6 · Confinement {.section-title}
+
+:::: {.slide-body}
+
+The vacuum, flux tubes and string breaking
+
+::: {.subtle}
+lattice QCD pictures · Thomson 10.3
+:::
+
+::::
+
+::: {.notes}
+Twenty minutes. Pictures from lattice QCD (D. Leinweber, Adelaide). Say clearly what each picture shows: processed field configurations in Euclidean time, not movies of quarks.
+:::
+
+## The QCD vacuum is not empty
+
+:::: {.slide-body}
+
+::::: {.picture-layout .ud-layout}
+::: {.picture-copy}
+The lowest-energy state of QCD is full of fluctuating gluon fields.
+
+A lattice calculation in a box of $2.4\times2.4\times3.6$ fm³: **a few proton sizes**.
+
+Colour: topological charge density, after smoothing.
+:::
+
+::: {.picture-visual}
+![](media/qcd-topological-charge.gif){fig-alt="Animated lattice-QCD visualisation, the QCD lava lamp: lumps of positive and negative topological charge density appearing and disappearing in a box."}
+
+::: {.credit}
+D. B. Leinweber, CSSM, University of Adelaide (VisualQCD)
+:::
+:::
+:::::
+
+::::
+
+::: {.notes}
+3 minutes. Lattice QCD: space-time discretised on a grid, the path integral sampled numerically. The animation shows one smoothed gauge-field configuration; the fourth direction is Euclidean time, so this is not a real-time movie. Smoothing (50 sweeps) removes short-distance noise and shows lumps of about 0.5 fm, the size of hadronic structure. The colour shows topological charge density (the winding of the field). Message: "empty" space in QCD has structure at the femtometre scale, and the proton lives in it. Julia package to run similar visualisations: VisualizingLQCD.jl (Akio Tomiya).
+:::
+
+## Flux tubes: the force does not fall off {.landmark}
+
+:::: {.slide-body}
+
+::: {.fig-pair style="--fig-h:430px"}
+![](media/flux-meson.gif){fig-alt="Animation: two static colour sources separate and a tube of reduced vacuum action density forms between them, of almost constant width."}
+
+![](media/flux-baryon.gif){fig-alt="Animation: three static quarks with a Y-shaped flux-tube junction between them."}
+:::
+
+::: {.eq-box .long}
+$$V(r)=-\frac43\frac{\alpha_s}{r}+\sigma r,\qquad \sigma\approx0.9\ \text{GeV/fm}$$
+:::
+
+::: {.credit}
+Animations: D. B. Leinweber, CSSM, Adelaide; Bissey et al., PRD 76 (2007) 114512
+:::
+
+::::
+
+::: {.notes}
+5 minutes. Pull two static colour charges apart: the field does not spread out like a dipole field but stays in a tube of almost constant width (about 0.5 fm), because the gluons attract each other. Constant energy per length: a linear potential, σ ≈ 0.9 GeV/fm, a force of about 14 tonnes weight. At short distance one-gluon exchange (Coulomb-like, colour factor 4/3). This Cornell potential is the starting point of the quark model in section 5. The baryon: a Y-shaped junction. The surfaces show the suppression of the vacuum action density around static sources; the arrows are its gradient, not electric-field vectors.
+:::
+
+## String breaking: why no free quarks
+
+:::: {.slide-body}
+
+::: {.wide-figure style="--fig-h:520px"}
+![](figures/confinement-potential.svg){fig-alt="The Cornell potential versus distance: a Coulomb part falling steeply at small r and a linear part rising at large r, and their sum."}
+:::
+
+::: {.check}
+At $r\approx1$ fm the tube holds about 1 GeV: enough to make a light $q\bar q$ pair. The tube breaks into **two hadrons**, never into free quarks.
+:::
+
+::::
+
+::: {.notes}
+4 minutes. Pulling harder only creates more hadrons: hadronisation. In high-energy collisions a quark and an antiquark fly apart, the string breaks many times, and the hadrons line up along the original directions: jets (e⁺e⁻ → qq̄ → two back-to-back jets; PETRA at DESY 1979 saw three-jet events, e⁺e⁻ → qq̄g, the discovery of the gluon). Illustrative parameters of the curve: α_s = 0.30, σ = 0.90 GeV/fm (figure from the AEPSHEP 2026 lecture; not a fit). With heavy static quarks on the lattice, string breaking is seen as the potential flattening at about twice the B-meson mass.
+:::
+
+## 7 · Effective degrees of freedom {.section-title}
+
+:::: {.slide-body}
+
+Constituent quarks and the quark model
+
+::: {.subtle}
+light and heavy quarks, quarkonium, hyperfine splitting · AEPSHEP 2026, Lecture 1
+:::
+
+::::
+
+::: {.notes}
+Twenty minutes. From the Lagrangian to models: what a hadron physicist uses in practice.
+:::
+
+## Current quarks and constituent quarks
+
+:::: {.slide-body}
+
+::::: {.two-col .big-rules}
+::: {.rule}
+[In the Lagrangian]{.rule-head}
+
+$m_u\approx2$ MeV, $m_d\approx5$ MeV, $m_s\approx95$ MeV.
+
+$2m_u+m_d\approx9$ MeV, but $m_p=938$ MeV.
+:::
+
+::: {.rule}
+[In a hadron]{.rule-head}
+
+A quark dressed by its gluon cloud: $m_q\approx340$ MeV, $m_s\approx500$ MeV.
+
+$\mu_p/\mu_n=-\tfrac32$ (Lecture 17, backup) fixes $m_q\approx336$ MeV.
+:::
+:::::
+
+::: {.statement-box}
+The proton's mass is **field energy**: about 99% of it.
+:::
+
+::::
+
+::: {.notes}
+4 minutes. Current masses (PDG, MS-bar at 2 GeV) are the parameters m_f in the Lagrangian. Constituent masses are an effective description: a quark inside a hadron moves in the gluon field and carries its energy with it. The magnetic moments of Lecture 17 (backup: μ_p = (4μ_u − μ_d)/3, ratio −3/2) fit with m_q ≈ 336 MeV; μ_Λ = μ_s gives m_s ≈ 510 MeV. The difference between 9 MeV and 938 MeV is the energy of confined gluons and quark motion (and the breaking of chiral symmetry, beyond this course). The Higgs gives the current masses; QCD gives most of the visible mass of the universe.
+:::
+
+## Light and heavy quarks
+
+:::: {.slide-body}
+
+::::: {.two-col .big-rules}
+::: {.rule}
+[Light: u, d, s]{.rule-head}
+
+Lighter than $\Lambda_\text{QCD}$ (or close): relativistic, cheap to create.
+
+Flavour SU(3), mixing of neutral mesons, the patterns of Lecture 17.
+:::
+
+::: {.rule}
+[Heavy: c, b]{.rule-head}
+
+Much heavier than $\Lambda_\text{QCD}$: slow, expensive to create.
+
+A heavy quark keeps its identity: a label for the hadron, and a potential model works.
+:::
+:::::
+
+::: {.check}
+The top decays in $5\times10^{-25}$ s, before a hadron can form ($\sim\hbar/\Lambda_\text{QCD}\approx10^{-24}$ s).
+:::
+
+::::
+
+::: {.notes}
+3 minutes. Λ_QCD ≈ 0.2–0.3 GeV. m_c ≈ 1.3 GeV, m_b ≈ 4.2 GeV ≫ Λ_QCD: the heavy quark moves slowly (v²/c² ≈ 0.3 for charmonium, 0.1 for bottomonium), so cc̄ and bb̄ are like positronium with a different potential: the "hydrogen atoms of QCD". Strong interactions conserve every flavour; pair creation conserves net flavour; the heavy flavour changes only in weak decays.
+:::
+
+## Quarkonium: the hydrogen atom of QCD
+
+:::: {.slide-body}
+
+::::: {.picture-layout .ud-layout}
+::: {.picture-copy}
+Solve Schrödinger in $V(r)=-\tfrac43\alpha_s/r+\sigma r$: levels $nL$.
+
+Add spins: $n\,{}^{2S+1}L_J$, with $S=0,1$.
+
+$P=(-1)^{L+1}$, $\;C=(-1)^{L+S}$.
+
+::: {.check}
+1S: $\eta_c$ ($0^{-+}$) and $J/\psi$ ($1^{--}$). Which $J^{PC}$ does 1P give?
+:::
+:::
+
+::: {.picture-visual}
+![](figures/charmonium-levels.png){.charm-levels fig-alt="Charmonium levels from the quark model (GIModel), one column per J^PC: 0−+, 0++, 1−−, 1+±, 2−±, 2++, 3, 4; coloured segments labelled n 2S+1 L J (1S black, 2S orange, 3S yellow, 1P dark blue, 2P light blue, 1D green, 1F pink) from 1 1S0 at 2980 MeV and 1 3S1 at 3097 MeV up to 4.1 GeV; black dots for measured states: eta_c(1S), J/psi(1S), chi_c0,1,2(1P), h_c(1P), psi(2S), eta_c(2S), psi(3770), psi_2(3823), psi_3(3842), chi_c1(3872), chi_c2(3930), chi_c0(3915), psi(4040)."}
+:::
+:::::
+
+::::
+
+::: {.notes}
+5 minutes. Same angular-momentum algebra as Lecture 16 and the repetition of Lecture 17: L ⊗ S = J. Parity of a q q̄ pair: (−1)^{L+1} (intrinsic parities of fermion and antifermion opposite). C for a neutral pair: (−1)^{L+S}. Answer: 1P with S = 0: h_c (1⁺⁻); S = 1: χ_c0 (0⁺⁺), χ_c1 (1⁺⁺), χ_c2 (2⁺⁺). The J/ψ is the 1³S₁ state (1⁻⁻ like the photon: produced directly in e⁺e⁻, the 1974 discovery). Radial excitations (2S: ψ(2S)) repeat the pattern; n counts radial nodes plus one. Figure: charmonium half of the quark-model comparison from the AEPSHEP 2026 (Taipei) lecture, GIModel.jl (Godfrey–Isgur), with the measured states as dots; read the labels: 1¹S₀ = η_c, 1³S₁ = J/ψ, 1³P_J = χ_cJ, 1¹P₁ = h_c. The full charmonium–bottomonium comparison is two slides on.
+:::
+
+## Hyperfine splitting
+
+:::: {.slide-body}
+
+::::: {.picture-layout .ud-layout}
+::: {.picture-copy}
+$$\mathbf s_1\cdot\mathbf s_2=\tfrac12\big[S(S+1)-\tfrac32\big]=\begin{cases}-\tfrac34 & S=0\\+\tfrac14 & S=1\end{cases}$$
+
+$\Delta E=A\,\langle\mathbf s_1\cdot\mathbf s_2\rangle$: the triplet above the singlet.
+
+::: {.check}
+$m_{J/\psi}-m_{\eta_c}=113$ MeV; $m_\rho-m_\pi\approx630$ MeV. Why so different?
+:::
+:::
+
+::: {.picture-visual}
+::: {.widget style="height:560px;flex:none" data-src="widgets/spin.html" data-poster="widgets/spin-poster.png" data-alt="Slider for the spin-spin strength A: the singlet level moves down by 3A/4 and the triplet up by A/4, their spin-weighted centroid fixed."}
+:::
+:::
+:::::
+
+::::
+
+::: {.notes}
+4 minutes. The colour-magnetic interaction between quark spins, like the hyperfine interaction in hydrogen: A ∝ α_s |ψ(0)|²/(m₁m₂). Move the slider: singlet down 3A/4, triplet up A/4, centroid (E₀ + 3E₁)/4 fixed. Answer: A ∝ 1/(m₁m₂): heavy quarks, small splitting (J/ψ–η_c 113 MeV, Υ–η_b 61 MeV); light quarks, large splitting (ρ–π 635 MeV, K*–K 398 MeV). The same term splits the decuplet from the octet (Δ–N ≈ 290 MeV). Widget from the AEPSHEP 2026 lecture.
+:::
+
+## Building a meson family {.demo-slide}
+
+:::: {.slide-body}
+
+::: {.widget data-src="widgets/meson-families.html" data-poster="widgets/meson-families-poster.png" data-alt="Interactive relativised quark-model spectrum (Godfrey–Isgur type) for a chosen quark flavour pair: levels nL with spin-spin, spin-orbit and tensor interactions switched on and off."}
+:::
+
+::::
+
+::: {.notes}
+4 minutes. Widget from the AEPSHEP 2026 lecture (precomputed with GIModel.jl, relativised quark model in the spirit of Godfrey and Isgur 1985). (1) Start with all spin interactions off: degenerate nL levels. (2) Switch on spin–spin: S = 0 and S = 1 split. (3) Spin–orbit and tensor: the P-wave triplet splits into J = 0, 1, 2. (4) Change the flavour pair from light to charm to bottom: the splittings shrink with the quark mass. These are model predictions, not measured spectra; the continuum (thresholds, decays) is not included.
+:::
+
+## Quarkonium spectra
+
+:::: {.slide-body}
+
+::: {.wide-figure style="--fig-h:760px"}
+![](figures/quarkonia-comparison.png){fig-alt="Charmonium and bottomonium spectra side by side: coloured horizontal segments for quark-model multiplets grouped by radial and orbital excitation, black dots for the measured, labelled states."}
+:::
+
+::::
+
+::: {.notes}
+3 minutes. Image from the AEPSHEP 2026 lecture (lecturer's comparison figure). Below the open-flavour thresholds (DD̄ at 3.73 GeV, BB̄ at 10.56 GeV) the quark model describes the states remarkably well; above them the levels couple to meson pairs, and some observed states do not fit (X(3872) and other exotic candidates). That is the frontier of hadron spectroscopy.
+:::
+
+## Take-home messages
+
+:::: {.slide-body}
+
+- The proton is $p\text{↑}=(\phi_{MS}\chi_{MS}+\phi_{MA}\chi_{MA})/\sqrt2$; the ladders walk the octet and predict $\mu_p/\mu_n=-\tfrac32$.
+- Charm baryons fill two 20-plets; with five flavours: **10 meson and 24 baryon classes**.
+- Colour is an exact SU(3); hadrons are colour singlets. (Evidence: the R ratio counts $N_c=3$, backup.)
+- QCD is QED with SU(3): eight coloured gluons, three- and four-gluon vertices.
+- $\alpha_s$ runs: weak at large $Q$ (asymptotic freedom), strong at about 1 fm.
+- Confinement: a flux tube with $\sigma\approx1$ GeV/fm; strings break into hadrons, never into free quarks.
+- In hadrons, quarks act as constituents of about 340 MeV; heavy quarkonia are the hydrogen atoms of QCD.
+
+::::
+
+::: {.notes}
+Next: weak interaction (Thomson Ch. 11–12), after the break.
+:::
+
+## Backup · R ratio {.section-title visibility="uncounted"}
+
+:::: {.slide-body}
+
+Experimental evidence for quarks: their charges and three colours
+
+::: {.subtle}
+e⁺e⁻ annihilation · Thomson 10.9
+:::
+
+::::
+
+::: {.notes}
+About 12 minutes if shown. Four steps: the same Feynman diagram for muons and quarks; quarks turn into jets with probability one; so the ratio of cross sections counts charges and colours; the data say three colours.
+:::
+
+## Backup · One diagram for muons and quarks {visibility="uncounted"}
+
+:::: {.slide-body}
+
+::: {.wide-figure style="--fig-h:680px"}
+![](figures/ee-diagrams.svg){fig-alt="Two Feynman diagrams. Left: an electron and a positron annihilate into a virtual photon, which produces a mu minus and a mu plus; both vertices have charge e; below, sigma(e+e− → mu+mu−) = 4 pi alpha squared over 3s. Right: the same diagram with a quark and an antiquark in the final state (red); the second vertex has charge Q_q e, and a factor times N_c in orange; below, sigma(e+e− → q qbar) = N_c Q_q squared times 4 pi alpha squared over 3s, one final state per colour: r rbar, g gbar, b bbar."}
+:::
+
+::: {.check}
+Why a factor $N_c$ and not $N_c^2$?
+:::
+
+::::
+
+::: {.notes}
+3 minutes. Left: Lecture 11 (Thomson Ch. 6), σ = 4πα²/3s, with a 1 + cos²θ angular distribution, valid for √s ≫ m_μ and well below the Z. Right: change only what differs for a quark. (1) Its charge: the vertex factor e becomes Q_q e, so the cross section gets Q_q² (4/9 for u, c; 1/9 for d, s, b). (2) Its colour: the photon is colourless, so it makes a colour–anticolour pair r r̄, g ḡ or b b̄: N_c different final states, whose cross sections add. Answer to the check: the colour of the antiquark is fixed by that of the quark (the photon carries no colour), so there are N_c states, not N_c². Valid when √s is well above 2m_q, so the quark masses do not matter.
+:::
+
+## Backup · Quarks end as jets {visibility="uncounted"}
+
+:::: {.slide-body}
+
+::: {.wide-figure style="--fig-h:620px"}
+![](figures/jets.svg){fig-alt="Three stages. 1: a red quark and a cyan antiquark are produced and fly apart. 2: a tube of colour field (yellow) stretches between them; its energy grows with length. 3: the tube breaks into quark–antiquark pairs, forming mesons that fly out in two cones: two jets of hadrons. Caption: every q qbar pair ends as hadrons with probability one, so sigma(e+e− → hadrons) = sum over q of sigma(e+e− → q qbar)."}
+:::
+
+::: {.check}
+SLAC 1975: two back-to-back jets with the $1+\cos^2\theta$ distribution of muon pairs. What does that tell you about quarks?
+:::
+
+::::
+
+::: {.notes}
+3 minutes. We never see the quarks, only hadrons. Confinement (section 6): the colour field between q and q̄ forms a tube with constant energy per length; when it is long enough, a new qq̄ pair is created and the tube breaks; this repeats until only colourless hadrons fly out, in two narrow cones along the original quark directions. The hadronisation happens late (at distances of about 1 fm, long after the short-distance γ* → qq̄ at 1/√s) and with probability one, so it does not change the total rate: σ(hadrons) is the sum of σ(qq̄) over the open flavours. Answer: the jet axis follows the 1 + cos²θ law of spin-½ pairs (Hanson et al., SPEAR 1975): quarks are point-like fermions with spin ½. A third jet (PETRA 1979) is a hard gluon.
+:::
+
+## Backup · The ratio counts charges and colours {visibility="uncounted"}
+
+:::: {.slide-body}
+
+::: {.eq-box .long}
+$$R=\frac{\sigma(e^+e^-\to\text{hadrons})}{\sigma(e^+e^-\to\mu^+\mu^-)}=N_c\sum_{q\ \text{open}}Q_q^2$$
+:::
+
+::: {.compare-table .tight}
+| $\sqrt s$ | open quarks | $\sum Q_q^2$ | $R$ for $N_c=3$ | $R$ for $N_c=1$ |
+|---|---|---|---|---|
+| 1.5–3 GeV | u, d, s | $\tfrac49+\tfrac19+\tfrac19=\tfrac23$ | **2** | $\tfrac23$ |
+| 5–10 GeV | + c | $\tfrac{10}9$ | **10/3** | $\tfrac{10}9$ |
+| 11–40 GeV | + b | $\tfrac{11}9$ | **11/3** | $\tfrac{11}9$ |
+:::
+
+::: {.check}
+Everything uncertain cancels in the ratio: flux, luminosity, $4\pi\alpha^2/3s$. Only charges and colours are left.
+:::
+
+::::
+
+::: {.notes}
+3 minutes, let the students fill the table. A quark flavour is "open" when √s is above the lightest hadron pair containing it: charm above about 3.7 GeV (DD̄), bottom above about 10.6 GeV (BB̄). R jumps at each threshold by N_c Q_q²: +4/3 for charm, +1/3 for bottom. Without colour (N_c = 1) all the numbers are three times smaller. The top quark (√s > 346 GeV) would add 4/3 more: R = 5, never reached by an e⁺e⁻ collider. Above about 40 GeV the Z exchange adds to both cross sections and R rises (the Z peak at 91 GeV).
+:::
+
+## Backup · The data: three colours {visibility="uncounted"}
+
+:::: {.slide-body}
+
+::: {.wide-figure style="--fig-h:720px"}
+![](figures/r-ratio.svg){fig-alt="R, the ratio of the e+e− cross sections into hadrons and into muon pairs, versus the centre-of-mass energy from 1 to 60 GeV on a log scale, PDG data. Blue steps for three colours: about 2 below the charm threshold, 10/3 above it, 11/3 above the bottom threshold; the data follow them. Red dashed steps for one colour (2/3, 10/9, 11/9) lie far below the data."}
+:::
+
+$R=N_c\sum_qQ_q^2\,\big(1+\tfrac{\alpha_s}{\pi}+\dots\big)$
+
+::::
+
+::: {.notes}
+3 minutes. The data follow the N_c = 3 steps, 2 → 10/3 → 11/3, about 5% above them: the first QCD correction α_s/π (a gluon radiated by one of the quarks; α_s ≈ 0.2 at these energies). N_c = 1 is off by a factor of three everywhere. Near the thresholds: resonances (ρ, ω, φ below 1.1 GeV, the ψ states at 3.7–4.4 GeV); the very narrow J/ψ and Υ peaks are not in this compilation. Above 40 GeV the Z contribution makes R rise. Independent count: Γ(π⁰ → γγ) ∝ N_c², also requires N_c = 3. Data: PDG R compilation (rpp2022-hadronicrpp file, local copy in data/).
+:::
+
+## Backup {.section-title visibility="uncounted"}
+
+:::: {.slide-body}
+
+Three spins with ladder operators · centre vortices
+
+::::
+
+## Backup · Three spins: down the ladder {visibility="uncounted"}
+
+:::: {.slide-body}
+
+::: {.wide-figure style="--fig-h:620px"}
+![](figures/spin-ladder.svg){fig-alt="Three columns of kets for three spins one-half, ordered by M. Blue, S = 3/2, symmetric: up up up; (up up down + up down up + down up up)/root 3; (up down down + down up down + down down up)/root 3; down down down; joined by arrows S minus with factors root 3, 2, root 3. Orange, S = 1/2, symmetric in 1 and 2: (2 up up down − up down up − down up up)/root 6 and (up down down + down up down − 2 down down up)/root 6. Green, S = 1/2, antisymmetric in 1 and 2: (up down up − down up up)/root 2 and (up down down − down up down)/root 2. Footer: 2 ⊗ 2 ⊗ 2 = 4 ⊕ 2 ⊕ 2; S plus on the top of an S = 1/2 column gives 0. Flavour: u for up, d for down, I minus for S minus."}
+:::
+
+::: {.eq-box .long}
+$$S_-=s_-^{(1)}+s_-^{(2)}+s_-^{(3)},\qquad S_-\lvert S,M\rangle=\sqrt{S(S+1)-M(M-1)}\;\lvert S,M-1\rangle$$
+:::
+
+::::
+
+::: {.notes}
+5 minutes, at the board. (1) Start at the top: ↑↑↑ is |3/2, 3/2⟩ (only one state with M = 3/2). (2) Apply S₋: each term flips one ↑, so S₋↑↑↑ = ↓↑↑ + ↑↓↑ + ↑↑↓; the rule gives the factor √(15/4 − 3/4) = √3, so |3/2, ½⟩ = (↑↑↓ + ↑↓↑ + ↓↑↑)/√3. Continue for M = −½ (factor 2) and −3/2 (factor √3). (3) At M = ½ there are three product states but only one is used: the other two are orthogonal to it and have S = ½. Choose them with a definite symmetry under 1 ↔ 2: χ_MS (first two spins in spin 1) and χ_MA (first two spins in spin 0, the singlet of the repetition slide). Check: S₊χ_MS = 0 (do it). (4) S₋ on each gives its M = −½ partner. Counting: 8 = 4 + 2 + 2. Thomson writes the same states in eqs. (9.27)–(9.33).
+:::
+
+## Backup · Centre vortices {visibility="uncounted"}
+
+::::: {.picture-layout .ud-layout}
+::: {.picture-copy}
+In lattice QCD, the confining part of the gluon field can be traced to line-like structures: **centre vortices**.
+
+Remove them: the linear rise of $V(r)$ disappears. Keep only them: it survives.
+
+::: {.check}
+Evidence from lattice studies, not a proof of confinement.
+:::
+:::
+
+::: {.picture-visual}
+![](media/vortices.png){fig-alt="A 3D slice through a lattice centre-vortex network: red and blue oriented line segments forming a tangled network."}
+
+::: {.credit}
+Biddle, Kamleh, Leinweber, PRD 102 (2020) 034504
+:::
+:::
+:::::
+
+::: {.notes}
+From the AEPSHEP 2026 lecture. The map shows centre-projected lattice flux, not quark trajectories; a 3D slice cuts the four-dimensional vortex surfaces into lines. Vortex-only ensembles reproduce the string tension on the dynamical ensembles studied (arXiv:2206.00844), about two thirds of it in pure gauge theory.
+:::

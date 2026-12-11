@@ -213,9 +213,18 @@ sessions:
 
   - date: 2026-12-15
     id: Lecture_18
-    title: Running coupling, field theory
+    title: "QCD: colour, gluons, confinement"
     reading: Ch. 10
-    status: planned
+    status: draft  # built from AEPSHEP 2026 Lecture 1; opens with the part of Lecture 17 not covered
+    topics:
+      - "Recap and the proton (from Lecture 17): walking the decuplet from u↑u↑u↑, flavour with I₋, mixed symmetry, the proton wavefunction, walking the octet from p↑ (baryon-ladders widget, Σ⁰/Λ shares), magnetic moments μ_p/μ_n = −3/2"
+      - "Charm baryons and all hadron classes (from Lecture 17): baryon 20′ and 20, heavier quarks, hadron-classes widget"
+      - "Colour: same group, different symmetry (flavour (u, d, s) vs colour (r, g, b)), local rotations need a gauge field (non-abelian), exact SU(3), hadrons as colour singlets, eight gluons as the colour octet"
+      - "QCD Lagrangian: local SU(3) rotations, covariant derivative, G^a_μν with the f^abc term, quark–gluon, 3g and 4g vertices, QED vs QCD table"
+      - "Running coupling: screening vs antiscreening, one-loop α_s(Q²) with β₀ = 11 − 2n_f/3, asymptotic freedom"
+      - "Confinement: lattice QCD vacuum, flux tubes and the Cornell potential, string breaking and jets"
+      - "Effective degrees of freedom: current vs constituent masses, light vs heavy quarks, quarkonium n²ˢ⁺¹L_J and J^PC (charmonium levels from the AEPSHEP 2026 plot), hyperfine splitting widget, meson-families widget, charmonium and bottomonium spectra"
+      - "Backup: R ratio as evidence for quarks (diagrams, jets, counting table, PDG data), three spins with ladder operators, centre vortices"
 
   - date: 2026-12-18
     title: Free slot (freed when Lecture 13 was squeezed in before the mock exam)

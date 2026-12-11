@@ -182,3 +182,17 @@
 !slides/lectures/Lecture_17/figures/*.png
 !slides/lectures/Lecture_17/figures/*.jpg
 !slides/lectures/Lecture_17/data/*.dat
+
+# Lecture 18: source, layout, figures and their script, lattice media and widgets from AEPSHEP 2026 Lecture 1.
+!slides/lectures/Lecture_18/lecture.css
+!slides/lectures/Lecture_18/layout.html
+!slides/lectures/Lecture_18/README.md
+!slides/lectures/Lecture_18/figures/*.svg
+!slides/lectures/Lecture_18/figures/*.png
+!slides/lectures/Lecture_18/scripts/*.py
+!slides/lectures/Lecture_18/data/*.dat
+!slides/lectures/Lecture_18/media/*.gif
+!slides/lectures/Lecture_18/media/*.png
+!slides/lectures/Lecture_18/widgets/*.html
+!slides/lectures/Lecture_18/widgets/*.js
+!slides/lectures/Lecture_18/widgets/*-poster.png
