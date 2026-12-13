@@ -18,6 +18,7 @@ BLUE, ORANGE, RED, GREEN, MUTED, INK = L17.BLUE, L17.ORANGE, L17.RED, L17.GREEN,
 OUT = HERE.parent / "figures"
 DATA = HERE.parent / "data"
 FONTF = "Helvetica Neue,Helvetica,Arial,sans-serif"
+SUBT = "<tspan baseline-shift='sub' font-size='70%'>{}</tspan>"
 
 
 def ylabel(x, y, s, size=32):
@@ -137,7 +138,7 @@ def alpha_s():
     b.append(line(x0, y0, x1, y0, INK, 3))
     b.append(line(x0, y0, x0, y1, INK, 3))
     b.append(text((x0 + x1) / 2, H - 14, "Q  [GeV]", 32, INK, "middle", 700))
-    b.append(ylabel(50, (y0 + y1) / 2, "α_s(Q)"))
+    b.append(ylabel(50, (y0 + y1) / 2, "α" + SUBT.format("s") + "(Q)"))
     MZ, aZ = 91.19, 0.118
 
     def run(a0, mu0, mu, nf):
@@ -162,11 +163,11 @@ def alpha_s():
     d = "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in pts)
     b.append(f'<path d="{d}" fill="none" stroke="{BLUE}" stroke-width="6"/>')
     b.append(f'<circle cx="{X(MZ):.1f}" cy="{Y(aZ):.1f}" r="10" fill="{ORANGE}"/>')
-    b.append(text(X(MZ) + 18, Y(aZ) - 22, "α_s(M_Z) = 0.118", 30, ORANGE, "start", 700, HALO))
+    b.append(text(X(MZ) + 18, Y(aZ) - 22, "α" + SUBT.format("s") + "(M" + SUBT.format("Z") + ") = 0.118", 30, ORANGE, "start", 700, HALO))
     b.append(text(X(1.6), Y(0.46), "strong: hadrons, confinement", 30, RED, "start", 700, HALO))
     b.append(text(X(150), Y(0.2), "weak: quarks almost free", 30, GREEN, "start", 700, HALO))
     b.append(text(X(150), Y(0.165), "(asymptotic freedom)", 28, GREEN, "start", 400, HALO))
-    b.append(text(x1, Y(0.48), "one loop, β₀ = 11 − 2n_f/3", 26, MUTED, "end", 700))
+    b.append(text(x1, Y(0.48), "one loop, β₀ = 11 − 2n" + SUBT.format("f") + "/3", 26, MUTED, "end", 700))
     return page(W, H, "".join(b))
 
 
@@ -292,7 +293,6 @@ def jets():
 
 # ---------------------------------------------------------------- colour: same group, different symmetry
 
-SUBT = "<tspan baseline-shift='sub' font-size='70%'>{}</tspan>"
 
 
 def flavour_vs_colour():
@@ -369,8 +369,145 @@ def global_local():
     return page(W, H, "".join(b))
 
 
+# ---------------------------------------------------------------- running coupling: screening pictures
+
+def _cloud(b, cx, cy, sign, n=12, r=150, seed=0):
+    """Virtual pairs around a charge, the opposite charge turned towards the centre (sign=+1)."""
+    from math import cos, sin
+    for i in range(n):
+        a = 2 * pi * (i + 0.5 * (seed % 2)) / n
+        rr = r + (28 if i % 2 else -10)
+        x, y = cx + rr * cos(a), cy + rr * sin(a)
+        ux, uy = cos(a), sin(a)
+        pin = (x - 20 * ux, y - 20 * uy)
+        pout = (x + 20 * ux, y + 20 * uy)
+        b.append(line(pin[0], pin[1], pout[0], pout[1], "#c3ccd5", 3))
+        b.append(f'<circle cx="{pin[0]:.1f}" cy="{pin[1]:.1f}" r="13" fill="#ff8f87"/>')
+        b.append(text(pin[0], pin[1] + 7, "+", 20, "#ffffff", "middle", 700))
+        b.append(f'<circle cx="{pout[0]:.1f}" cy="{pout[1]:.1f}" r="13" fill="#86bdf3"/>')
+        b.append(text(pout[0], pout[1] + 7, "−", 20, "#ffffff", "middle", 700))
+
+
+def qed_running():
+    """Left: an electron dressed by virtual e+e- pairs, probed at long and short distance. Right: 1/alpha(Q), leading log."""
+    W, H = 1760, 760
+    b = []
+    cx, cy = 400, 390
+    _cloud(b, cx, cy, +1)
+    b.append(f'<circle cx="{cx}" cy="{cy}" r="44" fill="#2f6fc0"/>')
+    b.append(text(cx, cy + 12, "e⁻", 43, "#ffffff", "middle", 700))
+    b.append(f'<circle cx="{cx}" cy="{cy}" r="290" fill="none" stroke="{BLUE}" stroke-width="4" stroke-dasharray="14 10"/>')
+    b.append(f'<circle cx="{cx}" cy="{cy}" r="95" fill="none" stroke="{ORANGE}" stroke-width="4" stroke-dasharray="10 8"/>')
+    b.append(text(cx, 70, "far away (low Q): screened", 36, BLUE, "middle", 700))
+    b.append(text(cx, 712, "close in (high Q): more of the bare charge", 36, ORANGE, "middle", 700))
+    # plot of 1/alpha
+    x0, x1, y0, y1 = 980, 1700, 640, 110
+    lmin, lmax = log10(1e-3), log10(200.0)
+    vmin, vmax = 126.0, 140.0
+    X = lambda q: x0 + (log10(q) - lmin) / (lmax - lmin) * (x1 - x0)
+    Y = lambda v: y0 - (v - vmin) / (vmax - vmin) * (y0 - y1)
+    for v in (128, 130, 132, 134, 136, 138, 140):
+        b.append(line(x0, Y(v), x1, Y(v), "#eef1f4", 2))
+        b.append(text(x0 - 14, Y(v) + 10, str(v), 31, MUTED, "end"))
+    for q, lab in ((1e-3, "1 MeV"), (1e-2, "10 MeV"), (0.1, "0.1"), (1, "1"), (10, "10"), (100, "100 GeV")):
+        b.append(line(X(q), y0, X(q), y0 + 10, MUTED, 2))
+        b.append(text(X(q), y0 + 42, lab, 31, MUTED, "middle"))
+    b.append(line(x0, y0, x1, y0, INK, 3))
+    b.append(line(x0, y0, x0, y1, INK, 3))
+    b.append(text((x0 + x1) / 2, y0 + 92, "Q", 36, INK, "middle", 700))
+    b.append(ylabel(x0 - 92, (y0 + y1) / 2, "1/α(Q)", 30))
+    # leading log with effective quark masses (illustrative): (charge^2 * colours, mass in GeV)
+    ferm = [(1, 0.000511), (1, 0.1057), (1, 1.777), (3 * 4 / 9, 0.3), (3 / 9, 0.3), (3 / 9, 0.5), (3 * 4 / 9, 1.5), (3 / 9, 4.7)]
+    inv = lambda q: 137.036 - 2 / (3 * pi) * sum(w * log(q / m) for w, m in ferm if q > m)
+    pts, q = [], 1e-3
+    while q <= 200:
+        pts.append((X(q), Y(inv(q))))
+        q *= 1.03
+    b.append('<path d="M' + " L".join(f"{x:.1f},{y:.1f}" for x, y in pts) + f'" fill="none" stroke="{BLUE}" stroke-width="6"/>')
+    MZ = 91.19
+    b.append(f'<circle cx="{X(1e-3):.1f}" cy="{Y(137.036):.1f}" r="10" fill="{BLUE}"/>')
+    b.append(text(X(1.5e-3), Y(137.036) - 26, "1/137: atoms, Thomson limit", 34, BLUE, "start", 700, HALO))
+    b.append(f'<circle cx="{X(MZ):.1f}" cy="{Y(inv(MZ)):.1f}" r="10" fill="{ORANGE}"/>')
+    b.append(text(X(MZ) - 20, Y(inv(MZ)) + 8, "≈ 1/128 at M" + SUBT.format("Z") + " (LEP)", 34, ORANGE, "end", 700, HALO))
+    b.append(text(x1, y1 - 30, "leading log, e, μ, τ and quarks", 29, MUTED, "end", 700))
+    return page(W, H, "".join(b))
+
+
+def qcd_antiscreening():
+    """Left: quark pairs screen colour, as in QED. Right: gluons carry colour away and spread it out: antiscreening."""
+    W, H = 1760, 720
+    b = []
+    b.append('<defs><radialGradient id="glue" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#e5483d" stop-opacity="0.55"/>'
+             '<stop offset="0.6" stop-color="#f08a7f" stop-opacity="0.28"/><stop offset="1" stop-color="#f6b3ab" stop-opacity="0"/></radialGradient></defs>')
+    # left: quark loops
+    cx, cy = 420, 360
+    _cloud(b, cx, cy, +1, n=10, r=140)
+    b.append(quark(cx, cy, 42, "q", "r"))
+    b.append(text(cx, 60, "quark pairs: screen", 41, BLUE, "middle", 700))
+    b.append(text(cx, 640, "like e⁺e⁻ in QED: −⅔ n" + SUBT.format("f") + " in β₀", 36, INK, "middle", 700))
+    # right: gluon cloud
+    cx = 1300
+    b.append(f'<circle cx="{cx}" cy="{cy}" r="250" fill="url(#glue)"/>')
+    from math import cos, sin
+    for i in range(7):
+        a = 2 * pi * i / 7 + 0.3
+        x2, y2 = cx + 190 * cos(a), cy + 190 * sin(a)
+        n, d = 8, f"M{cx + 50 * cos(a):.1f},{cy + 50 * sin(a):.1f}"
+        for j in range(1, n + 1):
+            t = 50 + (190 - 50) * j / n
+            off = 14 if j % 2 else -14
+            px, py = cx + t * cos(a) - off * sin(a), cy + t * sin(a) + off * cos(a)
+            d += f" L{px:.1f},{py:.1f}"
+        b.append(f'<path d="{d}" fill="none" stroke="{GREEN}" stroke-width="4"/>')
+        b.append(f'<circle cx="{x2:.1f}" cy="{y2:.1f}" r="14" fill="#e5483d" stroke="#ffffff" stroke-width="3"/>')
+    b.append(quark(cx, cy, 42, "q", "r"))
+    b.append(f'<circle cx="{cx}" cy="{cy}" r="85" fill="none" stroke="{ORANGE}" stroke-width="4" stroke-dasharray="10 8"/>')
+    b.append(text(cx, 60, "gluons: antiscreen", 41, RED, "middle", 700))
+    b.append(text(cx, 640, "gluons carry colour and spread it out: +11 in β₀", 36, INK, "middle", 700))
+    b.append(text(cx + 230, cy - 190, "close in:", 31, ORANGE, "start", 700, HALO))
+    b.append(text(cx + 230, cy - 150, "less colour", 31, ORANGE, "start", 700, HALO))
+    return page(W, H, "".join(b))
+
+
+def dis_parton():
+    """Hard and soft: the virtual photon knocks out one quark in a time 1/Q; the quark turns into hadrons only after about 1/Lambda."""
+    W, H = 1760, 700
+    b = []
+    b.append('<defs><linearGradient id="tube2" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#f7c66b"/>'
+             '<stop offset="1" stop-color="#ffe9b8"/></linearGradient></defs>')
+    # electron and photon
+    b.append(fermion(60, 90, 330, 190, INK))
+    b.append(fermion(330, 190, 640, 108, INK))
+    b.append(text(60, 70, "e⁻", 41, INK, "start", 700))
+    b.append(text(640, 70, "e⁻", 41, INK, "start", 700))
+    d, n = "M330,190", 10
+    for j in range(1, n + 1):
+        y = 190 + (380 - 190) * j / n
+        d += f" Q{330 + (22 if j % 2 else -22)},{y - 9.5:.1f} 330,{y:.1f}"
+    b.append(f'<path d="{d}" fill="none" stroke="{ORANGE}" stroke-width="5"/>')
+    b.append(text(305, 290, "γ*, large Q²", 36, ORANGE, "end", 700))
+    # proton
+    b.append(f'<ellipse cx="300" cy="470" rx="190" ry="110" fill="#f4f7fa" stroke="#c9d6e0" stroke-width="3"/>')
+    b.append(f'<circle cx="345" cy="396" r="26" fill="none" stroke="#9aa1a8" stroke-width="3" stroke-dasharray="6 5"/>')
+    b.append(quark(210, 500, 30, "u", "g"))
+    b.append(quark(380, 530, 30, "d", "b"))
+    b.append(text(300, 620, "proton", 36, MUTED, "middle", 700))
+    # struck quark and string
+    b.append(f'<path d="M360,392 L1020,330" stroke="url(#tube2)" stroke-width="30" stroke-linecap="round" fill="none"/>')
+    b.append(quark(1040, 328, 30, "u", "r"))
+    for k, (x, y) in enumerate(((1200, 300), (1310, 345), (1420, 290), (1530, 340), (1640, 300))):
+        b.append(hadron(x, y, 38, [("u" if k % 2 else "d", "r", False), ("d" if k % 2 else "u", "c", True)]))
+    b.append(text(740, 250, "hard: Δt ≈ ħ/Q, α" + SUBT.format("s") + " small", 36, GREEN, "middle", 700, HALO))
+    b.append(text(740, 296, "the quark is hit as if it were free", 34, GREEN, "middle", 400, HALO))
+    b.append(text(1420, 420, "soft: Δt ≈ ħ/Λ" + SUBT.format("QCD") + " ≈ 1 fm/c", 36, RED, "middle", 700, HALO))
+    b.append(text(1420, 462, "α" + SUBT.format("s") + " large, the string breaks into hadrons", 34, RED, "middle", 400, HALO))
+    b.append(text(1100, 600, "Q = 10 GeV: ħ/Q ≈ 0.02 fm/c, fifty times shorter than hadron formation", 36, INK, "middle", 700))
+    return page(W, H, "".join(b))
+
+
 FIGS = {"colour-octet": colour_octet, "r-ratio": r_ratio, "alpha-s": alpha_s, "ee-diagrams": ee_diagrams, "jets": jets,
-        "flavour-vs-colour": flavour_vs_colour, "global-local": global_local}
+        "flavour-vs-colour": flavour_vs_colour, "global-local": global_local,
+        "qed-running": qed_running, "qcd-antiscreening": qcd_antiscreening, "dis-parton": dis_parton}
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)

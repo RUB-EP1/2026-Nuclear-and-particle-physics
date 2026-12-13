@@ -15,8 +15,8 @@ Render: `quarto render Lecture_18.qmd`. Figures: `python3 scripts/make_figures.p
 | 2 · Hadron families (from L17): family = flavour content + isospin with its ground state; SU(3)/SU(4) broken by the masses; two baryon 20-plets; hadron-families widget | 8–14 | ~12 |
 | 3 · Colour: same group, different symmetry (flavour vs colour); local rotations need a gauge field; exact SU(3), singlets, gluon octet | | 19 |
 | 4 · QCD Lagrangian: local SU(3), vertices, QED vs QCD | | 15 |
-| 5 · Running coupling | | 15 |
-| 6 · Confinement: vacuum, flux tubes, string breaking | | 20 |
+| 5 · Running coupling: QED screening, QCD antiscreening, Λ_QCD, the curve, two ends, hard vs soft (parton picture) | | 25 |
+| 6 · Confinement: vacuum, flux tubes, string breaking, Yang–Mills mass gap | | 24 |
 | 7 · Effective dof: QCD → quark model table, light/heavy quarks, radial and orbital multiplets (GIModel orbital GIFs in `media/`, layout from AEPSHEP 2026), hyperfine splitting, one tower per family, quarkonium, families widget, spectra | | 23 |
 | Take-home | 25 | |
 
@@ -32,7 +32,11 @@ If short of time: drop the meson-families widget and the QED/QCD table.
 - `jets.svg`: qq̄ pair flies apart, the colour tube stretches and breaks into mesons: two jets.
 - `alpha-s.svg`: one-loop α_s(Q) from α_s(M_Z) = 0.118 with flavour thresholds (illustrative, not the PDG fit).
 
-`charmonium-levels.png`: charmonium half of `quarkonia-comparison.png` with its legend (cropped with ImageMagick), on the quarkonium slide; the orbital GIFs in `media/` are on the radial and orbital multiplets slide.
+`gi-charmonium.png`, `gi-quarkonia.png`, `gi-light.png`, `gi-open-charm.png`: panels cropped (ImageMagick) from `meson_spectra_hidden_flavor_pdg2026.png` and `meson_spectra_open_flavor_pdg2026.png` of the GIModel.jl report (M. Mikhasenko, "A full reproduction of the Godfrey–Isgur relativized quark model", 2026; local copy `~/Documents/GotfreyIsgur.CAT/GIModel.jl/report/figures`); `gi-vector-densities.png` copied from the same report, not yet on a slide. `charmonium-levels.png` and `quarkonia-comparison.png` (AEPSHEP 2026) are no longer used. The orbital GIFs in `media/` are on the radial and orbital multiplets slide.
+
+`qed-running.svg`, `qcd-antiscreening.svg`, `dis-parton.svg`: new in `scripts/make_figures.py` (QED 1/α(Q) is leading log with effective quark masses, illustrative).
+
+`widgets/su4-3d.html` (from Lecture 17) on the charm-baryon slide with `?m=B12`; poster made with headless Chrome.
 
 Copied from AEPSHEP 2026 Lecture 1: `vertices.svg` (TikZ), `confinement-potential.svg`
 (illustrative α_s = 0.30, σ = 0.90 GeV/fm), `quarkonia-comparison.png` (lecturer's figure),

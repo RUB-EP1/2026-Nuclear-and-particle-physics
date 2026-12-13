@@ -244,6 +244,34 @@ Lecture 1.
 [Download PDF](slides/lectures/Lecture_16/Lecture_16.pdf){.chip download="Lecture_16.pdf"}
 :::
 
+::: {.course-card}
+[Lecture 17 · SU(3) multiplets and the hadron zoo]{.card-tag}
+
+### Isospin, SU(3) and the discovery of colour
+
+Isospin as rotations of quarks, the Gell-Mann matrices, weight diagrams and
+3 ⊗ 3 ⊗ 3; bubble chambers, the decuplet and the Ω⁻ prediction; the Δ⁺⁺
+puzzle and colour; charm and SU(4) in three dimensions. Ladder and SU(4)
+widgets.
+
+[Open slides](slides/lectures/Lecture_17/Lecture_17.qmd){.btn-main}
+[Download PDF](slides/lectures/Lecture_17/Lecture_17.pdf){.chip download="Lecture_17.pdf"}
+:::
+
+::: {.course-card}
+[Lecture 18 · QCD]{.card-tag}
+
+### Colour, gluons, confinement
+
+The proton wavefunction and hadron families; colour as a local SU(3) and the
+QCD Lagrangian; the running coupling from screening to asymptotic freedom and
+the parton picture; flux tubes and the Yang–Mills mass gap; from QCD to the
+quark model with radial, orbital and hyperfine towers.
+
+[Open slides](slides/lectures/Lecture_18/Lecture_18.qmd){.btn-main}
+[Download PDF](slides/lectures/Lecture_18/Lecture_18.pdf){.chip download="Lecture_18.pdf"}
+:::
+
 
 ::::
 

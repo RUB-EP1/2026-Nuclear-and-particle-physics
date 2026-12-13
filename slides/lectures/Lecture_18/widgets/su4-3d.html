@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SU(4) multiplets in 3D</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#fff;color:#12202d;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+  body{display:flex;flex-direction:column;padding:10px 18px}
+  .bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:24px}
+  .bar .lab{color:#627383;font-weight:700;margin-right:2px}
+  button{font:inherit;font-size:24px;padding:7px 14px;background:#fff;border:1.5px solid #bed2e1;border-radius:7px;cursor:pointer;color:#12202d}
+  button.on{background:#007dc5;color:#fff;border-color:#007dc5}
+  button.alt.on{background:#c86418;border-color:#c86418}
+  .sep{width:1px;height:38px;background:#d7e3eb;margin:0 6px}
+  #main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 460px;gap:10px;margin-top:8px}
+  svg{width:100%;height:100%;cursor:grab;touch-action:none}
+  svg:active{cursor:grabbing}
+  #side{display:flex;flex-direction:column;gap:12px;font-size:25px;line-height:1.3;padding-top:6px}
+  #title{font-size:40px;font-weight:700}
+  #layers{font-size:25px}
+  #layers div{display:flex;align-items:center;gap:10px;margin:3px 0}
+  .dot{display:inline-block;width:20px;height:20px;border-radius:50%}
+  #info{min-height:170px;border-top:1px solid #d7e3eb;padding-top:10px}
+  #info b{font-size:30px}
+  #hint{font-size:21px;color:#627383;border-top:1px solid #d7e3eb;padding-top:10px}
+  .ov{text-decoration:overline}
+  body.static .bar{display:none}
+</style>
+</head>
+<body>
+<div class="bar">
+  <span class="lab">multiplet</span>
+  <span id="mbtns"></span>
+  <span class="sep"></span>
+  <span class="lab">height</span>
+  <button id="z-c" class="alt">charm</button><button id="z-m" class="alt">mass</button>
+  <span class="sep"></span>
+  <button id="names">names</button><button id="spin">rotate</button>
+</div>
+<div id="main">
+  <svg id="plot" viewBox="0 0 1300 760" role="img" aria-label="Rotatable 3D weight diagram of an SU(4) flavour multiplet"></svg>
+  <div id="side">
+    <div id="title"></div>
+    <div id="layers"></div>
+    <div id="info"></div>
+    <div id="hint">Drag to rotate. Click a point. Axes: I₃ and Y across, charm C up. In “mass” mode the height is the measured mass: SU(4) is badly broken.</div>
+  </div>
+</div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), NS="http://www.w3.org/2000/svg";
+const CCOL={"-1":"#23734e","0":"#007dc5","1":"#c86418","2":"#bd3249","3":"#7a4fb0"};
+const QW={u:[.5,1/3,0],d:[-.5,1/3,0],s:[0,-2/3,0],c:[0,0,1]};
+const H4=Math.sqrt(2/3);
+// name: [base, sub, sup, mass GeV, observed, bar?]
+const N=(b,sub,sup,m,obs=true,bar=false)=>({b,sub,sup,m,obs,bar});
+const MULT={
+  "4":{label:"4 : quarks",dec:"u, d, s, c",st:[["u","",[N("u","","",.336)]],["d","",[N("d","","",.340)]],["s","",[N("s","","",.486)]],["c","",[N("c","","",1.55)]]],
+       note:"Constituent quark masses (model values) in mass mode."},
+  "4bar":{label:"4̄ : antiquarks",dec:"ū, d̄, s̄, c̄",st:[["","u",[N("u","","",.336,true,true)]],["","d",[N("d","","",.340,true,true)]],["","s",[N("s","","",.486,true,true)]],["","c",[N("c","","",1.55,true,true)]]],
+       note:"The tetrahedron upside down."},
+  "P":{label:"15 ⊕ 1 : mesons 0⁻",dec:"C=+1: 3̄ · C=0: 8 ⊕ 1 · C=−1: 3",st:[
+    ["u","d",[N("π","","+",.1396)]],["d","u",[N("π","","−",.1396)]],["u","s",[N("K","","+",.4937)]],["d","s",[N("K","","0",.4976)]],
+    ["s","u",[N("K","","−",.4937)]],["s","d",[N("K","","0",.4976,true,true)]],["c","u",[N("D","","0",1.8648)]],["c","d",[N("D","","+",1.8697)]],
+    ["c","s",[N("D","s","+",1.9683)]],["u","c",[N("D","","0",1.8648,true,true)]],["d","c",[N("D","","−",1.8697)]],["s","c",[N("D","s","−",1.9683)]],
+    ["uu","uu",[N("π","","0",.1350),N("η","","",.5479),N("η′","","",.9578),N("η","c","",2.9839)]]],
+    note:"Centre: four neutral states, π⁰, η, η′ (mixtures of uū, dd̄, ss̄) and η<sub>c</sub> ≈ cc̄."},
+  "V":{label:"15 ⊕ 1 : mesons 1⁻",dec:"C=+1: 3̄ · C=0: 8 ⊕ 1 · C=−1: 3",st:[
+    ["u","d",[N("ρ","","+",.7753)]],["d","u",[N("ρ","","−",.7753)]],["u","s",[N("K*","","+",.8917)]],["d","s",[N("K*","","0",.8955)]],
+    ["s","u",[N("K*","","−",.8917)]],["s","d",[N("K*","","0",.8955,true,true)]],["c","u",[N("D*","","0",2.0069)]],["c","d",[N("D*","","+",2.0103)]],
+    ["c","s",[N("D*","s","+",2.1122)]],["u","c",[N("D*","","0",2.0069,true,true)]],["d","c",[N("D*","","−",2.0103)]],["s","c",[N("D*","s","−",2.1122)]],
+    ["uu","uu",[N("ρ","","0",.7753),N("ω","","",.7827),N("φ","","",1.0195),N("J/ψ","","",3.0969)]]],
+    note:"Ideal mixing: ω ≈ (uū+dd̄)/√2, φ ≈ ss̄, J/ψ ≈ cc̄."},
+  "B12":{label:"20′ : baryons ½⁺",dec:"C=0: 8 · C=1: 3̄ ⊕ 6 · C=2: 3",st:[
+    ["uud","",[N("p","","",.9383)]],["udd","",[N("n","","",.9396)]],["uus","",[N("Σ","","+",1.1894)]],["uds","",[N("Σ","","0",1.1926),N("Λ","","",1.1157)]],
+    ["dds","",[N("Σ","","−",1.1974)]],["uss","",[N("Ξ","","0",1.3149)]],["dss","",[N("Ξ","","−",1.3217)]],
+    ["uuc","",[N("Σ","c","++",2.4540)]],["udc","",[N("Σ","c","+",2.4529),N("Λ","c","+",2.2865)]],["ddc","",[N("Σ","c","0",2.4535)]],
+    ["usc","",[N("Ξ","c","+",2.4679),N("Ξ′","c","+",2.5784)]],["dsc","",[N("Ξ","c","0",2.4709),N("Ξ′","c","0",2.5788)]],["ssc","",[N("Ω","c","0",2.6952)]],
+    ["ucc","",[N("Ξ","cc","++",3.6216)]],["dcc","",[N("Ξ","cc","+",3.62,false)]],["scc","",[N("Ω","cc","+",3.74)]]],
+    note:"Ξcc⁺ not established (mass ≈ isospin partner of Ξcc⁺⁺). Ωcc⁺: model mass; status as quoted in the AEPSHEP 2026 lecture."},
+  "B32":{label:"20 : baryons 3/2⁺",dec:"C=0: 10 · C=1: 6 · C=2: 3 · C=3: 1",st:[
+    ["uuu","",[N("Δ","","++",1.232)]],["uud","",[N("Δ","","+",1.232)]],["udd","",[N("Δ","","0",1.232)]],["ddd","",[N("Δ","","−",1.232)]],
+    ["uus","",[N("Σ*","","+",1.3828)]],["uds","",[N("Σ*","","0",1.3837)]],["dds","",[N("Σ*","","−",1.3872)]],
+    ["uss","",[N("Ξ*","","0",1.5318)]],["dss","",[N("Ξ*","","−",1.5350)]],["sss","",[N("Ω","","−",1.6725)]],
+    ["uuc","",[N("Σ*","c","++",2.5180)]],["udc","",[N("Σ*","c","+",2.5175)]],["ddc","",[N("Σ*","c","0",2.5181)]],
+    ["usc","",[N("Ξ*","c","+",2.6455)]],["dsc","",[N("Ξ*","c","0",2.6462)]],["ssc","",[N("Ω*","c","0",2.7659)]],
+    ["ucc","",[N("Ξ*","cc","++",3.69,false)]],["dcc","",[N("Ξ*","cc","+",3.69,false)]],["scc","",[N("Ω*","cc","+",3.80,false)]],
+    ["ccc","",[N("Ω","ccc","++",4.80,false)]]],
+    note:"Dashed: not yet observed; masses are model/lattice estimates. Ω<sub>ccc</sub> ≈ 4.8 GeV."}
+};
+const ORDER=[["4","4"],["4bar","4̄"],["P","16 (0⁻)"],["V","16 (1⁻)"],["B12","20′ (½⁺)"],["B32","20 (3/2⁺)"]];
+const q=new URLSearchParams(location.search);
+let cur=MULT[q.get("m")]?q.get("m"):"B32", zmode=q.get("z")==="mass"?"mass":"c";
+let ZS=1, phi=+(q.get("phi")??-28), tilt=+(q.get("tilt")??18), showNames=!q.has("nonames"), spinning=false, sel=null;
+
+function pos(qs,as){let x=0,y=0,c=0;for(const f of qs){x+=QW[f][0];y+=QW[f][1];c+=QW[f][2]}for(const f of as){x-=QW[f][0];y-=QW[f][1];c-=QW[f][2]}
+  return [x,y*Math.sqrt(3)/2,c]}
+function points(){
+  const M=MULT[cur], pts=[];
+  for(const [qs,as,names] of M.st){
+    const centre=(qs==="uu"&&as==="uu"), [x,y,c]=centre?[0,0,0]:pos(qs,as);
+    const C=Math.round(c);
+    if(zmode==="c") pts.push({x,y,z:c*H4,C,names,qs,as,key:qs+"|"+as});
+    else for(const n of names) pts.push({x,y,z:n.m,C,names:[n],qs,as,key:qs+"|"+as});
+  }
+  const n=pts.length, g=[0,0,0];
+  for(const p of pts){g[0]+=p.x/n;g[1]+=p.y/n;g[2]+=p.z/n}
+  const zr=Math.max(...pts.map(p=>p.z))-Math.min(...pts.map(p=>p.z));
+  ZS=zmode==="mass"?Math.min(1.25,1.9/Math.max(zr,1e-6)):1;const zs=ZS;
+  for(const p of pts){p.x-=g[0];p.y-=g[1];p.z=(p.z-g[2])*zs}
+  return pts;
+}
+function proj(p,cx,cy,s){const ph=phi*Math.PI/180,th=tilt*Math.PI/180;
+  const xr=p.x*Math.cos(ph)-p.y*Math.sin(ph), yr=p.x*Math.sin(ph)+p.y*Math.cos(ph);
+  return [cx+s*xr, cy-s*(p.z*Math.cos(th)+yr*Math.sin(th)), yr*Math.cos(th)-p.z*Math.sin(th)]}
+function el(tag,at,parent){const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(parent)parent.appendChild(e);return e}
+function label(parent,x,y,names,fs,col){
+  const t=el("text",{x,y,"font-size":fs,"font-weight":700,fill:col,"paint-order":"stroke",stroke:"#fff","stroke-width":8,"stroke-linejoin":"round"},parent);
+  names.forEach((n,i)=>{
+    const b=el("tspan",{},t);b.textContent=(i?" ":"")+"";
+    const base=el("tspan",n.bar?{"text-decoration":"overline"}:{},t);base.textContent=n.b;
+    let dy=0;
+    if(n.sub){const s=el("tspan",{dy:0.26*fs,"font-size":0.64*fs},t);s.textContent=n.sub;dy+=0.26*fs}
+    if(n.sup){const d=(n.sub?-0.72:-0.42)*fs;const s=el("tspan",{dy:d,"font-size":0.64*fs},t);s.textContent=n.sup;dy+=d}
+    if(dy){const r=el("tspan",{dy:-dy},t);r.textContent=" "}
+  });
+}
+function axes(svg){const ox=80,oy=700,L=60,ph=phi*Math.PI/180,th=tilt*Math.PI/180;
+  for(const [v,lab] of [[[1,0,0],"I₃"],[[0,1,0],"Y"],[[0,0,1],zmode==="c"?"C":"m"]]){
+    const xr=v[0]*Math.cos(ph)-v[1]*Math.sin(ph), yr=v[0]*Math.sin(ph)+v[1]*Math.cos(ph);
+    const X=ox+L*xr, Y=oy-L*(v[2]*Math.cos(th)+yr*Math.sin(th));
+    el("line",{x1:ox,y1:oy,x2:X,y2:Y,stroke:"#627383","stroke-width":3},svg);
+    const t=el("text",{x:ox+(X-ox)*1.45,y:oy+(Y-oy)*1.45+9,"font-size":24,"font-weight":700,fill:"#627383","text-anchor":"middle"},svg);t.textContent=lab}}
+function draw(){
+  const svg=$("plot");svg.innerHTML="";
+  const pts=points(), single=MULT[cur].st.length<=4;
+  const s=single?330:(zmode==="mass"?250:310), cx=620, cy=zmode==="mass"?400:380;
+  const P=pts.map(p=>proj(p,cx,cy,s));
+  const dmin=Math.min(...P.map(p=>p[2])), dmax=Math.max(...P.map(p=>p[2]))+1e-9;
+  if(zmode==="mass"){ // a vertical scale bar: 1 GeV
+    const L=s*ZS*Math.cos(tilt*Math.PI/180), x=1215, y0=cy+L/2;
+    el("line",{x1:x,y1:y0,x2:x,y2:y0-L,stroke:"#627383","stroke-width":5},svg);
+    for(const y of [y0,y0-L])el("line",{x1:x-12,y1:y,x2:x+12,y2:y,stroke:"#627383","stroke-width":4},svg);
+    const t=el("text",{x:x+20,y:y0-L/2+9,"font-size":26,fill:"#627383","font-weight":700},svg);t.textContent="1 GeV";
+  }
+  // edges: neighbours in flavour space (one root apart)
+  for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+    const a=pts[i],b=pts[j];
+    const fa=pos(a.qs==="uu"?"":a.qs,a.as==="uu"?"":a.as), fb=pos(b.qs==="uu"?"":b.qs,b.as==="uu"?"":b.as);
+    const d=Math.hypot(fa[0]-fb[0],fa[1]-fb[1],(fa[2]-fb[2])*H4);
+    if(Math.abs(d-1)>1e-3)continue;
+    if(a.qs==="uu"||b.qs==="uu")continue;
+    const far=((P[i][2]+P[j][2])/2-dmin)/(dmax-dmin);
+    el("line",{x1:P[i][0],y1:P[i][1],x2:P[j][0],y2:P[j][1],stroke:"#9aa8b6","stroke-width":3.2-1.6*far,"stroke-opacity":.85-.45*far},svg);
+  }
+  const order=[...pts.keys()].sort((i,j)=>P[j][2]-P[i][2]);
+  for(const i of order){
+    const p=pts[i],[X,Y,dep]=P[i],far=(dep-dmin)/(dmax-dmin),col=CCOL[p.C],r=(single?24:16)*(1.12-.25*far),op=1-.35*far;
+    const obs=p.names.every(n=>n.obs), selected=sel===p.key;
+    const g=el("g",{style:"cursor:pointer"},svg);
+    if(selected) el("circle",{cx:X,cy:Y,r:r+14,fill:"none",stroke:"#12202d","stroke-width":3},g);
+    el("circle",obs?{cx:X,cy:Y,r,fill:col,"fill-opacity":op,stroke:"#fff","stroke-width":2}:{cx:X,cy:Y,r,fill:"#fff",stroke:col,"stroke-width":3,"stroke-dasharray":"5 4"},g);
+    for(let k=1;k<p.names.length;k++) el("circle",{cx:X,cy:Y,r:r+8*k,fill:"none",stroke:col,"stroke-width":2.5,"stroke-opacity":op},g);
+    if(showNames) label(g,X+r+6+8*(p.names.length-1),Y-r,p.names,single?40:28,obs?"#12202d":"#8795a3");
+    g.addEventListener("pointerdown",e=>{e.stopPropagation();sel=p.key;info();draw()});
+  }
+  axes(svg);
+}
+function fmtName(n){let s=n.bar?`<span class="ov">${n.b}</span>`:n.b;if(n.sub)s+=`<sub>${n.sub}</sub>`;if(n.sup)s+=`<sup>${n.sup}</sup>`;return s}
+function content(qs,as){if(qs==="uu"&&as==="uu")return "neutral q q̄ mixtures";
+  return [...qs].join(" ")+(as?" "+[...as].map(f=>f+"̄").join(" "):"")}
+function info(){
+  const M=MULT[cur];const e=M.st.find(([qs,as])=>(qs+"|"+as)===sel);
+  if(!e){$("info").innerHTML=`<span style="color:#627383">${M.note}</span>`;return}
+  const [qs,as,names]=e;
+  $("info").innerHTML=`<b>${content(qs,as)}</b><br>`+names.map(n=>`${fmtName(n)}: ${n.obs?"":"≈ "}${(n.m*1000).toFixed(0)} MeV${n.obs?"":" (not yet seen)"}`).join("<br>")+
+    `<div style="color:#627383;font-size:21px;margin-top:6px">${M.note}</div>`;
+}
+function side(){
+  const M=MULT[cur];$("title").textContent=M.label;
+  const cs=[...new Set(M.st.map(([qs,as])=>Math.round((qs==="uu"?0:pos(qs,as)[2]))))].sort((a,b)=>b-a);
+  $("layers").innerHTML=`<div style="color:#627383">${M.dec}</div>`+cs.map(c=>{
+    const n=M.st.filter(([qs,as])=>Math.round(qs==="uu"?0:pos(qs,as)[2])===c).reduce((a,x)=>a+x[2].length,0);
+    return `<div><span class="dot" style="background:${CCOL[c]}"></span>C = ${c>0?"+":""}${c}: ${n} state${n>1?"s":""}</div>`}).join("");
+  info();
+}
+function sync(){
+  for(const [k] of ORDER)$("m-"+k).classList.toggle("on",k===cur);
+  $("z-c").classList.toggle("on",zmode==="c");$("z-m").classList.toggle("on",zmode==="mass");
+  $("names").classList.toggle("on",showNames);$("spin").classList.toggle("on",spinning);
+  side();draw();
+}
+for(const [k,lab] of ORDER){const b=document.createElement("button");b.id="m-"+k;b.textContent=lab;b.onclick=()=>{cur=k;sel=null;sync()};$("mbtns").appendChild(b);$("mbtns").append(" ")}
+$("z-c").onclick=()=>{zmode="c";sync()};$("z-m").onclick=()=>{zmode="mass";sync()};
+$("names").onclick=()=>{showNames=!showNames;sync()};
+$("spin").onclick=()=>{spinning=!spinning;sync();if(spinning)requestAnimationFrame(tick)};
+let last=0;function tick(t){if(!spinning)return;if(last)phi+=(t-last)*0.02;last=t;draw();requestAnimationFrame(tick)}
+let drag=null;
+$("plot").addEventListener("pointerdown",e=>{drag=[e.clientX,e.clientY,phi,tilt];$("plot").setPointerCapture(e.pointerId)});
+$("plot").addEventListener("pointermove",e=>{if(!drag)return;phi=drag[2]+(e.clientX-drag[0])*0.4;tilt=Math.max(-80,Math.min(80,drag[3]+(e.clientY-drag[1])*0.3));draw()});
+$("plot").addEventListener("pointerup",()=>{drag=null;last=0});
+if(q.has("sel"))sel=q.get("sel");
+if(q.has("static"))document.body.classList.add("static");
+sync();
+// URL: ?m=4|4bar|P|V|B12|B32 &z=c|mass &phi=-28 &tilt=18 &sel=qs|as (e.g. ccc|) &nonames &static
+</script>
+</body>
+</html>

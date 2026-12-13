@@ -283,18 +283,17 @@ QCD treats all flavours alike **except for their masses**. SU(3) and SU(4) **cou
 3 minutes. The gluon couples to colour, never to flavour: the only flavour-dependent term in the Lagrangian (section 4) is the mass term m_f q̄_f q_f. A flavour symmetry is as good as the masses are equal on the scale of the binding, Λ_QCD. u and d: equal within a few MeV, so isospin holds to about 1% (the small breaking is m_d − m_u and electromagnetism). s: about 100 MeV heavier, still below Λ_QCD: SU(3) patterns are visible but the masses within a multiplet differ by 20–40% (Gell-Mann–Okubo, equal spacing in the decuplet: Lecture 17). c and b: far heavier than Λ_QCD; SU(4), SU(5) multiplets are not degenerate at all, and their mixing with light states vanishes. The counting (how many states, which quark contents) survives: next slide. The top decays in 5 × 10⁻²⁵ s, before it can form a hadron: no top families.
 :::
 
-## SU(4) counts the charm baryons: two 20-plets
+## SU(4) counts the charm baryons: two 20-plets {.demo-slide}
 
 :::: {.slide-body}
 
-::: {.wide-figure style="--fig-h:800px"}
-![](figures/su4-baryons.svg){fig-alt="Two 3D baryon multiplets. Left, the 20-prime of spin 1/2: the octet at the bottom (n, p, Sigmas, Lambda, Xis, blue), a layer of nine charmed baryons (Lambda c, Sigma c, Xi c, Xi c prime, Omega c, orange), and three doubly charmed (Xi cc plus plus, Xi cc plus dashed, Omega cc, red). Right, the 20 of spin 3/2: a tetrahedron with the decuplet at the bottom (Delta to Omega minus), six charmed (Sigma c star, Xi c star, Omega c star), three doubly charmed (dashed, not seen) and Omega ccc at the apex (dashed). Legend: charm 0 to 3, dashed not yet seen."}
+::: {.widget data-src="widgets/su4-3d.html?m=B12" data-poster="widgets/su4-3d-poster.png" data-alt="Rotatable 3D weight diagrams of SU(4) flavour multiplets, here the baryon 20-prime of spin 1/2: the octet at the bottom, nine singly charmed and three doubly charmed baryons above, coloured by charm; buttons switch to the 20 of spin 3/2, the mesons and the quarks; drag to rotate, click a point for its quark content and mass; switch the height from charm to mass."}
 :::
 
 ::::
 
 ::: {.notes}
-3 minutes. 4 ⊗ 4 ⊗ 4 = 20 ⊕ 20′ ⊕ 20′ ⊕ 4̄ (64 = 20 + 20 + 20 + 4). Spin ½ goes with the mixed 20′, spin 3/2 with the symmetric 20, by the same argument as the proton. The 20 is a tetrahedron of side three: slices 10 (decuplet, C = 0), 6 (Σ_c*, Ξ_c*, Ω_c*), 3 (Ξ_cc*, Ω_cc*), 1 (Ω_ccc). The 20′: slices 8, then 3̄ ⊕ 6 (Λ_c, Ξ_c in the 3̄ with a light pair in spin 0; Σ_c, Ξ_c′, Ω_c in the 6, light pair in spin 1), then 3 (Ξ_cc⁺⁺, Ξ_cc⁺, Ω_cc). Dashed: not yet observed. Ξ_cc⁺⁺ found by LHCb in 2017 (3621 MeV); the triply charmed Ω_ccc ≈ 4.8 GeV is a target for future experiments. Ωcc status as quoted in the AEPSHEP 2026 lecture.
+4 minutes. 4 ⊗ 4 ⊗ 4 = 20 ⊕ 20′ ⊕ 20′ ⊕ 4̄ (64 = 20 + 20 + 20 + 4). (1) Start with 20′ (½⁺): rotate; the octet at C = 0, the layer of nine charmed baryons (Λ_c, Ξ_c in the 3̄, light pair in spin 0; Σ_c, Ξ_c′, Ω_c in the 6, light pair in spin 1), three doubly charmed (Ξ_cc⁺⁺ found by LHCb 2017 at 3621 MeV). (2) Button 20 (3/2⁺): a tetrahedron of side three with slices 10, 6, 3, 1; Ω_ccc at the apex, not yet seen. (3) Switch the height from charm to mass: the layers move apart by about 1.3 GeV each, the same message as the previous slide, SU(4) counts but is badly broken. Dashed: not yet observed. The static figure of both multiplets (figures/su4-baryons.svg) remains in the folder for the PDF.
 :::
 
 ## Hadron families {.demo-slide}
@@ -502,45 +501,81 @@ $$G^a_{\mu\nu}=\partial_\mu A^a_\nu-\partial_\nu A^a_\mu+g_s\,f^{abc}A^b_\mu A^c
 Strong at long distance, weak at short distance
 
 ::: {.subtle}
-screening, antiscreening, asymptotic freedom · Thomson 10.5
+screening in QED, antiscreening in QCD, Λ<sub>QCD</sub>, confinement and asymptotic freedom, the parton picture · Thomson 10.5
 :::
 
 ::::
 
 ::: {.notes}
-Fifteen minutes.
+Twenty-five minutes. QED first (screening), then QCD (antiscreening), then Λ_QCD and what the two ends of the curve mean for observables.
 :::
 
-## Couplings run
+## QED: virtual pairs screen the charge
 
 :::: {.slide-body}
 
-::::: {.two-col .big-rules}
-::: {.rule}
-[QED: screening]{.rule-head}
-
-Virtual $e^+e^-$ pairs shield the charge.
-
-Closer in, more charge: $\alpha(0)=1/137$, $\alpha(M_Z)\approx1/128$.
+::: {.wide-figure style="--fig-h:640px"}
+![](figures/qed-running.svg){fig-alt="Left: an electron surrounded by virtual electron-positron pairs, the positrons turned towards it; a large dashed circle (far away, low Q: screened) and a small dashed circle (close in, high Q: more of the bare charge). Right: 1/alpha versus Q on a log scale from 1 MeV to 200 GeV, falling from 137 at low Q to about 128 at the Z mass, with kinks at the lepton and quark masses."}
 :::
 
-::: {.rule}
-[QCD: antiscreening]{.rule-head}
-
-Quark pairs shield; gluon loops spread the colour out, and win.
-
-Closer in, **less** colour: $\alpha_s$ falls with $Q$.
-:::
-:::::
-
-::: {.eq-box .long}
-$$\alpha_s(Q^2)=\frac{\alpha_s(\mu^2)}{1+\dfrac{\beta_0\,\alpha_s(\mu^2)}{4\pi}\ln\dfrac{Q^2}{\mu^2}},\qquad \beta_0=11-\tfrac23\,n_f$$
+::: {.check}
+The vacuum is a dielectric: the charge you measure **depends on how close you look**, $\alpha(0)=1/137$, $\alpha(M_Z)\approx1/128$.
 :::
 
 ::::
 
 ::: {.notes}
-5 minutes. The coupling measured at momentum transfer Q includes the loops of the vacuum around the charge. QED: the loops are fermion pairs, the coefficient has the opposite sign, α grows slowly with Q (from 1/137 to about 1/128 at the Z mass). QCD: quark loops give −(2/3) n_f, gluon loops (the self-interaction) give +11; for n_f ≤ 16 the gluons win and α_s decreases. Gross, Wilczek, Politzer 1973, Nobel Prize 2004. Board: derive nothing, but show that α_s(Q²) blows up at Q = Λ_QCD, a few hundred MeV, the scale of hadron masses. Thomson 10.5 has the same formula.
+5 minutes. Start from something the students know: a charge in a dielectric is screened by the polarised medium. In QED the medium is the vacuum itself: the uncertainty principle allows e⁺e⁻ pairs to exist for Δt ≈ ħ/(2m_e c²), and around an electron they polarise, positrons closer. A probe at large distance (low momentum transfer Q) sees the screened charge e; a probe that comes closer than the cloud (high Q, short wavelength ħ/Q) sees more of the bare charge. Effective coupling, leading log: α(Q) = α / (1 − (α/3π) Σ_f N_c Q_f² ln(Q²/m_f²)); each charged fermion contributes once Q exceeds its mass (hence the kinks; the quarks count with colour, N_c = 3). Numbers: 1/137.036 at Q → 0 (atoms, the Thomson limit), 1/128 at the Z mass, measured at LEP (e.g. Bhabha scattering). The curve uses effective quark masses and is illustrative; the precise hadronic contribution is taken from the R ratio (backup) through a dispersion relation. QED runs slowly: 7% over five orders of magnitude.
+:::
+
+## QCD: gluons spread the colour out
+
+:::: {.slide-body}
+
+::: {.wide-figure style="--fig-h:560px"}
+![](figures/qcd-antiscreening.svg){fig-alt="Left: a red quark surrounded by virtual quark pairs: screening, like electron-positron pairs in QED, the minus two thirds n_f term of beta 0. Right: a red quark emitting gluons that carry its colour into a diffuse red cloud; a small dashed circle close in contains less colour: antiscreening, the plus 11 term of beta 0."}
+:::
+
+::: {.eq-box .long}
+$$\beta_0=\underbrace{11}_{\text{gluons: antiscreen}}-\underbrace{\tfrac23\,n_f}_{\text{quarks: screen}}\;>0\quad\text{for } n_f\le16$$
+:::
+
+::::
+
+::: {.notes}
+5 minutes. Two effects with opposite signs. (1) Virtual quark pairs polarise exactly like e⁺e⁻: screening, the −(2/3)n_f term. (2) New in QCD: the gluons carry colour (section 3, non-abelian). A quark constantly emits and reabsorbs gluons, and each gluon takes part of the colour with it, so the colour charge is smeared over a cloud of size about 1 fm. A probe that comes closer sees less colour: antiscreening, the +11 term (from the three-gluon vertex). With six flavours β₀ = 11 − 4 = 7 > 0: the gluons win, the coupling decreases at short distance. In QED there is no photon self-coupling, so only the screening term exists. Gross, Wilczek and Politzer 1973, Nobel Prize 2004. The picture is a heuristic; the sign itself comes from the one-loop calculation (Thomson 10.5).
+:::
+
+## Λ<sub>QCD</sub>: the scale where QCD becomes strong {.landmark}
+
+:::: {.slide-body}
+
+::: {.eq-box .long}
+$$\alpha_s(Q^2)=\frac{4\pi}{\beta_0\,\ln\!\big(Q^2/\Lambda_\text{QCD}^2\big)},\qquad \Lambda_\text{QCD}\approx200\text{–}300\ \text{MeV}$$
+:::
+
+::::: {.two-col .big-rules}
+::: {.rule}
+[One number replaces α<sub>s</sub>]{.rule-head}
+
+$\alpha_s$ at any $Q$ follows from $\Lambda_\text{QCD}$; at $Q\to\Lambda_\text{QCD}$ it blows up.
+
+The Lagrangian has no scale; the running makes one.
+:::
+
+::: {.rule}
+[Λ<sub>QCD</sub> sets the hadron world]{.rule-head}
+
+$\hbar c/\Lambda_\text{QCD}\approx1$ fm: the size of a proton.
+
+Hadron masses, $m_p$, $\sqrt\sigma$: all of order $\Lambda_\text{QCD}$.
+:::
+:::::
+
+::::
+
+::: {.notes}
+4 minutes. Board: start from α_s(Q²) = α_s(μ²)/(1 + β₀ α_s(μ²)/(4π) ln(Q²/μ²)) (Thomson 10.5). Define Λ by 1 + β₀ α_s(μ²)/(4π) ln(Q²/μ²) = β₀ α_s(μ²)/(4π) ln(Q²/Λ²), i.e. ln(μ²/Λ²) = 4π/(β₀ α_s(μ²)). Then the pair (μ, α_s(μ)) collapses into one number Λ, independent of the reference point. Numbers: from α_s(M_Z) = 0.118 with n_f = 5 one gets Λ⁽⁵⁾ ≈ 90 MeV at one loop, ≈ 210 MeV in the MS-bar scheme at higher orders; with three active flavours Λ⁽³⁾ ≈ 330 MeV. Quote "a few hundred MeV". Dimensional transmutation: with massless quarks the QCD Lagrangian has no dimensionful parameter, yet the theory predicts a proton mass; the scale enters through the running (quantum effects need a renormalisation scale). Every hadronic quantity is a pure number times Λ (up to the small quark masses): m_p ≈ 3 Λ⁽³⁾, √σ ≈ 0.42 GeV, r_p ≈ 0.84 fm ≈ 1/(0.23 GeV). Bridge: where the formula breaks down, perturbation theory stops and confinement begins.
 :::
 
 ## αₛ(Q): from confinement to freedom {.landmark}
@@ -549,7 +584,7 @@ $$\alpha_s(Q^2)=\frac{\alpha_s(\mu^2)}{1+\dfrac{\beta_0\,\alpha_s(\mu^2)}{4\pi}\
 ::: {.picture-copy}
 At the Z: $\alpha_s=0.118$. At 1–2 GeV: 0.3–0.4.
 
-**Large $Q$**: quarks almost free, perturbation theory works (Lecture 14: Bjorken scaling).
+**Large $Q$**: quarks almost free, perturbation theory works.
 
 **Small $Q$**: no expansion in $\alpha_s$; hadrons, confinement.
 
@@ -564,7 +599,66 @@ Use the formula: what is $\alpha_s$ at 10 GeV?
 :::::
 
 ::: {.notes}
-3 minutes. The curve is one-loop running from α_s(M_Z) = 0.118 with n_f = 5 above m_b, 4 between m_c and m_b, 3 below (illustrative; the PDG world average uses four loops and fits many measurements, which agree with the shape). Check: n_f = 5, β₀ = 23/3, ln(100/8315) = −4.42: α_s(10 GeV) = 0.118/(1 − 0.118 × 23/3 × 4.42/(4π)) = 0.118/0.682 ≈ 0.17 (PDG ≈ 0.18). Connection to Lecture 14: in deep inelastic scattering at large Q² the struck quark behaves as free (scaling), while the slow logarithmic violations of scaling measure α_s.
+3 minutes. The curve is one-loop running from α_s(M_Z) = 0.118 with n_f = 5 above m_b, 4 between m_c and m_b, 3 below (illustrative; the PDG world average uses four loops and fits many measurements: τ decays, DIS, jets, event shapes, Z width, lattice; they all fall on the same curve). Check: n_f = 5, β₀ = 23/3, ln(100/8315) = −4.42: α_s(10 GeV) = 0.118/(1 − 0.118 × 23/3 × 4.42/(4π)) = 0.118/0.682 ≈ 0.17 (PDG ≈ 0.18). Compare with QED: α changes by 7% from 0 to M_Z; α_s changes by a factor of three from 1 GeV to M_Z.
+:::
+
+## Two ends of one curve
+
+:::: {.slide-body}
+
+::::: {.two-col .big-rules}
+::: {.rule}
+[Small Q, large distance: confinement]{.rule-head}
+
+$\alpha_s\sim1$ at $r\approx1$ fm: the flux tube, no free quarks.
+
+Quarks and gluons **form hadrons**: masses, spectra, the quark model (section 7).
+
+Tools: lattice QCD, effective models.
+:::
+
+::: {.rule}
+[Large Q, short distance: asymptotic freedom]{.rule-head}
+
+$\alpha_s\approx0.1$: expand in powers of $\alpha_s$, like QED.
+
+**Observables at high energy**: $R=N_c\sum Q_q^2$, jets, deep inelastic scattering.
+
+Tools: Feynman diagrams, perturbation theory.
+:::
+:::::
+
+::: {.statement-box}
+One theory, two faces: **hadrons** at low energy, **quarks and gluons** at high energy.
+:::
+
+::::
+
+::: {.notes}
+3 minutes. Make the dictionary explicit. Low energy: the coupling is of order one, perturbation theory fails, and the physical states are hadrons (sections 6, 7); quantitative answers come from lattice QCD (hadron masses to about 1%) or from models with constituent quarks. High energy: the coupling is small, cross sections are computed order by order in α_s: the R ratio (backup) is 3 Σ Q_q² (1 + α_s/π + …), and the measured correction itself gives α_s; three-jet events (PETRA 1979) are e⁺e⁻ → qq̄g at order α_s; deep inelastic scattering (Lecture 14): next slide. The same Lagrangian with one parameter, Λ_QCD (plus the quark masses), describes both.
+:::
+
+## Hard collision, soft hadrons: the parton picture {.landmark}
+
+:::: {.slide-body}
+
+::: {.wide-figure style="--fig-h:560px"}
+![](figures/dis-parton.svg){fig-alt="Deep inelastic scattering: an electron emits a virtual photon of large Q squared that hits one u quark inside the proton (u, d left behind); the struck quark flies off, a colour string stretches from the proton remnant and breaks into mesons. Labels: hard, delta t about hbar over Q, alpha s small, the quark is hit as if it were free; soft, delta t about hbar over Lambda QCD, about 1 fm over c, alpha s large, the string breaks into hadrons. At Q = 10 GeV, hbar over Q is about 0.02 fm over c, fifty times shorter than hadron formation."}
+:::
+
+::::: {.two-col}
+::: {}
+$\sigma_{ep}=\sum_q e_q^2\,q(x)\otimes\hat\sigma_{eq}$: **Bjorken scaling** (Lecture 14).
+:::
+::: {}
+Gluon radiation, $\propto\alpha_s(Q^2)$: slow $\ln Q^2$ **scaling violation**, seen at HERA.
+:::
+:::::
+
+::::
+
+::: {.notes}
+5 minutes. Why the parton model of Lecture 14 works at all, although quarks are confined: two very different time scales. The photon with virtuality Q² resolves distances ħ/Q and interacts in a time ħ/Q. At that scale α_s is small: the struck quark behaves as a free point particle (impulse approximation), and the cross section is the sum of elastic e–quark cross sections weighted with the quark densities q(x): F₂(x) = Σ e_q² x q(x), independent of Q² (Bjorken scaling, SLAC–MIT 1968). Only much later, after about 1 fm/c, does confinement act: the colour string between the struck quark and the remnant breaks, and hadrons form. They cannot change the probability of the hard scattering that already happened (probability of hadronisation = 1, as for the R ratio). Asymptotic freedom is not exact: the struck quark can radiate gluons, with probability ∝ α_s(Q²) ln Q²; F₂ then rises at small x and falls at large x as Q² grows. HERA (DESY, 1992–2007) measured these scaling violations over four decades in Q², and they give α_s and the gluon density. Factorisation: hard part (calculable) × parton densities (measured, universal) × hadronisation (models): the basis of every LHC prediction.
 :::
 
 ## 6 · Confinement {.section-title}
@@ -651,6 +745,40 @@ At $r\approx1$ fm the tube holds about 1 GeV: enough to make a light $q\bar q$ p
 
 ::: {.notes}
 4 minutes. Pulling harder only creates more hadrons: hadronisation. In high-energy collisions a quark and an antiquark fly apart, the string breaks many times, and the hadrons line up along the original directions: jets (e⁺e⁻ → qq̄ → two back-to-back jets; PETRA at DESY 1979 saw three-jet events, e⁺e⁻ → qq̄g, the discovery of the gluon). Illustrative parameters of the curve: α_s = 0.30, σ = 0.90 GeV/fm (figure from the AEPSHEP 2026 lecture; not a fit). With heavy static quarks on the lattice, string breaking is seen as the potential flattening at about twice the B-meson mass.
+:::
+
+## Yang–Mills: a million-dollar question {.landmark}
+
+:::: {.slide-body}
+
+::::: {.two-col .big-rules}
+::: {.rule}
+[The problem (Clay Institute, 2000)]{.rule-head}
+
+Pure gluons, $\mathcal L=-\tfrac14G^a_{\mu\nu}G_a^{\mu\nu}$, any compact group, e.g. SU(3).
+
+Prove that the quantum theory **exists** on $\mathbb R^4$, and has a **mass gap** $\Delta>0$.
+:::
+
+::: {.rule}
+[Why it is surprising]{.rule-head}
+
+The gluon is massless: classically, waves of any energy.
+
+Yet the lattice finds no massless states; the lightest glueball has $m\approx1.7$ GeV.
+:::
+:::::
+
+::: {.check}
+News, October–November 2026: OpenAI claims an AI-made proof that **Yang–Mills exists** (and announced "QCD exists"). A committee chaired by D. Gross affirmed the existence proof, with caveats. **The mass gap is still open.**
+:::
+
+::::
+
+::: {.notes}
+4 minutes. The Clay Millennium Problem (Jaffe and Witten, 2000): for any compact simple gauge group G, prove that a non-trivial quantum Yang–Mills theory exists on R⁴ (with axioms at least as strong as Wightman / Osterwalder–Schrader: a mathematically rigorous quantum field theory, not just Feynman rules) and that it has a mass gap Δ > 0: every state above the vacuum has energy at least Δ. Prize: one million dollars for each problem; only the Poincaré conjecture has been solved so far.
+Why surprising: the Lagrangian has no mass parameter at all, and classical Yang–Mills waves, like light, can have any energy. The mass gap is the statement that quantum gluons bind into massive glueballs, a mass scale out of nothing (dimensional transmutation, Λ_QCD of section 5). Lattice: lightest pure-SU(3) glueball 0⁺⁺ at about 1.7 GeV (Morningstar and Peardon 1999). A mass gap means short-range forces; it is closely connected to, but not the same as, confinement. Physicists have no doubt about the answer; the problem is to prove it.
+News: OpenAI announced in late October 2026 an AI-generated proof of existence of four-dimensional Yang–Mills theory (and claimed the same for QCD, not yet released at the time of writing); the proof (about 1150 pages) was formalised in Lean and published on 10 November 2026. A committee chaired by David Gross (with M. Douglas, A. Jaffe, I. Klebanov, N. Nekrasov) stated that it proves existence of pure Yang–Mills; independent readers point to open points (uniqueness of the infinite-volume limit). The mass gap is not addressed; no Clay prize has been awarded. Sources: Scientific American, 11 Nov 2026; Wikipedia, "Yang–Mills existence and mass gap". Check the status before the lecture.
 :::
 
 ## 7 · Effective degrees of freedom {.section-title}
@@ -843,14 +971,14 @@ $P=(-1)^{L+1}$, $\;C=(-1)^{L+S}$.
 :::
 
 ::: {.picture-visual}
-![](figures/charmonium-levels.png){.charm-levels fig-alt="Charmonium levels from the quark model (GIModel), one column per J^PC: 0−+, 0++, 1−−, 1+±, 2−±, 2++, 3, 4; coloured segments labelled n 2S+1 L J (1S black, 2S orange, 3S yellow, 1P dark blue, 2P light blue, 1D green, 1F pink) from 1 1S0 at 2980 MeV and 1 3S1 at 3097 MeV up to 4.1 GeV; black dots for measured states: eta_c(1S), J/psi(1S), chi_c0,1,2(1P), h_c(1P), psi(2S), eta_c(2S), psi(3770), psi_2(3823), psi_3(3842), chi_c1(3872), chi_c2(3930), chi_c0(3915), psi(4040)."}
+![](figures/gi-charmonium.png){.charm-levels fig-alt="Charmonium spectrum of the Godfrey–Isgur quark model (GIModel.jl, 2026), one column per J^PC: 0−+, 0++, 1−−, 1+±, 2−±, 2++, 3, 4; coloured segments for the multiplets 1S (black), 2S (orange), 3S (yellow), 1P (dark blue), 2P (light blue), 1D (green), 1F (pink) in shaded bands from 2.97 to 4.1 GeV; dots for PDG 2026 states, black if found before 1985 and red after: eta_c(1S), J/psi(1S), chi_c0,1,2(1P), h_c(1P), psi(2S), eta_c(2S), psi(3770), psi_2(3823), psi_3(3842), chi_c1(3872), chi_c2(3930), chi_c0(3915), psi(4040)."}
 :::
 :::::
 
 ::::
 
 ::: {.notes}
-5 minutes. Same angular-momentum algebra as Lecture 16 and the repetition of Lecture 17: L ⊗ S = J. Parity of a q q̄ pair: (−1)^{L+1} (intrinsic parities of fermion and antifermion opposite). C for a neutral pair: (−1)^{L+S}. Answer: 1P with S = 0: h_c (1⁺⁻); S = 1: χ_c0 (0⁺⁺), χ_c1 (1⁺⁺), χ_c2 (2⁺⁺). The J/ψ is the 1³S₁ state (1⁻⁻ like the photon: produced directly in e⁺e⁻, the 1974 discovery). Radial excitations (2S: ψ(2S)) repeat the pattern; n counts radial nodes plus one. Figure: charmonium half of the quark-model comparison from the AEPSHEP 2026 (Taipei) lecture, GIModel.jl (Godfrey–Isgur), with the measured states as dots; read the labels: 1¹S₀ = η_c, 1³S₁ = J/ψ, 1³P_J = χ_cJ, 1¹P₁ = h_c. The full charmonium–bottomonium comparison is two slides on.
+5 minutes. Same angular-momentum algebra as Lecture 16 and the repetition of Lecture 17: L ⊗ S = J. Parity of a q q̄ pair: (−1)^{L+1} (intrinsic parities of fermion and antifermion opposite). C for a neutral pair: (−1)^{L+S}. Answer: 1P with S = 0: h_c (1⁺⁻); S = 1: χ_c0 (0⁺⁺), χ_c1 (1⁺⁺), χ_c2 (2⁺⁺). The J/ψ is the 1³S₁ state (1⁻⁻ like the photon: produced directly in e⁺e⁻, the 1974 discovery). Radial excitations (2S: ψ(2S)) repeat the pattern; n counts radial nodes plus one. Figure: charmonium panel of the new GIModel.jl reproduction of the Godfrey–Isgur model (M. Mikhasenko, "A full reproduction of the Godfrey–Isgur relativized quark model", 2026), with PDG 2026 states as dots (black: found by 1984, i.e. known to Godfrey and Isgur; red: found later, a genuine prediction test); read the labels: 1¹S₀ = η_c, 1³S₁ = J/ψ, 1³P_J = χ_cJ, 1¹P₁ = h_c. The full charmonium–bottomonium comparison is two slides on.
 :::
 
 ## Building a meson family {.demo-slide}
@@ -871,26 +999,57 @@ $P=(-1)^{L+1}$, $\;C=(-1)^{L+S}$.
 :::: {.slide-body}
 
 ::: {.wide-figure style="--fig-h:760px"}
-![](figures/quarkonia-comparison.png){fig-alt="Charmonium and bottomonium spectra side by side: coloured horizontal segments for quark-model multiplets grouped by radial and orbital excitation, black dots for the measured, labelled states."}
+![](figures/gi-quarkonia.png){fig-alt="Charmonium and bottomonium spectra of the Godfrey–Isgur quark model (GIModel.jl, 2026) side by side, columns by J^PC, coloured multiplets 1S to 1F in shaded bands, PDG 2026 states as dots: black if found by 1984, red if found later (eta_c(2S), chi_c1(3872), psi_2(3823), psi_3(3842), chi_c2(3930), eta_b(1S), h_b(1P), h_b(2P), chi_b1(2P), Upsilon_2(1D))."}
 :::
 
 ::::
 
 ::: {.notes}
-3 minutes. Image from the AEPSHEP 2026 lecture (lecturer's comparison figure). Below the open-flavour thresholds (DD̄ at 3.73 GeV, BB̄ at 10.56 GeV) the quark model describes the states remarkably well; above them the levels couple to meson pairs, and some observed states do not fit (X(3872) and other exotic candidates). That is the frontier of hadron spectroscopy.
+3 minutes. Figure from the GIModel.jl report (M. Mikhasenko 2026, a full reproduction of Godfrey–Isgur 1985 with PDG 2026 data). Red dots: states found after the 1985 paper; most land on a predicted level, a real test of the model. Below the open-flavour thresholds (DD̄ at 3.73 GeV, BB̄ at 10.56 GeV) the quark model describes the states remarkably well; above them the levels couple to meson pairs, and some observed states do not fit: χ_c1(3872) sits right at the D⁰D̄*⁰ threshold, an exotic candidate. That is the frontier of hadron spectroscopy.
+:::
+
+## Light mesons: the same tower, less clean
+
+:::: {.slide-body}
+
+::: {.wide-figure style="--fig-h:800px"}
+![](figures/gi-light.png){fig-alt="Light isoscalar (n n-bar and s s-bar) and light isovector (n n-bar) meson spectra of the Godfrey–Isgur model (GIModel.jl, 2026): coloured multiplets 1S to 1F by J^PC with PDG 2026 states as dots; the isovector tower pi, rho, b1, a1, a2, pi(1300), rho(1450) follows the levels; scalars a0(980), f0(500), f0(980) lie far below any level; the isoscalar panel shows dashed s s-bar levels and many f0, eta states."}
+:::
+
+::::
+
+::: {.notes}
+3 minutes. Right panel (I = 1): the π family tower of the "one tower" slide: π and ρ (1S), b₁, a₁, a₂ (1P), π(1300), ρ(1450) (2S), ρ₃(1690) (1D), all near a level. Two failures to point out: the pion sits far below the 1S level that the model fits for it (the pion is the Goldstone boson of chiral symmetry, too light for any potential model), and a₀(980), f₀(500), f₀(980) have no level at all: candidates for four-quark or meson–meson states. Left panel (I = 0): nn̄ and ss̄ levels (dashed: ss̄) mix; more states than levels among the f₀: the glueball candidate is hidden here. Figure from the GIModel.jl report (2026).
+:::
+
+## Open charm: D and D<sub>s</sub>
+
+:::: {.slide-body}
+
+::: {.wide-figure style="--fig-h:600px"}
+![](figures/gi-open-charm.png){fig-alt="D (c n-bar) and D_s (c s-bar) meson spectra of the Godfrey–Isgur model (GIModel.jl, 2026), columns by J^P since C is not defined: 1S, 1P, 2S, 1D multiplets with PDG 2026 states; D_s0*(2317) and D_s1(2460) lie well below the predicted 1P levels."}
+:::
+
+::: {.check}
+No $C$ for $c\bar q$: columns are $J^P$. Spot the two $D_s$ states that miss their levels by 100–150 MeV.
+:::
+
+::::
+
+::: {.notes}
+2 minutes. A family with one heavy and one light quark: no charge conjugation, so 1⁺ states with S = 0 and S = 1 mix (two 1⁺ levels). The 1S and 1P D states follow the model. Answer: D*_s0(2317) and D_s1(2460), discovered in 2003 at BaBar and CLEO, sit 100–150 MeV below the predicted 1P levels and just below the DK and D*K thresholds: the most famous failure of the quark model in the heavy sector, often read as DK and D*K molecules. Figure from the GIModel.jl report (2026).
 :::
 
 ## Take-home messages
 
 :::: {.slide-body}
 
-- The proton is $p\text{↑}=(\phi_{MS}\chi_{MS}+\phi_{MA}\chi_{MA})/\sqrt2$; the ladders walk the octet and predict $\mu_p/\mu_n=-\tfrac32$.
-- A **family** is flavour content + isospin, with its ground state; SU(3) and SU(4) only count, the quark masses break them.
-- Colour is an exact SU(3); hadrons are colour singlets. (Evidence: the R ratio counts $N_c=3$, backup.)
-- QCD is QED with SU(3): eight coloured gluons, three- and four-gluon vertices.
-- $\alpha_s$ runs: weak at large $Q$ (asymptotic freedom), strong at about 1 fm.
-- Confinement: a flux tube with $\sigma\approx1$ GeV/fm; strings break into hadrons, never into free quarks.
-- QCD → quark model: gluons become the constituent mass (≈ 340 MeV) and the potential; each family builds a tower of radial, orbital and hyperfine levels.
+- Proton: $(\phi_{MS}\chi_{MS}+\phi_{MA}\chi_{MA})/\sqrt2$, so $\mu_p/\mu_n=-\tfrac32$.
+- A **family** = flavour content + isospin; SU(3), SU(4) only count.
+- Colour: an exact, local SU(3); eight coloured gluons; hadrons are singlets.
+- $\alpha_s$ runs: gluons antiscreen; $\Lambda_\text{QCD}\approx250$ MeV sets the hadron scale.
+- Large $Q$: quarks almost free (jets, DIS). Small $Q$: flux tubes, hadrons.
+- Quark model: gluons become constituent mass and $V(r)$; each family a tower.
 
 ::::
 
