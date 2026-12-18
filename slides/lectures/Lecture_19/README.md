@@ -32,3 +32,20 @@ Copied from Lecture 18 (generated there by `scripts/make_figures.py`): `vertices
 ## Widgets
 
 - `widgets/argand.html` (+ `argand-poster.png`, headless Chrome at 1920 × 1080, `?E=1200`): Breit–Wigner amplitude a = x(Γ/2)/(M − E − iΓ/2) with a P-wave width Γ(E) = Γ (k/k₀)³ (1 + k₀²R²)/(1 + k²R²) · M/E, R = 1 fm, so that σ vanishes at threshold. Argand diagram with ticks every Γ/2, σ(E) = g 4π/k² |a|² in mb, Re a and Im a. Presets: Δ(1232) in π⁺p, ρ(770) in π⁺π⁻, a narrow state. Elasticity slider x = Γ_el/Γ. URL: `preset=delta|rho|narrow`, `E`, `x`.
+
+## Summer-programme slide (slide 2)
+
+Checked on 18 Dec 2026 on the official pages; recheck before reuse.
+
+| Programme | Deadline | Dates | Image in `media/` |
+|---|---|---|---|
+| [CERN Summer Student Programme](https://careers.cern/programmes/summer-studentship/) | 21 Jan 2027, 23:59 Geneva time (job SUMM-2027) | start 14 Jun 2027, 8–13 weeks | `summer-cern-2027.jpg`: header of the official job page (CERN publishes no poster) |
+| [DESY Summer Student Programme](https://summerstudents.desy.de/) | 31 Jan 2027 | 20 Jul – 9 Sep 2027 | `summer-desy-2027.jpg`: official 2027 poster (PDF from summerstudents.desy.de) |
+| [GSI/FAIR Summer Student Program](https://theory.gsi.de/stud-pro/) | 31 Jan 2027 ("till Jan. 31") | 26 Jul – 16 Sep 2027 | `summer-gsi-2027.jpg`: the official page; the poster on hgs-hire.de was unreachable (503) |
+| [Swiss Summer Student Particle Physics Program](https://swiss.sspp.program.phys.ethz.ch/) (EPFL, ETH, UZH, Geneva, Bern) | 2027 call not yet open; 2026 deadline 28 Mar 2026 | 2026: 13 Jul – 13 Sep | `summer-swiss-2026.jpg`: official 2026 flyer |
+
+## Holiday projects (slide 3) and bachelor projects (slide 4)
+
+Slide 3 cites Mikhasenko, Stahl, Segal, Parmar, Zimmer, Kazatsky, "AI in Particle Physics Education: Research Problems and Foundational Skills", arXiv:2609.05719 ([INSPIRE 3200750](https://inspirehep.net/literature/3200750)). `media/holiday-paper-p1.jpg` is its first page; `holiday-hw2-print.jpg` (Fig. 1, 3D print of the HW2 reference solution) and `holiday-hw8-characters.jpg` (Fig. 2, HW8 hadron characters) are extracted from the PDF. Open tasks named on the slide: HW 2 (pp flux / 3D), HW 8 (hadron characters), HW 9 (W mass/width), HW 10 (nuclear podcast), as in Table I of the paper.
+
+Slide 4: bachelor projects in the group, LHCb data analysis, FPGA readout electronics, fibre mats production.

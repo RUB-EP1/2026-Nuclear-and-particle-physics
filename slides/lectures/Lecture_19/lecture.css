@@ -297,3 +297,37 @@ html.export-pdf .reveal .radial-level .wave-live,html.print-pdf .reveal .radial-
 html.export-pdf .reveal .radial-level .print-only,html.print-pdf .reveal .radial-level .print-only{display:block!important}
 .reveal .compare-table.auto table{table-layout:auto;width:100%}.reveal .compare-table.auto td,.reveal .compare-table.auto th{white-space:nowrap}
 .reveal .board-work>h2{padding-right:110px}.reveal .board-badge{position:absolute;right:0;top:2px;width:84px;height:66px;border:2px solid #9db6c5;border-radius:13px;background:#f4f9fc;box-sizing:border-box;display:flex;align-items:center;justify-content:center}.reveal .board-badge svg{width:68px;height:52px;fill:none;stroke:#31647e;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.reveal .board-key{display:flex;align-items:center;gap:18px;font-size:27px;color:#627383;margin-top:22px}.reveal .board-key .board-badge{position:static;flex-shrink:0;width:64px;height:50px}.reveal .board-key .board-badge svg{width:52px;height:40px}
+/* Lecture 19: summer-programme shout-out, four poster cards with links and deadlines. */
+.reveal .summer-slide .slide-body{justify-content:flex-start;gap:16px;padding-top:6px}
+.reveal .summer-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px;width:100%;align-items:stretch}
+.reveal .summer-card{display:flex;flex-direction:column;border:1px solid #dce4eb;border-top:6px solid #007dc5;border-radius:4px;background:#fafcfd;padding:14px 16px 16px;box-sizing:border-box}
+.reveal .summer-card>p{margin:0 0 6px;font-size:25px;line-height:1.22}
+.reveal .summer-card img{display:block;width:100%;height:430px;object-fit:contain;object-position:center center;margin:0 0 10px;background:#fff}
+.reveal .summer-card figure,.reveal .summer-card figcaption{margin:0}
+.reveal .summer-card figcaption{display:none}
+.reveal .summer-card a{color:#16202a;text-decoration:none}
+.reveal .summer-card a strong{color:#007dc5}
+.reveal .summer-card .deadline{display:block;margin-top:auto;padding-top:8px;border-top:1px solid #dfe3e7;font-size:25px;line-height:1.2;color:#bd3249}
+.reveal .summer-card .deadline strong{color:#bd3249;font-size:32px}
+.reveal .summer-card .deadline.soon,.reveal .summer-card .deadline.soon strong{color:#c86418}
+/* Lecture 19: what a summer stay is like. */
+.reveal .summer-life{display:flex;gap:28px;align-items:baseline;width:100%;font-size:28px;line-height:1.25;padding:10px 18px;background:#f6fafd;border-left:6px solid #007dc5;box-sizing:border-box}
+.reveal .summer-life p{margin:0;display:flex;gap:28px;align-items:baseline;flex-wrap:wrap}
+.reveal .summer-life .life-head{color:#007dc5}
+.reveal .summer-life .life-step strong{color:#16202a}
+.reveal .summer-card img{height:350px!important}
+.reveal .summer-life p{flex-wrap:nowrap!important;gap:60px!important}
+/* Lecture 19: holiday projects and bachelor projects. */
+.reveal .holiday-layout{display:grid;grid-template-columns:minmax(0,.3fr) minmax(0,.7fr);gap:46px;width:100%;align-items:start}
+.reveal .holiday-paper img{display:block;width:100%;height:auto;max-height:620px;object-fit:contain;border:1px solid #dfe3e7;margin:0}
+.reveal .holiday-paper figure,.reveal .holiday-paper p{margin:0}
+.reveal .holiday-paper figcaption,.reveal .holiday-figs figcaption{display:none}
+.reveal .holiday-paper .paper-ref{display:block;font-size:22px;line-height:1.25;color:#4a5560;margin-top:10px}
+.reveal .holiday-tasks{font-size:30px;line-height:1.28}
+.reveal .holiday-tasks>p{margin:0 0 12px}
+.reveal .task-list p{margin:0;display:flex;flex-direction:column;gap:8px}
+.reveal .task-list .task{display:block;border-left:5px solid #c86418;padding:2px 0 2px 16px;font-size:28px}
+.reveal .holiday-figs p{display:flex;gap:30px;align-items:center;margin:16px 0 6px}
+.reveal .holiday-figs img{height:170px;width:auto;margin:0;object-fit:contain}
+.reveal .holiday-tasks .statement-box{font-size:34px;margin:12px 0 0;padding:12px 26px}
+.reveal .bachelor-slide .card-grid.three .qcard{min-height:420px}

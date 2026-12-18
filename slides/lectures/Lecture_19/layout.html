@@ -100,7 +100,7 @@ if (new URLSearchParams(location.search).has("export")) {
 <script>
 window.addEventListener('load', () => {
   if (!window.Reveal) return;
-  let section = 'Recap';
+  let section = '';
   // Backup slides are uncounted, so Reveal.getSlides() skips them; walk the DOM instead.
   document.querySelectorAll('.reveal .slides > section').forEach(s => {
     if (s.classList.contains('section-title')) section = s.querySelector('h2').innerHTML;
