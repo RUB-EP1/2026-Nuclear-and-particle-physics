@@ -196,3 +196,9 @@
 !slides/lectures/Lecture_18/widgets/*.html
 !slides/lectures/Lecture_18/widgets/*.js
 !slides/lectures/Lecture_18/widgets/*-poster.png
+!slides/lectures/Lecture_19/lecture.css
+!slides/lectures/Lecture_19/layout.html
+!slides/lectures/Lecture_19/README.md
+!slides/lectures/Lecture_19/figures/*.svg
+!slides/lectures/Lecture_19/widgets/*.html
+!slides/lectures/Lecture_19/widgets/*-poster.png

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breit–Wigner amplitude and Argand diagram</title>
+<style>
+  :root{--blue:#087bb9;--orange:#c86418;--green:#23734e;--red:#bd3249;--muted:#627383;--line:#dfe3e7}
+  html,body{margin:0;height:100%;background:#fff;color:#16202a;font-family:Helvetica,Arial,sans-serif}
+  main{box-sizing:border-box;height:100%;padding:34px 46px 28px;display:grid;grid-template-columns:400px 1fr 1fr;grid-template-rows:auto 1fr;gap:18px 40px}
+  h1{grid-column:1/-1;margin:0;font-size:40px;font-weight:600}
+  h1 span{color:var(--muted);font-weight:400;font-size:28px;margin-left:16px}
+  .controls{display:flex;flex-direction:column;gap:20px;font-size:24px}
+  .presets{display:flex;flex-wrap:wrap;gap:10px}
+  button{font:inherit;font-size:22px;padding:8px 16px;border:2px solid var(--blue);background:#fff;color:var(--blue);border-radius:6px;cursor:pointer}
+  button.on{background:var(--blue);color:#fff}
+  label{display:block;margin-bottom:4px}
+  input[type=range]{width:100%;accent-color:var(--blue)}
+  table{border-collapse:collapse;font-size:24px;width:100%}
+  td{padding:6px 4px;border-bottom:1px solid var(--line)}
+  td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+  .note{font-size:19px;color:var(--muted);line-height:1.3}
+  .panel{display:flex;flex-direction:column;min-height:0}
+  .panel h2{font-size:26px;margin:0 0 6px;font-weight:600}
+  svg{width:100%;flex:1;min-height:0}
+  svg text{font-family:Helvetica,Arial,sans-serif;font-size:20px;fill:#16202a}
+  .stack{display:grid;grid-template-rows:1fr 1fr;gap:16px;min-height:0}
+  .re{color:var(--blue)} .im{color:var(--orange)} .sig{color:var(--green)}
+</style>
+</head>
+<body>
+<main>
+  <h1>A resonance in the amplitude <span>a = x·(Γ/2) / (M − E − iΓ/2), &nbsp;Γ = Γ(E): P-wave, zero at threshold</span></h1>
+  <section class="controls">
+    <div class="presets" id="presets"></div>
+    <div><label for="E">Energy E = <b id="Ev"></b> MeV</label><input id="E" type="range"></div>
+    <div><label for="x">Elasticity x = Γ<sub>el</sub>/Γ = <b id="xv"></b></label><input id="x" type="range" min="0.2" max="1" step="0.01"></div>
+    <table>
+      <tr><td>CM momentum k</td><td id="k"></td></tr>
+      <tr><td>phase of a</td><td id="d"></td></tr>
+      <tr><td class="re">Re a</td><td id="re"></td></tr>
+      <tr><td class="im">Im a</td><td id="im"></td></tr>
+      <tr><td>|a|²</td><td id="a2"></td></tr>
+      <tr><td class="sig">σ = g·4π/k²·|a|²</td><td id="sig"></td></tr>
+    </table>
+    <p class="note" id="info"></p>
+  </section>
+  <section class="panel">
+    <h2>Argand diagram: a in the complex plane</h2>
+    <svg id="arg" viewBox="0 0 640 660" role="img" aria-label="Argand diagram: the amplitude a traces a circle of radius x/2 centred at i x/2; a point marks the current energy."></svg>
+  </section>
+  <section class="stack">
+    <div class="panel"><h2><span class="sig">σ(E)</span> in mb</h2><svg id="sigplot" viewBox="0 0 640 300" role="img" aria-label="Cross section versus energy, a Breit-Wigner peak."></svg></div>
+    <div class="panel"><h2><span class="re">Re a</span> and <span class="im">Im a</span></h2><svg id="reim" viewBox="0 0 640 300" role="img" aria-label="Real part of the amplitude changes sign at the mass; imaginary part peaks there."></svg></div>
+  </section>
+</main>
+<script>
+const hc = 197.327; // MeV fm; 1 fm^2 = 10 mb
+const PRESETS = {
+  delta: {name: "Δ(1232) in π⁺p", M: 1232, G: 117, m1: 139.57, m2: 938.27, g: 2, lo: 1100, hi: 1450,
+          info: "π⁺p → Δ⁺⁺ → π⁺p, J = 3/2, spins 0 and ½: g = 4/2 = 2. Measured peak ≈ 200 mb."},
+  rho:   {name: "ρ(770) in π⁺π⁻", M: 775, G: 149, m1: 139.57, m2: 139.57, g: 3, lo: 450, hi: 1100,
+          info: "ππ → ρ → ππ, J = 1, spinless pions: g = 3. No pion target: seen as the P-wave phase through 90°."},
+  narrow:{name: "narrow, Γ = 30 MeV", M: 1232, G: 30, m1: 139.57, m2: 938.27, g: 2, lo: 1100, hi: 1450,
+          info: "Same mass, smaller width: the circle is the same, the point runs through it faster."}
+};
+const q = new URLSearchParams(location.search);
+let P = PRESETS[q.get("preset")] || PRESETS.delta;
+const $ = id => document.getElementById(id);
+const Es = $("E"), xs = $("x");
+xs.value = q.get("x") || 1;
+
+function kcm(E, m1, m2){ const s = E*E, a = s-(m1+m2)**2, b = s-(m1-m2)**2; return a > 0 ? Math.sqrt(a*b)/(2*E) : 0; }
+// P-wave width that vanishes at threshold: Γ(E) = Γ (k/k₀)³ (1+k₀²R²)/(1+k²R²) · M/E, R = 1 fm
+function width(E){ const k = kcm(E, P.m1, P.m2), k0 = kcm(P.M, P.m1, P.m2), R = 1/hc;
+  return P.G*(k/k0)**3*(1+(k0*R)**2)/(1+(k*R)**2)*P.M/E; }
+function amp(E, x){ const G = width(E), den = (P.M-E)**2 + G*G/4; return {re: x*(G/2)*(P.M-E)/den, im: x*(G*G/4)/den}; }
+function sigma(E, x){ const k = kcm(E, P.m1, P.m2); if (!k) return 0; const a = amp(E, x); return P.g*4*Math.PI*(hc/k)**2*(a.re**2+a.im**2)*10; }
+
+function setPreset(key){
+  P = PRESETS[key];
+  Es.min = P.lo; Es.max = P.hi; Es.step = 1;
+  Es.value = q.has("E") && key === (q.get("preset") || "delta") ? q.get("E") : P.M - P.G/2;
+  document.querySelectorAll("#presets button").forEach(b => b.classList.toggle("on", b.dataset.k === key));
+  $("info").textContent = P.info;
+  draw();
+}
+for (const [k, p] of Object.entries(PRESETS)){
+  const b = document.createElement("button"); b.textContent = p.name; b.dataset.k = k;
+  b.onclick = () => setPreset(k); $("presets").appendChild(b);
+}
+
+function plot(svg, xs, ys, cols, ymin, ymax, Ecur, labels){
+  const W = 640, H = 300, L = 70, R = 20, T = 14, B = 46;
+  const X = E => L + (E-P.lo)/(P.hi-P.lo)*(W-L-R), Y = v => T + (ymax-v)/(ymax-ymin)*(H-T-B);
+  let s = `<line x1="${L}" y1="${Y(0)}" x2="${W-R}" y2="${Y(0)}" stroke="#aab4bd"/>`;
+  s += `<line x1="${L}" y1="${T}" x2="${L}" y2="${H-B}" stroke="#aab4bd"/>`;
+  s += `<line x1="${X(P.M)}" y1="${T}" x2="${X(P.M)}" y2="${H-B}" stroke="#aab4bd" stroke-dasharray="6 5"/><text x="${X(P.M)+6}" y="${T+18}" fill="#627383">M</text>`;
+  const step = (P.hi-P.lo) > 500 ? 200 : 100;
+  for (let e = Math.ceil(P.lo/step)*step; e <= P.hi; e += step) s += `<text x="${X(e)}" y="${H-B+26}" text-anchor="middle">${e}</text>`;
+  s += `<text x="${W-R}" y="${H-4}" text-anchor="end" fill="#627383">E (MeV)</text>`;
+  labels.forEach(v => s += `<text x="${L-8}" y="${Y(v)+7}" text-anchor="end">${v}</text><line x1="${L-4}" x2="${L}" y1="${Y(v)}" y2="${Y(v)}" stroke="#aab4bd"/>`);
+  ys.forEach((y, i) => {
+    s += `<polyline fill="none" stroke="${cols[i]}" stroke-width="3.5" points="${xs.map((E, j) => X(E).toFixed(1)+","+Y(y[j]).toFixed(1)).join(" ")}"/>`;
+  });
+  s += `<line x1="${X(Ecur)}" y1="${T}" x2="${X(Ecur)}" y2="${H-B}" stroke="#16202a" stroke-width="1.5"/>`;
+  return {s, X, Y};
+}
+
+function draw(){
+  const E = +Es.value, x = +xs.value, a = amp(E, x), k = kcm(E, P.m1, P.m2);
+  $("Ev").textContent = E; $("xv").textContent = x.toFixed(2);
+  const ph = Math.atan2(a.im, a.re)*180/Math.PI;
+  $("k").textContent = k.toFixed(0) + " MeV";
+  $("d").textContent = ph.toFixed(0) + "°";
+  $("re").textContent = a.re.toFixed(2); $("im").textContent = a.im.toFixed(2);
+  $("a2").textContent = (a.re**2+a.im**2).toFixed(2);
+  $("sig").textContent = sigma(E, x).toFixed(0) + " mb";
+
+  // Argand
+  const S = 520, cx = 320, cy = 600, Xa = v => cx + v*S, Ya = v => cy - v*S;
+  let s = `<line x1="${Xa(-0.58)}" y1="${cy}" x2="${Xa(0.58)}" y2="${cy}" stroke="#aab4bd"/><line x1="${cx}" y1="${Ya(-0.05)}" x2="${cx}" y2="${Ya(1.08)}" stroke="#aab4bd"/>`;
+  s += `<text x="${Xa(0.58)}" y="${cy+28}" text-anchor="end" fill="#627383">Re a</text><text x="${cx+10}" y="${Ya(1.06)}" fill="#627383">Im a</text>`;
+  s += `<circle cx="${cx}" cy="${Ya(0.5)}" r="${0.5*S}" fill="none" stroke="#dfe3e7" stroke-width="2" stroke-dasharray="8 6"/>`;
+  s += `<text x="${Xa(0.30)}" y="${Ya(0.97)}" fill="#8a949e">unitarity circle, x = 1</text>`;
+  s += `<text x="${cx-10}" y="${Ya(1)-8}" text-anchor="end">i</text><text x="${Xa(0.5)}" y="${cy+28}" text-anchor="middle">½</text><text x="${Xa(-0.5)}" y="${cy+28}" text-anchor="middle">−½</text>`;
+  const pts = []; for (let e = P.lo; e <= P.hi; e += (P.hi-P.lo)/400){ const b = amp(e, x); pts.push(Xa(b.re).toFixed(1)+","+Ya(b.im).toFixed(1)); }
+  s += `<polyline fill="none" stroke="#087bb9" stroke-width="4" points="${pts.join(" ")}"/>`;
+  // energy ticks every Γ/2 around M
+  for (let n = -4; n <= 4; n++){ const e = P.M + n*P.G/2; if (e < P.lo || e > P.hi) continue; const b = amp(e, x);
+    s += `<circle cx="${Xa(b.re)}" cy="${Ya(b.im)}" r="${n===0?7:4.5}" fill="${n===0?'#bd3249':'#087bb9'}"/>`;
+    if (n === 0) s += `<text x="${Xa(b.re)+12}" y="${Ya(b.im)-10}" fill="#bd3249">E = M</text>`; }
+  s += `<line x1="${cx}" y1="${cy}" x2="${Xa(a.re)}" y2="${Ya(a.im)}" stroke="#16202a" stroke-width="2.5"/>`;
+  s += `<line x1="${cx}" y1="${Ya(a.im)}" x2="${Xa(a.re)}" y2="${Ya(a.im)}" stroke="#c86418" stroke-width="2" stroke-dasharray="5 4"/>`;
+  s += `<line x1="${Xa(a.re)}" y1="${cy}" x2="${Xa(a.re)}" y2="${Ya(a.im)}" stroke="#087bb9" stroke-width="2" stroke-dasharray="5 4"/>`;
+  s += `<circle cx="${Xa(a.re)}" cy="${Ya(a.im)}" r="11" fill="#16202a"/>`;
+  s += `<text x="20" y="652" fill="#627383">ticks every Γ/2 · E increases anticlockwise</text>`;
+  $("arg").innerHTML = s;
+
+  const grid = []; for (let e = P.lo; e <= P.hi; e += (P.hi-P.lo)/300) grid.push(e);
+  const sg = grid.map(e => sigma(e, 1)), smax = Math.max(...sg);
+  const top = Math.ceil(smax/50)*50 || 50;
+  const p1 = plot(null, grid, [grid.map(e => sigma(e, x))], ["#23734e"], 0, top, E, [0, top/2, top]);
+  $("sigplot").innerHTML = p1.s + `<circle cx="${p1.X(E)}" cy="${p1.Y(sigma(E, x))}" r="8" fill="#16202a"/>`;
+  const p2 = plot(null, grid, [grid.map(e => amp(e, x).re), grid.map(e => amp(e, x).im)], ["#087bb9", "#c86418"], -0.55, 1.05, E, [-0.5, 0, 0.5, 1]);
+  $("reim").innerHTML = p2.s + `<circle cx="${p2.X(E)}" cy="${p2.Y(a.re)}" r="7" fill="#087bb9"/><circle cx="${p2.X(E)}" cy="${p2.Y(a.im)}" r="7" fill="#c86418"/>`;
+}
+Es.oninput = draw; xs.oninput = draw;
+setPreset(PRESETS[q.get("preset")] ? q.get("preset") : "delta");
+</script>
+</body>
+</html>

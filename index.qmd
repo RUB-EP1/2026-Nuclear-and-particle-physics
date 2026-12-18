@@ -272,6 +272,19 @@ quark model with radial, orbital and hyperfine towers.
 [Download PDF](slides/lectures/Lecture_18/Lecture_18.pdf){.chip download="Lecture_18.pdf"}
 :::
 
+::: {.course-card}
+[Lecture 19 · Reactions]{.card-tag}
+
+### Hadronic reactions
+
+The QCD Lagrangian index by index and what it conserves; strong, electromagnetic
+and weak processes; resonances as Breit–Wigner amplitudes and the Argand
+diagram; the Δ peak in π⁺p and isospin; strangeness in production and decay.
+
+[Open slides](slides/lectures/Lecture_19/Lecture_19.qmd){.btn-main}
+[Download PDF](slides/lectures/Lecture_19/Lecture_19.pdf){.chip download="Lecture_19.pdf"}
+:::
+
 
 ::::
 

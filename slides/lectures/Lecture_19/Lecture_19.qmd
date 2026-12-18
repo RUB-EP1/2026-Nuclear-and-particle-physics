@@ -1,0 +1,707 @@
+---
+pagetitle: "KT1 · Lecture 19 · Hadronic reactions"
+format:
+  revealjs:
+    theme: simple
+    controls: false
+    slide-number: true
+    chalkboard: false
+    preview-links: auto
+    css: [../../styles.css, ../../lecture-styles.css, lecture.css]
+    width: 1920
+    height: 1080
+    margin: 0.05
+    min-scale: 0.2
+    max-scale: 2.0
+    auto-stretch: false
+    html-math-method: mathml
+    include-in-header:
+      - file: layout.html
+      - file: ../../scripts/frames.html
+      - file: ../../scripts/widget.html
+---
+
+## Lecture 19 {.title-card}
+
+:::: {.slide-body}
+
+::: {.subtitle}
+Hadronic reactions
+:::
+
+Mikhail Mikhasenko · KT1 · Winter semester 2026/27 · Thomson, Chapters 9–10
+
+::::
+
+::: {.notes}
+Planned for Fri 18 Dec 2026, 90 minutes. (1) Repetition from the QCD Lagrangian, at the board: every index and every component, then what the Lagrangian conserves, about 25 min. (2) Recap of Lecture 18: running coupling, effective degrees of freedom, the ground-state mesons and baryons as a reference table, about 12 min. (3) Strong, electromagnetic, weak: production is strong, decays mostly weak, about 8 min. (4) Hadron scattering and production: the Breit–Wigner amplitude, real and imaginary part, Argand diagram, cross section at the peak, about 20 min. (5) Worked problem: π⁺p → Δ⁺⁺ → π⁺p at the peak, isospin for π⁻p, about 15 min. (6) Reading reactions: check Q, B, S, I, I₃, allowed or forbidden, about 10 min. Quark-model excitations and exotic hadrons are not covered (exotics: one sentence).
+:::
+
+## 1 · The QCD Lagrangian {.section-title}
+
+:::: {.slide-body}
+
+Every index, every component
+
+::: {.subtle}
+repetition from Lecture 18 at the board · quarks, gluons, vertices · what QCD conserves · Thomson Ch. 10
+:::
+
+::::
+
+::: {.notes}
+Twenty-five minutes, mostly at the board. Write the Lagrangian once with every index visible, then count. The goal is that every symbol in L_QCD has a meaning the students can point to, and that the conservation laws used in the second half of the lecture are read off from it.
+:::
+
+## The QCD Lagrangian {.landmark}
+
+:::: {.slide-body}
+
+::: {.eq-box}
+$$\mathcal L_{\mathrm{QCD}}=\sum_f\bar q_f\,(i\gamma^\mu D_\mu-m_f)\,q_f-\frac14G^a_{\mu\nu}G^{a\,\mu\nu}$$
+:::
+
+$$D_\mu=\partial_\mu-ig_s\,T^aA^a_\mu,\qquad G^a_{\mu\nu}=\partial_\mu A^a_\nu-\partial_\nu A^a_\mu+g_s\,f^{abc}A^b_\mu A^c_\nu$$
+
+::: {.check}
+Before we go on: which indices are hidden in the first term? How many numbers is $q_u(x)$ at one point $x$?
+:::
+
+::::
+
+::: {.notes}
+2 minutes. The same slide as in Lecture 18, now as the starting point. Ask the question and let them guess before the board. Thomson writes D = ∂ + i g_s T^a G^a; the sign is a convention (it flips the sign of g_s in the vertex, nothing observable).
+:::
+
+## The quark field: three kinds of index {.board-work}
+
+<div class="board-badge" role="img" aria-label="Blackboard derivation — take notes" title="Blackboard derivation — take notes"><svg viewBox="0 0 80 60" aria-hidden="true"><rect x="10" y="8" width="60" height="38" rx="3"/><path d="M6 48h68M25 48l-5 8m35-8 5 8M23 22l10 10m0-10L23 32m20-8h15m-15 7h15"/></svg></div>
+
+:::: {.slide-body}
+
+$$\bar q_{f,i\alpha}\,\Big[i(\gamma^\mu)_{\alpha\beta}\,(D_\mu)_{ij}-m_f\,\delta_{ij}\,\delta_{\alpha\beta}\Big]\,q_{f,j\beta}$$
+
+::: {.compare-table .tight}
+| index | values | acts with | symmetry |
+|---|---|---|---|
+| flavour $f$ | u, d, s, c, b, t | $m_f$ only | none exact; $m_u\approx m_d$: isospin |
+| colour $i,j$ | r, g, b (3) | $T^a=\lambda_a/2$, $3\times3$ | SU(3), exact and local |
+| Dirac $\alpha,\beta$ | 1…4 | $\gamma^\mu$, $4\times4$ | Lorentz (Lecture 10) |
+:::
+
+::: {.statement-box}
+One flavour: $q_{f}$ is a $3\times4$ table, **12 complex numbers** at every $x$.
+:::
+
+::::
+
+::: {.notes}
+6 minutes at the board. Write q_u as a table: three rows (colour r, g, b), four columns (Dirac components, Lecture 10: two spin states × particle/antiparticle). γ^μ mixes the columns, T^a mixes the rows, m_f is a number for each flavour. The kinetic term ∂_μ is diagonal in everything. Physical degrees of freedom: 6 flavours × 3 colours × 2 spins × (quark + antiquark) = 72. Note what is NOT there: no term mixes flavours. The gluon couples to colour and is blind to flavour; the only flavour-dependent number is m_f.
+:::
+
+## The gluon field: colour octet × Lorentz vector {.board-work}
+
+<div class="board-badge" role="img" aria-label="Blackboard derivation — take notes" title="Blackboard derivation — take notes"><svg viewBox="0 0 80 60" aria-hidden="true"><rect x="10" y="8" width="60" height="38" rx="3"/><path d="M6 48h68M25 48l-5 8m35-8 5 8M23 22l10 10m0-10L23 32m20-8h15m-15 7h15"/></svg></div>
+
+:::: {.slide-body}
+
+::::: {.two-col .big-rules}
+::: {.rule}
+[$A^a_\mu$: 8 × 4 = 32 real fields]{.rule-head}
+
+$a=1\dots8$: one gluon per generator $T^a$ (colour octet).
+
+$\mu=0\dots3$: a vector, like the photon $A_\mu$.
+
+The matrix $(A_\mu)_{ij}=A^a_\mu (T^a)_{ij}$ is $3\times3$, traceless, hermitian.
+:::
+
+::: {.rule}
+[$G^a_{\mu\nu}$: the field strength]{.rule-head}
+
+$\partial_\mu A^a_\nu-\partial_\nu A^a_\mu$: as $F_{\mu\nu}$ in QED.
+
+$g_sf^{abc}A^b_\mu A^c_\nu$: new, from $[T^a,T^b]=if^{abc}T^c$.
+
+Two polarisations per gluon: **16** physical degrees of freedom.
+:::
+:::::
+
+::::
+
+::: {.notes}
+5 minutes. 8 = 3² − 1: a 3 × 3 hermitian traceless matrix has 8 real parameters (Lecture 17, Gell-Mann matrices). The gluons are the colour octet of Lecture 18 (colour–anticolour, no singlet). Massless vector: 2 polarisations, as the photon; 8 × 2 = 16. The structure constants f^{abc} are numbers like ε_ijk for SU(2): f^{123} = 1, f^{458} = √3/2, … (Thomson 10.2). They are why gluons carry colour and couple to each other.
+:::
+
+## Expand the Lagrangian: three vertices
+
+:::: {.slide-body}
+
+::: {.wide-figure style="--fig-h:330px"}
+![](figures/vertices.svg){fig-alt="Three Feynman vertices: a quark line emitting a gluon (strength g_s), three gluons meeting at a point (g_s), and four gluons meeting at a point (g_s squared)."}
+:::
+
+::: {.compare-table .tight}
+| term in $\mathcal L$ | fields | vertex factor |
+|---|---|---|
+| $g_s\,\bar q\,\gamma^\mu T^a q\,A^a_\mu$ | $\bar q\,q\,g$ | $-ig_s\,\gamma^\mu\,T^a_{ij}$: changes colour, **keeps flavour** |
+| $g_s f^{abc}(\partial A)AA$ | $ggg$ | $\propto g_s f^{abc}$ |
+| $g_s^2 f^{abe}f^{cde}AAAA$ | $gggg$ | $\propto g_s^2$ |
+:::
+
+::::
+
+::: {.notes}
+4 minutes. Insert D_μ into the quark term: the piece with A gives the quark–gluon vertex (Thomson 10.3, compare the QED vertex −ieγ^μ of Lecture 11). Square G: two terms with three gluon fields and one with four. One coupling g_s for all of them: α_s = g_s²/4π. Point at the first row: colour indices i ≠ j allowed, flavour indices identical. This single observation gives the selection rules of the second half.
+:::
+
+## What QCD conserves: read it off {.landmark}
+
+:::: {.slide-body}
+
+::::: {.two-col .big-rules}
+::: {.rule}
+[No term changes flavour]{.rule-head}
+
+Each quark number $N_q-N_{\bar q}$ is conserved: $u, d, s, c, b$ separately.
+
+So **strangeness** $S=-(N_s-N_{\bar s})$ and baryon number $B$.
+
+$\mathcal L$ is unchanged by P and C: **parity** conserved.
+:::
+
+::: {.rule}
+[$g_s$ is flavour-blind]{.rule-head}
+
+Swap $u\leftrightarrow d$: only $m_u\neq m_d$ changes, and $m_d-m_u\approx2.5$ MeV $\ll\Lambda_\text{QCD}$.
+
+So **isospin** $I$ and $I_3$ are conserved, to about 1%.
+
+Broken by QED: $Q_u=+\tfrac23$, $Q_d=-\tfrac13$.
+:::
+:::::
+
+::: {.statement-box}
+The strong interaction conserves $Q$, $B$, $S$, $I$, $I_3$, $P$, $C$.
+:::
+
+::::
+
+::: {.notes}
+4 minutes. The bridge to the second half. Everything here follows from looking at the Lagrangian. Flavour: the vertex keeps flavour, pair creation by a gluon makes q q̄ of the same flavour; hence associated production of strangeness (section 6). Isospin: an SU(2) rotation in the (u, d) plane leaves the gluon term and the vertex unchanged; the mass term changes by (m_d − m_u), tiny on the hadronic scale. QED treats u and d differently (charges), so electromagnetic processes conserve I₃ (= charge, given B and S) but not I. The weak interaction (W boson) changes flavour: none of S, I, I₃ is conserved, and P and C are violated (Lectures 20–21). Mass differences inside isospin multiplets, m_n − m_p = 1.3 MeV, m_π± − m_π⁰ = 4.6 MeV, come from both sources.
+:::
+
+## 2 · From QCD to hadrons {.section-title}
+
+:::: {.slide-body}
+
+Running coupling, effective degrees of freedom, mesons and baryons
+
+::: {.subtle}
+recap of Lecture 18 · the ground-state hadrons as a reference table
+:::
+
+::::
+
+::: {.notes}
+Twelve minutes. Quick: three slides of recap, then the table of ground-state hadrons that we need for the reactions.
+:::
+
+## α<sub>s</sub> runs: hadrons at low Q {.landmark}
+
+::::: {.picture-layout .qd-layout}
+::: {.picture-copy}
+$\beta_0=11-\tfrac23n_f>0$: gluons **antiscreen**.
+
+$$\alpha_s(Q^2)=\frac{4\pi}{\beta_0\ln(Q^2/\Lambda_\text{QCD}^2)}$$
+
+**Large $Q$**: quarks almost free (jets, DIS).
+
+**Small $Q\sim\Lambda_\text{QCD}$**: confinement, only colour singlets: **hadrons**.
+:::
+
+::: {.picture-visual}
+![](figures/alpha-s.svg){fig-alt="The strong coupling alpha s versus Q from 1 to 1000 GeV on a log scale: a blue curve falling from about 0.33 at 1.2 GeV through 0.118 at the Z mass (orange point) to about 0.09 at 1 TeV. Labels: strong, hadrons, confinement at low Q; weak, quarks almost free, asymptotic freedom at high Q. One loop, beta 0 = 11 − 2 n_f/3."}
+:::
+:::::
+
+::: {.notes}
+3 minutes. Lecture 18, section 5. Λ_QCD ≈ 200–300 MeV; ħc/Λ_QCD ≈ 1 fm, the size of a hadron. Hadron reactions at a few GeV are in the strong-coupling regime: no Feynman-diagram expansion in α_s. What we can still use are the symmetries of the Lagrangian (previous slide): they hold at every Q.
+:::
+
+## Effective degrees of freedom
+
+:::: {.slide-body}
+
+::: {.compare-table .tight}
+| | **QCD** | **Quark model** |
+|---|---|---|
+| degrees of freedom | current quarks **and gluons** | constituent quarks, **no gluons** |
+| quark mass | $m_{u,d}\approx2\text{–}5$, $m_s\approx95$ MeV | $m_{u,d}\approx340$, $m_s\approx500$ MeV |
+| interaction | $\mathcal L_\text{QCD}$, running $\alpha_s$ | $V(r)=-\tfrac43\frac{\alpha_s}{r}+\sigma r$ + spin terms |
+| states | colour singlets | $q\bar q$ mesons, $qqq$ baryons |
+:::
+
+::: {.statement-box}
+Quantum numbers survive the change of description: **flavour, isospin, $J^P$**.
+:::
+
+::::
+
+::: {.notes}
+3 minutes. Lecture 18, section 7. The quark model keeps exactly what the Lagrangian guarantees: flavour content (counts S), isospin (u and d are interchangeable), angular momentum and parity. Meson: J^P from L and S of q q̄, P = (−1)^{L+1} (the antiquark has opposite intrinsic parity). Baryon ground states: L = 0, P = +. These are the labels we check in reactions.
+:::
+
+## Mesons and baryons: the ground states
+
+:::: {.slide-body}
+
+::::: {.two-col}
+::: {.compare-table .tight .auto}
+| meson | $J^P$ | $I$ | $S$ | MeV | decays by |
+|---|---|---|---|---|---|
+| π | 0⁻ | 1 | 0 | 140 | weak; π⁰ EM |
+| K⁺, K⁰ | 0⁻ | ½ | +1 | 494 | weak |
+| η | 0⁻ | 0 | 0 | 548 | EM (γγ, 3π) |
+| ρ | 1⁻ | 1 | 0 | 775 | strong, ππ |
+| K* | 1⁻ | ½ | +1 | 892 | strong, Kπ |
+| ω, φ | 1⁻ | 0 | 0 | 783, 1019 | strong |
+:::
+
+::: {.compare-table .tight .auto}
+| baryon | $J^P$ | $I$ | $S$ | MeV | decays by |
+|---|---|---|---|---|---|
+| N | ½⁺ | ½ | 0 | 939 | (n: weak) |
+| Λ | ½⁺ | 0 | −1 | 1116 | weak |
+| Σ | ½⁺ | 1 | −1 | 1193 | weak; Σ⁰ EM |
+| Ξ | ½⁺ | ½ | −2 | 1318 | weak |
+| Δ | 3/2⁺ | 3/2 | 0 | 1232 | strong, Nπ |
+| Σ*, Ξ* | 3/2⁺ | 1, ½ | −1, −2 | 1385, 1530 | strong |
+| Ω⁻ | 3/2⁺ | 0 | −3 | 1672 | weak |
+:::
+:::::
+
+::: {.subtle}
+$I_3=Q-\tfrac12(B+S)$ · antiparticles: opposite $S$, $I_3$ · not every hadron fits $q\bar q$ or $qqq$: exotic hadrons exist, beyond this course
+:::
+
+::::
+
+::: {.notes}
+5 minutes. The reference table for the rest of the lecture; it is the 0⁻ and 1⁻ nonets and the ½⁺ octet and 3/2⁺ decuplet of Lecture 17, with the decay column added. Ask: why does the Δ decay strongly and the Λ not? Λ is the lightest baryon with S = −1: a strong decay must keep S, and there is nothing lighter to go to (N K̄ needs 1434 MeV). Same for Σ (Λπ would need 1255 MeV > 1193), Ξ, Ω⁻ (ΞK̄ needs 1812 MeV). The Gell-Mann–Nishijima relation Q = I₃ + (B + S)/2 lets us read I₃ from the charge. One sentence on exotics: tetraquark and pentaquark candidates (X(3872), the LHCb P_c states) exist; they are not covered here.
+:::
+
+## 3 · Strong, electromagnetic, weak {.section-title}
+
+:::: {.slide-body}
+
+Production is strong, decays are mostly weak
+
+::: {.subtle}
+what each interaction conserves · time scales · Thomson Ch. 9–10
+:::
+
+::::
+
+## Three interactions, three time scales {.landmark}
+
+:::: {.slide-body}
+
+::: {.compare-table .tight}
+| | strong | electromagnetic | weak |
+|---|---|---|---|
+| $Q$, $B$ | ✓ | ✓ | ✓ |
+| $S$ (flavour) | ✓ | ✓ | ✗ ($\Delta S=\pm1$) |
+| $I_3$ | ✓ | ✓ | ✗ |
+| $I$ | ✓ | ✗ | ✗ |
+| $P$, $C$ | ✓ | ✓ | ✗ |
+| typical lifetime | $10^{-23}$ s ($\Gamma\sim100$ MeV) | $10^{-20}$–$10^{-16}$ s | $10^{-13}$–$10^{3}$ s |
+| example | Δ⁺⁺ → pπ⁺ | π⁰ → γγ, Σ⁰ → Λγ | Λ → pπ⁻, K⁺ → μ⁺ν |
+:::
+
+::: {.statement-box}
+Hadrons are **produced** strongly. The lightest of each family can only **decay** weakly (or EM).
+:::
+
+::::
+
+::: {.notes}
+5 minutes. Numbers: Δ, τ = ħ/Γ = 6.6×10⁻²² MeV s / 117 MeV = 5.6×10⁻²⁴ s. π⁰: 8.5×10⁻¹⁷ s. Σ⁰: 7.4×10⁻²⁰ s. Λ: 2.6×10⁻¹⁰ s (cτ = 7.9 cm). K±: 1.24×10⁻⁸ s. n: 879 s. The strong interaction is fast: in a collision at a few GeV the hadrons are made in about 10⁻²³ s, and strangeness is made in pairs (s and s̄). Then each produced hadron that cannot decay strongly lives 10¹³ times longer and decays weakly, with ΔS = 1: these are the tracks and V⁰s seen in the bubble chamber (Lecture 17, the Ω⁻ event). Hierarchy of the order of checks: if a strong decay is possible, it wins; if not, EM; if not, weak.
+:::
+
+## 4 · Hadron scattering and production {.section-title}
+
+:::: {.slide-body}
+
+A resonance in the amplitude
+
+::: {.subtle}
+formation and production · Breit–Wigner amplitude · real and imaginary part · Argand diagram · the cross section at the peak · PDG review "Kinematics"
+:::
+
+::::
+
+::: {.notes}
+Twenty minutes. Lecture 3 gave the Breit–Wigner line shape |…|² from the exponential decay law. Here we need one more step: the amplitude itself, a complex number, because amplitudes add (isospin, next section) and because the phase is how a resonance is identified when there is no clean peak (ρ in ππ).
+:::
+
+## Two ways to see a resonance
+
+:::: {.slide-body}
+
+::::: {.two-col .big-rules}
+::: {.rule}
+[Formation: a peak in σ(√s)]{.rule-head}
+
+$\pi^+p\to\Delta^{++}\to\pi^+p$
+
+Scan the beam energy: the total cross section peaks at $\sqrt s=M$, width $\Gamma$.
+
+Also $e^+e^-\to J/\psi\to$ hadrons.
+:::
+
+::: {.rule}
+[Production: a peak in $m_{ij}$]{.rule-head}
+
+$pp\to p\,\Delta^{++}(\to p\pi^+)\,\pi^-$, $\;K^-p\to\Omega^-K^+K^0$
+
+Fixed beam energy, compute the invariant mass of the decay products (Lecture 2).
+:::
+:::::
+
+::: {.statement-box}
+Both: produced by the **strong** interaction, described by one **Breit–Wigner amplitude**.
+:::
+
+::::
+
+::: {.notes}
+3 minutes. Formation needs the resonance to couple to the beam + target pair, so only some states can be formed (Δ in πN, ρ would need a pion target). Production is general: any resonance appears as a band or peak in the invariant mass of its decay products (Dalitz plots, Lecture 4). In both cases the strong interaction makes it, and if Γ ~ 100 MeV it also decays strongly within 10⁻²³ s: we never see a track, only the decay products.
+:::
+
+## The amplitude near a resonance {.board-work}
+
+<div class="board-badge" role="img" aria-label="Blackboard derivation — take notes" title="Blackboard derivation — take notes"><svg viewBox="0 0 80 60" aria-hidden="true"><rect x="10" y="8" width="60" height="38" rx="3"/><path d="M6 48h68M25 48l-5 8m35-8 5 8M23 22l10 10m0-10L23 32m20-8h15m-15 7h15"/></svg></div>
+
+:::: {.slide-body}
+
+::: {.eq-box}
+$$a(E)=\frac{\Gamma/2}{M-E-i\,\Gamma/2}$$
+:::
+
+::::: {.two-col}
+::: {}
+$$\mathrm{Re}\,a=\frac{(\Gamma/2)(M-E)}{(E-M)^2+\Gamma^2/4}$$
+
+$$\mathrm{Im}\,a=\frac{\Gamma^2/4}{(E-M)^2+\Gamma^2/4}=|a|^2$$
+:::
+
+::: {}
+At $E=M$: $\;a=i$, purely imaginary, $|a|=1$.
+
+Re $a$ changes sign at $M$; Im $a$ peaks.
+
+$|a|^2$ is the line shape of **Lecture 3**.
+:::
+:::::
+
+::::
+
+::: {.notes}
+5 minutes at the board. Start from Lecture 3: a state decaying as e^{−Γt/2} e^{−iMt} has the Fourier transform 1/(M − E − iΓ/2): a pole at E = M − iΓ/2 in the complex plane. The amplitude for a two-body elastic process in one partial wave with J of the resonance is normalised so that probability is conserved: a = e^{iδ} sin δ (elastic unitarity; the outgoing wave can only be phase-shifted). Check that BW fits it: cot δ = (M − E)/(Γ/2), a = 1/(cot δ − i). Im a = |a|²: the optical theorem in one partial wave. Relativistic form for later: M Γ/(M² − s − i M Γ), the same near the peak.
+:::
+
+## The Argand diagram {.demo-slide}
+
+:::: {.slide-body}
+::: {.widget data-src="widgets/argand.html" data-poster="widgets/argand-poster.png" data-alt="Breit-Wigner amplitude: Argand circle, cross section and real and imaginary parts versus energy, with an energy slider and presets for the Delta and the rho."}
+:::
+::::
+
+::: {.notes}
+5 minutes. Move the energy slider from left to right. Below the resonance: a small, Re > 0, phase near 0. At E = M − Γ/2: Re = Im = ½, phase 45°. At M: a = i, phase 90°, σ maximal. Above: Re < 0, phase → 180°. The point goes anticlockwise around a circle of radius ½ centred at i/2 (the unitarity circle); it moves fastest at E = M (ticks are every Γ/2). Switch to the narrow preset: same circle, traversed in a smaller energy range. Elasticity x < 1 (the resonance also decays into other channels): the circle shrinks to radius x/2, a = x(Γ/2)/(M − E − iΓ/2) with x = Γ_el/Γ. Preset ρ: in ππ → ππ, the P-wave phase δ₁¹ goes through 90° at 775 MeV (CERN–Munich 1973, extracted from πN → ππN); this is how the ρ is "seen" in scattering without a pion target. Real data have a background phase as well: the circle is then rotated and shifted, but the anticlockwise loop stays.
+:::
+
+## The cross section at a resonance {.landmark}
+
+:::: {.slide-body}
+
+::: {.eq-box}
+$$\sigma(E)=\frac{2J+1}{(2s_1+1)(2s_2+1)}\;\frac{4\pi}{k^2}\;\frac{\Gamma^2/4}{(E-M)^2+\Gamma^2/4}\;B_\text{in}B_\text{out}$$
+:::
+
+::: {.anatomy}
+::: {}
+[$\dfrac{2J+1}{(2s_1+1)(2s_2+1)}$]{.tag}
+
+spin states of the resonance over spin states of the beam and target
+:::
+::: {}
+[$\dfrac{4\pi}{k^2}=4\pi\bar\lambda^2$]{.tag}
+
+the unitarity limit; $k$ in the CM frame, $\bar\lambda=\hbar/k$
+:::
+::: {}
+[$B_\text{in}B_\text{out}$]{.tag}
+
+$\Gamma_\text{in}/\Gamma$ to form it, $\Gamma_\text{out}/\Gamma$ to decay to what we detect
+:::
+:::
+
+::::
+
+::: {.notes}
+4 minutes. Each factor from the previous slides: σ_J = (4π/k²)(2J+1)|a_J|² for spinless particles, here with the spin counting for particles with spin, and |a|² = B_in B_out × BW². At the peak with B_in = B_out = 1: σ_max = 4π λbar² g. This is the largest a single partial wave can give; it does not depend on how strong the coupling is, only on k. It can be much larger than the geometric size of the target: λbar ≈ 0.9 fm for the Δ, so 8πλbar² ≈ 19 fm², while π r_p² ≈ 2.2 fm². Relation to Lecture 4: B_in Γ = Γ_in is the decay width to the initial state; time reversal relates formation and decay.
+:::
+
+## 5 · Worked problem {.section-title}
+
+:::: {.slide-body}
+
+π⁺p → Δ⁺⁺ → π⁺p at the peak
+
+::: {.subtle}
+the cross section at √s = 1232 MeV · isospin predicts π⁻p · conservation laws at every step
+:::
+
+::::
+
+## σ(π⁺p) at the Δ peak {.board-work}
+
+<div class="board-badge" role="img" aria-label="Blackboard derivation — take notes" title="Blackboard derivation — take notes"><svg viewBox="0 0 80 60" aria-hidden="true"><rect x="10" y="8" width="60" height="38" rx="3"/><path d="M6 48h68M25 48l-5 8m35-8 5 8M23 22l10 10m0-10L23 32m20-8h15m-15 7h15"/></svg></div>
+
+:::: {.slide-body}
+
+::::: {.two-col .big-rules}
+::: {.rule}
+[Check first]{.rule-head}
+
+$Q$: $1+1=2$ ✓ · $B$: $0+1=1$ ✓ · $S$: 0 ✓
+
+$I_3$: $1+\tfrac12=\tfrac32$, so $I=\tfrac32$ only
+
+$J^P$: $\pi^+p$ in a P-wave: $0^-\otimes\tfrac12^+\otimes(L=1)\ni\tfrac32^+$ ✓
+:::
+
+::: {.rule}
+[Then compute]{.rule-head}
+
+$k=\dfrac{\sqrt{[s-(m_p+m_\pi)^2][s-(m_p-m_\pi)^2]}}{2\sqrt s}=227$ MeV
+
+$g=\dfrac{4}{1\cdot2}=2,\quad B_\text{in}=B_\text{out}\approx1$
+
+$\sigma_\text{peak}=\dfrac{8\pi(\hbar c)^2}{k^2}=19\ \text{fm}^2\approx190$ mb
+:::
+:::::
+
+::: {.statement-box}
+Measured: **about 200 mb**. One number from $M$, $J$ and the masses alone.
+:::
+
+::::
+
+::: {.notes}
+8 minutes at the board; students compute k themselves (Lecture 2 formula). s = 1232² = 1.518×10⁶ MeV², (m_p + m_π)² = 1077.8², (m_p − m_π)² = 798.7²; k = 227.2 MeV. λbar = 197.3/227.2 = 0.869 fm, λbar² = 0.754 fm². σ = 4π × 2 × 0.754 = 18.96 fm² = 190 mb (1 fm² = 10 mb). P-wave: the pion has P = −1, the proton +1, L = 1 gives (−1)(+1)(−1)¹ = +1, and J = ½ ⊗ 1 contains 3/2: matches J^P = 3/2⁺ of the Δ. I₃ = 3/2 forces I = 3/2: π⁺p is a pure I = 3/2 state, so it sees only the Δ (and no N* with I = ½). The measured total π⁺p cross section at the peak is about 200 mb (PDG compilation): the small extra is non-resonant background. Note: the peak of the measured curve is at the beam momentum p_π ≈ 300 MeV/c in the lab.
+:::
+
+## Isospin predicts π⁻p {.board-work}
+
+<div class="board-badge" role="img" aria-label="Blackboard derivation — take notes" title="Blackboard derivation — take notes"><svg viewBox="0 0 80 60" aria-hidden="true"><rect x="10" y="8" width="60" height="38" rx="3"/><path d="M6 48h68M25 48l-5 8m35-8 5 8M23 22l10 10m0-10L23 32m20-8h15m-15 7h15"/></svg></div>
+
+:::: {.slide-body}
+
+$$|\pi^-p\rangle=\sqrt{\tfrac13}\,|\tfrac32,-\tfrac12\rangle-\sqrt{\tfrac23}\,|\tfrac12,-\tfrac12\rangle,\qquad |\pi^0n\rangle=\sqrt{\tfrac23}\,|\tfrac32,-\tfrac12\rangle+\sqrt{\tfrac13}\,|\tfrac12,-\tfrac12\rangle$$
+
+::: {.compare-table .tight}
+| reaction | amplitude | at the Δ ($A_{3/2}$ only) |
+|---|---|---|
+| π⁺p → π⁺p | $A_{3/2}$ | 1 |
+| π⁻p → π⁻p | $\tfrac13A_{3/2}+\tfrac23A_{1/2}$ | 1/9 |
+| π⁻p → π⁰n | $\tfrac{\sqrt2}3\,(A_{3/2}-A_{1/2})$ | 2/9 |
+:::
+
+::: {.statement-box}
+$\sigma(\pi^+p):\sigma(\pi^-p)=3:1$ · in π⁻p: elastic : charge exchange $=1:2$
+:::
+
+::::
+
+::: {.notes}
+6 minutes. Clebsch–Gordan for 1 ⊗ ½ (Lecture 16; sign convention of the PDG table, the ratios do not depend on it). The strong interaction conserves I and does not depend on I₃: one amplitude per total isospin, A_{3/2} and A_{1/2}. Project: ⟨π⁻p|T|π⁻p⟩ = (1/3)A_{3/2} + (2/3)A_{1/2}; ⟨π⁰n|T|π⁻p⟩ = (√2/3)(A_{3/2} − A_{1/2}). At the Δ peak A_{3/2} dominates. Cross sections ∝ |amplitude|²: 1 : 1/9 : 2/9, so σ_tot(π⁻p) = 1/3 σ(π⁺p) ≈ 63 mb; measured about 70 mb, the remainder from A_{1/2}. This is the 3 : 1 of the Fermi group (Chicago 1952) from the history part of Lecture 17. Conservation: π⁻p → π⁰n has Q = 0 ✓, I₃ = −½ ✓ on both sides.
+:::
+
+## Your turn: the ρ and the J/ψ
+
+:::: {.slide-body}
+
+::::: {.two-col .big-rules}
+::: {.rule}
+[ππ → ρ → ππ]{.rule-head}
+
+$M=775$ MeV, $\Gamma=149$ MeV, $J=1$.
+
+Find $k$ and $\sigma_\text{peak}$.
+
+Why can nobody measure this peak directly?
+:::
+
+::: {.rule}
+[$e^+e^-\to J/\psi\to$ hadrons]{.rule-head}
+
+$M=3097$ MeV, $\Gamma=93$ keV, $B_{ee}=6\%$, $B_\text{had}=88\%$.
+
+Find $\sigma_\text{peak}$; compare with $\sigma(e^+e^-\to\mu^+\mu^-)=86.8\ \text{nb}/s[\text{GeV}^2]$.
+:::
+:::::
+
+::::
+
+::: {.notes}
+Homework or spare time. ρ: k = √(M²/4 − m_π²) = 362 MeV, g = 3, σ = 12π(ħc/k)² = 11.2 fm² = 112 mb. No pion target: the ρ is studied through the phase δ₁¹ (Argand widget, preset ρ), extracted from πN → ππN at small momentum transfer (one-pion exchange), or produced in e⁺e⁻ → ρ → π⁺π⁻ (J^PC = 1⁻⁻, like the photon). J/ψ: g = 3/(2·2) = 3/4, k = M/2, σ = 3π/k² B_ee B_had = 12π/M² B_ee B_had = 12π/9.59 GeV⁻² × 0.389 mb GeV² × 0.06 × 0.88 ≈ 80 μb, ten thousand times the μμ continuum at that energy (9 nb). The observed peak (SLAC, BNL 1974) was far lower: the beam energy spread (about 1 MeV) is ten times Γ, so the experiment measures the area ∫σ dE, which is 6π²/M² × Γ_ee Γ_had/Γ and independent of the resolution.
+:::
+
+## 6 · Reading reactions {.section-title}
+
+:::: {.slide-body}
+
+Allowed, and by which interaction?
+
+::: {.subtle}
+Q, B, S, I₃, I, J<sup>P</sup> · production strong, decay weak · Thomson Ch. 9
+:::
+
+::::
+
+## A bubble-chamber event: two V⁰s
+
+:::: {.slide-body}
+
+::: {.pipeline}
+$\pi^-p\to K^0\Lambda$ $\quad$ then $\quad\Lambda\to p\pi^-\;(c\tau=7.9\ \text{cm}),\quad K^0_S\to\pi^+\pi^-\;(c\tau=2.7\ \text{cm})$
+:::
+
+::: {.compare-table .tight}
+| | $Q$ | $B$ | $S$ | $I_3$ | $I$ | interaction |
+|---|---|---|---|---|---|---|
+| $\pi^-p\to K^0\Lambda$ | 0 → 0 | 1 → 1 | 0 → +1 − 1 | −½ → −½ | ½ or 3/2 → ½ | **strong** |
+| $\Lambda\to p\pi^-$ | 0 → 0 | 1 → 1 | −1 → 0 | 0 → −½ | 0 → ½ or 3/2 | **weak**, $\Delta S=1$ |
+| $K^0_S\to\pi^+\pi^-$ | 0 → 0 | 0 → 0 | ±1 → 0 | ∓½ → 0 | ½ → 0, 2 | **weak** |
+:::
+
+::: {.statement-box}
+Strangeness is **produced in pairs** in 10⁻²³ s and **decays one at a time** in 10⁻¹⁰ s.
+:::
+
+::::
+
+::: {.notes}
+4 minutes. The classic picture (Lecture 17: beams and bubble chambers): a π⁻ track ends in the hydrogen, nothing visible for a few cm, then two V shapes pointing back to the vertex. The production keeps S because it is strong (s s̄ pair from a gluon). The decays change S by one unit, so they are weak, slow, and the neutral particles fly centimetres. This was the puzzle of "strange" particles (Pais 1952, Gell-Mann and Nishijima 1953): produced copiously, decaying slowly. K⁰ is a mixture of K⁰_S and K⁰_L (CP violation lecture); here only that K⁰_S → ππ is weak.
+:::
+
+## Allowed or forbidden?
+
+:::: {.slide-body}
+
+::: {.card-grid}
+::: {.qcard}
+[$\pi^-p\to K^-\Sigma^+$]{.sym}
+
+::: {.use .fragment}
+✗ $S$: $0\to-2$
+
+[forbidden]{.verdict .no}
+:::
+:::
+
+::: {.qcard}
+[$\pi^-p\to\pi^0\Lambda$]{.sym}
+
+::: {.use .fragment}
+✗ $S$: $0\to-1$, only weak
+
+[not seen]{.verdict .no}
+:::
+:::
+
+::: {.qcard}
+[$pp\to pK^+\Lambda$]{.sym}
+
+::: {.use .fragment}
+$S$: $0\to+1-1$ ✓
+
+[strong]{.verdict .yes}
+:::
+:::
+
+::: {.qcard}
+[$\rho^0\to\pi^0\pi^0$]{.sym}
+
+::: {.use .fragment}
+✗ $\langle10;10|10\rangle=0$
+
+[forbidden]{.verdict .no}
+:::
+:::
+
+::: {.qcard .orange}
+[$\Sigma^0\to\Lambda\gamma$]{.sym}
+
+::: {.use .fragment}
+$\Delta I=1$, no room for π
+
+[electromagnetic]{.verdict .yes}
+:::
+:::
+
+::: {.qcard .orange}
+[$\Sigma^{*0}\to\Lambda\pi^0$]{.sym}
+
+::: {.use .fragment}
+$I$: $1\to0\otimes1$ ✓
+
+[strong]{.verdict .yes}
+:::
+:::
+
+::: {.qcard .orange}
+[$\Xi^-\to\Lambda\pi^-$]{.sym}
+
+::: {.use .fragment}
+$\Delta S=1$
+
+[weak]{.verdict .yes}
+:::
+:::
+
+::: {.qcard .orange}
+[$K^-p\to\Omega^-K^+K^0$]{.sym}
+
+::: {.use .fragment}
+$S$: $-1\to-3+1+1$ ✓
+
+[strong]{.verdict .yes}
+:::
+:::
+:::
+
+::::
+
+::: {.notes}
+6 minutes. Students vote with hands: strong / EM / weak / forbidden. Top row: reactions; bottom row (orange): decays. π⁻p → K⁻Σ⁺: charge ✓, but S = −2 from 0: not strong, and a weak production process at this rate does not exist. π⁻p → π⁰Λ: ΔS = −1, the weak interaction could do it in principle, but with a cross section ~10¹³ times smaller than strong production: never observed. pp → pK⁺Λ: Q = 2 ✓, B = 2 ✓, S ✓; threshold √s = 2.55 GeV. ρ⁰ → π⁰π⁰: |1,0⟩ from 1 ⊗ 1 has coefficient ⟨1 0; 1 0|1 0⟩ = 0; also two identical bosons in L = 1 is antisymmetric: forbidden twice. ρ⁰ → π⁺π⁻ is the 100% mode. Σ⁰ → Λγ: Σ is I = 1, Λ is I = 0, so not strong; besides, m_Σ − m_Λ = 77 MeV < m_π. Σ*⁰(1385) → Λπ⁰: I = 1 → 0 ⊗ 1 = 1 ✓, Γ = 36 MeV, 87%. Ξ⁻ → Λπ⁻: S = −2 → −1, weak, τ = 1.6×10⁻¹⁰ s. K⁻p → Ω⁻K⁺K⁰: the Ω⁻ discovery reaction (BNL 1964, Lecture 17).
+:::
+
+## Take-home messages
+
+:::: {.slide-body}
+
+- $q_{f,i\alpha}$: flavour, colour, Dirac. $A^a_\mu$: colour octet, Lorentz vector. One $g_s$.
+- QCD keeps every flavour and is blind to $u\leftrightarrow d$: **S, I, I₃, P** conserved in strong processes.
+- Hadrons are made strongly ($10^{-23}$ s); the lightest of each family decays weakly ($\Delta S=1$) or electromagnetically.
+- A resonance is a **Breit–Wigner amplitude**: Re changes sign, Im peaks, $a$ goes round the Argand circle.
+- $\sigma_\text{peak}=g\,4\pi/k^2\,B_\text{in}B_\text{out}$: the Δ gives 190 mb; isospin gives π⁺p : π⁻p = 3 : 1.
+
+::::
+
+::: {.notes}
+Next: the weak interaction (Thomson Ch. 11–12), after the break.
+:::
