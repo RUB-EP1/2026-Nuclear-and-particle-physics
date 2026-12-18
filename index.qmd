@@ -8,7 +8,7 @@ format:
     toc: false
     include-in-header:
       text: |
-        <style>main .hero { grid-template-columns:minmax(0,1fr); } .lecture-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1.2rem; } .course-card { padding:1.5rem; } .course-card h3 { margin-top:.5rem; } .course-card { display:flex; flex-direction:column; } .course-card > section { flex:1; display:flex; flex-direction:column; } .course-card > section > p:last-child { margin-top:auto; margin-bottom:0; padding-top:.6rem; display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; } .course-card > section > p:last-child > a, .course-card > section > p:last-child > span { margin:0; white-space:nowrap; } .exercise-grid { grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); }</style>
+        <style>main .hero { grid-template-columns:minmax(0,1fr); } .lecture-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1.2rem; } .course-card { padding:1.5rem; } .course-card h3 { margin-top:.5rem; } .course-card { display:flex; flex-direction:column; } .course-card > section { flex:1; display:flex; flex-direction:column; } .course-card > section > p:last-child { margin-top:auto; margin-bottom:0; padding-top:.6rem; display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; } .course-card > section > p:last-child > a, .course-card > section > p:last-child > span { margin:0; white-space:nowrap; } .exercise-grid { grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); } .course-card.holiday-card { border:1px solid #8eaf9d; border-top:4px solid #9a3843; background:linear-gradient(145deg,#f1f8f3 0%,#fff 60%); } .holiday-card .holiday-header { display:flex; align-items:center; justify-content:space-between; gap:.35rem; min-width:0; } .holiday-card .holiday-header .card-tag { color:#245b46; } .holiday-card .holiday-tree { flex:0 0 84px; width:84px; height:auto; } .holiday-card h3 { color:#245b46; } .holiday-card .btn-main { background:#245b46; border-color:#245b46; color:white; } .holiday-card .btn-main:hover { background:#194635; border-color:#194635; color:white; }</style>
 ---
 
 ::: {.hero}
@@ -391,6 +391,34 @@ Thomson problems **9.3, 9.5, 9.6, and 9.9**; hand in at the tutorial.
 Class work: find the mistakes in the decuplet (Exam I 2025), and climbing the isospin ladder from quark content to multiplets, with SU(3) as an extra.
 
 [Download sheet 9 (PDF)](exercises/Sheet_9/Sheet_9.pdf){.btn-main}
+:::
+
+::: {.course-card .holiday-card}
+```{=html}
+<div class="holiday-header">
+  <span class="card-tag">Sheet 10 · due Jan 15</span>
+  <svg class="holiday-tree" viewBox="0 0 100 82" role="img" aria-label="Christmas tree decorated with particle tracks">
+    <rect x="1" y="1" width="98" height="80" rx="8" fill="#edf5f8"/>
+    <g fill="#17365c" opacity=".22"><circle cx="10" cy="17" r="1"/><circle cx="88" cy="24" r="1.2"/><circle cx="15" cy="49" r="1"/><circle cx="82" cy="11" r="1"/><circle cx="93" cy="66" r="1"/></g>
+    <path d="M47 70h6v8h-6z" fill="#245b46"/>
+    <path d="M50 9 31 34h10L17 56h13L8 73h84L70 56h13L59 34h10Z" fill="#dceae3" stroke="#245b46" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M14 69C37 67 83 48 65 34" fill="none" stroke="#9a3843" stroke-width="2"/>
+    <path d="M86 69C64 67 20 48 36 34" fill="none" stroke="#17365c" stroke-width="2"/>
+    <path d="M50 22C40 36 42 46 50 51S65 65 62 70" fill="none" stroke="#245b46" stroke-width="1.5"/>
+    <path d="M20 59 50 51 80 59" fill="none" stroke="#d19a3e" stroke-width="1.5" stroke-dasharray="3 2"/>
+    <circle cx="50" cy="51" r="2" fill="#d19a3e"/>
+    <g fill="white" stroke-width="1.1"><circle cx="36" cy="34" r="5.6" stroke="#17365c"/><circle cx="65" cy="34" r="5.6" stroke="#9a3843"/><circle cx="23" cy="59" r="5.6" stroke="#245b46"/><circle cx="77" cy="59" r="5.6" stroke="#245b46"/><circle cx="50" cy="22" r="5.6" stroke="#d19a3e"/><circle cx="50" cy="67" r="5.6" stroke="#17365c"/></g>
+    <g font-family="Georgia,serif" font-size="7.5" text-anchor="middle" dominant-baseline="central"><text x="36" y="34" fill="#17365c">e−</text><text x="65" y="34" fill="#9a3843">e+</text><text x="23" y="59" fill="#245b46">q</text><text x="77" y="59" fill="#245b46">q̄</text><text x="50" y="22" fill="#a16b20">γ</text><text x="50" y="67" fill="#17365c">g</text></g>
+    <path d="M50 2 52.3 7.9 58.6 8.3 53.8 12.3 55.4 18.4 50 14.8 44.6 18.4 46.2 12.3 41.4 8.3 47.7 7.9Z" fill="#d19a3e"/>
+  </svg>
+</div>
+```
+
+### Holiday calendar
+
+One exam-style question per day, 20 December–10 January: short conceptual questions on even dates and calculations on odd dates, reviewing the semester so far.
+
+[Download sheet 10 (PDF)](exercises/Sheet_10/Sheet_10.pdf){.btn-main}
 :::
 ::::
 
